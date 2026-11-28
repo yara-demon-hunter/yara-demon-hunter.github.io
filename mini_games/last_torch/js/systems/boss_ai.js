@@ -382,7 +382,9 @@ const ACTIONS = {
         screenFlash('#ef4444', 0.18);
         shakeScreen(8);
         audio.playBossRoar();
-        later(ai, secs, () => { e.speed /= m; e.frenzy = false; if (e.hp > e.maxHp * model.enrageRatio) e.enraged = false; });
+        // Contador no próprio chefe (não em ai.later, que é descartado se a fase deixa de ser HUNT e deixava a velocidade ×m para sempre)
+        e.frenzyLeft = secs;
+        e.frenzyMult = m;
     },
     // Azael (vermelha) e Demon Hunter-chefe (azul), Maré Carmesim: ele corta o ar com a espada e solta meias-luas de sangue em leque na direção do herói (uma onda; crescentWaves > 1 solta mais, 0,55 s uma da outra).
     // Cada meia-lua voa reta até o alcance e fere quem tocar (herói, árvore do druida, tocha). Desenho em js/render/entities.js (p.crescent)
@@ -767,6 +769,14 @@ function updateBossMelee(e, model, dt) {
 
 export function updateBossAI(e, model, dt) {
     const ai = e.ai ?? (e.ai = { step: 0, shots: 0, interval: 0, wait: 0, fire: null });
+    if (e.frenzyLeft > 0) {
+        e.frenzyLeft -= dt;
+        if (e.frenzyLeft <= 0) {
+            e.speed /= e.frenzyMult;
+            e.frenzy = false;
+            if (e.hp > e.maxHp * model.enrageRatio) e.enraged = false;
+        }
+    }
     if (model.melee && !ai.lunge && updateBossMelee(e, model, dt)) return;
 
     if (!e.enraged && e.hp < e.maxHp * model.enrageRatio) enrage(e, model);

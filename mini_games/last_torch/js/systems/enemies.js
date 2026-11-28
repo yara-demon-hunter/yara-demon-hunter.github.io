@@ -650,15 +650,30 @@ export function updateEnemies(dt) {
             const meleeing = model.melee && !e.isBoss && hunting && !e.chained && !(e.rooted > 0) && updateMelee(e, model.melee, distToTarget, toTargetAngle, dt);
             const tonguing = model.tongue && hunting && !(e.rooted > 0) && updateTongue(e, model.tongue, distToTarget, toTargetAngle, dt);
             if (state.phase !== 'HUNT' && hunting) return;
-            const blockedByTorch = e.isBoss && distCore < CORE_MODEL.bossStopDistance + e.radius;
+            // Chefe perto da tocha: só para (e morde) se o alvo está do outro lado dela. Antes ele parava SEMPRE dentro da zona e, com o herói
+            // longe, ficava preso ali para sempre (Slizork). Agora, com o alvo para os lados ou atrás, ele contorna a tocha deslizando
+            const nearTorch = e.isBoss && distCore < CORE_MODEL.bossStopDistance + e.radius;
+            const toCoreX = state.coreX - e.x, toCoreY = state.coreY - e.y;
+            const aimsAtTorch = nearTorch && (Math.cos(toTargetAngle) * toCoreX + Math.sin(toTargetAngle) * toCoreY) > 0.8 * distCore;
+            const blockedByTorch = aimsAtTorch;
+            const slidesAroundTorch = nearTorch && !aimsAtTorch && (Math.cos(toTargetAngle) * toCoreX + Math.sin(toTargetAngle) * toCoreY) > 0;
 
             // Preso por raízes (Natureza): não anda, mas continua atacando o que estiver ao alcance
             // Provocado por um convertido: para encostado nele (sem isso todos entravam no meio dele e pareciam travados)
             const touchingAlly = ally && distToTarget < ally.radius + e.radius + 2;
             if (!lunging && !holdsDistance && !blockedByTorch && !slamming && !punching && !meleeing && !tonguing && !e.holdAim && !touchingAlly && !(e.rooted > 0)) {
                 const speed = e.speed * (1 - slow);
-                e.x += Math.cos(toTargetAngle) * speed * dt;
-                e.y += Math.sin(toTargetAngle) * speed * dt;
+                let mx = Math.cos(toTargetAngle), my = Math.sin(toTargetAngle);
+                if (slidesAroundTorch && distCore > 1) {
+                    // tira a parte do passo que entraria na tocha; sobra o deslize ao redor dela
+                    const rx = toCoreX / distCore, ry = toCoreY / distCore;
+                    const radial = mx * rx + my * ry;
+                    mx -= radial * rx; my -= radial * ry;
+                    const len = Math.hypot(mx, my) || 1;
+                    mx /= len; my /= len;
+                }
+                e.x += mx * speed * dt;
+                e.y += my * speed * dt;
             }
 
             if (hunting) {

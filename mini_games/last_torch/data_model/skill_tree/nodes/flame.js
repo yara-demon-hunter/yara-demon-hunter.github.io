@@ -26,7 +26,7 @@ export const FLAME_NODES = [
     { id: 'blueTorch', cost: 4, branch: 'flame', kind: 'passive', key: 'blueTorch', x: 4, y: 1, requires: [req('hearthPhoenix')] },
     // Linha da muralha
     // 28/11/2026: o Chili Breath vem ANTES do Flame Sentinel (torchKeeper > Chili Breath > Flame Sentinel > Hearth Ring)
-    { id: 'chiliBreath', cost: 5, branch: 'flame', kind: 'power', key: 'chiliBreath', x: 1, y: 2, requires: [req('torchKeeper')] },
+    { id: 'chiliBreath', cost: 3, branch: 'flame', kind: 'power', key: 'chiliBreath', x: 1, y: 2, requires: [req('torchKeeper')] },
     // Chili Breath (27/11/2026) tomou o lugar do Sun Spire (a evolução do Flame Sentinel, removida): o sopro de fogo. Como na linha do gelo, o próximo poder (Hearth Ring) pede 2 níveis dele
     { id: 'torchBolts', cost: 3, branch: 'flame', kind: 'power', key: 'torchBolts', x: 2, y: 2, requires: [req('chiliBreath', 5)] },
     { id: 'fireRing', cost: 4, branch: 'flame', kind: 'power', key: 'fireRing', x: 3, y: 2, requires: [req('torchBolts', 2)] },
