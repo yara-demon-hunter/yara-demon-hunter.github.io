@@ -447,7 +447,7 @@
 
 /* Topo */
 .start-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
-#startScreen .start-title { margin: 0; text-align: left; font-size: 1.7rem; line-height: 1; }
+#startScreen .start-title { margin: 0; text-align: left; font-size: clamp(1.25rem, 5.6vw, 1.7rem); line-height: 1; }
 #startScreen .start-title-kicker { font-size: 0.36em; }
 #startScreen .start-tagline { margin: 0; text-align: center; font-size: 0.72rem; }
 .start-embers { flex-shrink: 0; display: flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.75rem; border: 1px solid rgba(251, 146, 60, 0.55); border-radius: 999px; background: rgba(66, 24, 8, 0.65); color: #fde4c8; font: 800 0.85rem 'Inter', sans-serif; cursor: pointer; }
@@ -506,7 +506,7 @@
 
 /* Celular em pé: tudo cabe numa tela */
 @media (max-width: 599px) and (orientation: portrait) {
-    #startScreen .start-title { font-size: clamp(1.35rem, 7vw, 1.7rem); }
+    #startScreen .start-title { font-size: clamp(1.2rem, 5.6vw, 1.7rem); }
     .hero-show-art { width: clamp(5.5rem, 26vw, 7.5rem); }
     #startScreen .hero-pick { width: auto; }
 }

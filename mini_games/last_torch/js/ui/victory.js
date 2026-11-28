@@ -123,7 +123,7 @@ async function drawCard({ hero, darkness, waves, stats, rank, tiles }) {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    center('DEMON HUNTER: LAST TORCH', 78, '800 30px Cinzel, Georgia, serif', '#fdba74', '8px');
+    center('DEMON HUNTER: THE LAST TORCH', 78, '800 30px Cinzel, Georgia, serif', '#fdba74', '8px');
     center(`THE NIGHT IS OVER${darkness > 1 ? ` · DARKNESS ${darkness}` : ''}`, 128, '800 24px Inter, sans-serif', '#fbbf24', '7px');
     center('DAWN', 245, '800 130px Cinzel, Georgia, serif', '#fff7d6', '18px');
 

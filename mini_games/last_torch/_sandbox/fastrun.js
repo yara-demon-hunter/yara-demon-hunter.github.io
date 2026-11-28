@@ -2,6 +2,7 @@
 // inteiro em poucos minutos. Opcionalmente joga sozinha (piloto automático): anda perto da tocha, ataca quem chega, gasta os pontos
 // de skill, atravessa as conversas e o acampamento. Roda por cima do jogo de verdade, sem alterar nenhum arquivo dele.
 // Acelerar = rodar update() mais vezes por quadro de tela (o jogo continua desenhando uma vez por quadro).
+import { setDemoMode } from '/js/platform/demo.js';
 import { ACTIVE_HEROES, HEROES } from '/data_model/heroes.js';
 import { save } from '/js/core/save.js';
 import { audio, joystick, player, state } from '/js/core/state.js';
@@ -27,6 +28,7 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
       <p class="note">Pick a hero and start a normal run, then speed it up. The bar at the bottom-left sets the speed and turns the autopilot (the run plays itself) on or off.</p>
       <h3>Hero</h3><div class="sb-row" id="sbFastHeroes"></div>
       <label class="sb-field">Never die (hero and torch) <input id="sbFastGod" type="checkbox" checked></label>
+      <label class="sb-field" title="Plays the itch.io demo: DEMO badge, and after the first boss + map walk the end-of-demo notice appears (wave 3)">Demo version (ends after wave 3) <input id="sbFastDemo" type="checkbox"></label>
       <h3>Speed</h3><div class="sb-row" id="sbFastSpeeds"></div>
       <div class="sb-fast-actions">
         <button id="sbFastGo">⏩ START RUN<small>from wave 1</small></button>
@@ -92,6 +94,7 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
         save.hero = choice.hero;
         setGod(q('#sbFastGod').checked, choice.hero);
         bar.querySelector('#sbBarGod').checked = run.god;
+        setDemoMode(q('#sbFastDemo').checked);
         run.over = null;
         waves.length = 0;
         run.autoCamp = false;

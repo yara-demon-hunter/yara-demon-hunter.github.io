@@ -2,7 +2,7 @@
 layout: default
 title: "Guia de Last Torch: como sobreviver à noite"
 seo_title: "Last Torch: Guia de Sobrevivência"
-description: "Aprenda a proteger a tocha, escolher habilidades, gastar ouro no acampamento e se preparar para os chefes de Last Torch: Demon Hunter."
+description: "Aprenda a proteger a tocha, escolher habilidades, gastar ouro no acampamento e se preparar para os chefes de Demon Hunter: The Last Torch."
 lang: pt
 translation_id: last-torch-survival-guide
 last_updated: 2026-11-26

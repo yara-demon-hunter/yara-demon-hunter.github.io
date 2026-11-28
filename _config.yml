@@ -20,6 +20,7 @@ exclude:
   # Biblioteca de personagens e monstros: só a fonte; cada jogo carrega a própria cópia (<jogo>/library, feita pelo sync)
   - mini_games/_library
   - mini_games/last_torch/platform-builds
+  - mini_games/last_torch/desktop-builds
   - mini_games/last_torch/standalone-build-demo
   # Imagens de referência de arte dos mini games: só guiam o desenho em código, nenhuma página as carrega
   - mini_games/yara-rpg/art_reference

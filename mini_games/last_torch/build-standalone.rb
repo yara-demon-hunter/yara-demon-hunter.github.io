@@ -27,11 +27,11 @@ if platform_arg == "all"
   end
   exit
 end
-# --demo: versão de demonstração (itch.io), até o fim da tela 3 (Swamp), com a marca DEMO e o aviso de fim (js/platform/demo.js).
-# Sai em standalone-build-demo/ + .zip. --demo-url=ENDEREÇO: para onde vai o botão "jogo completo" (padrão: a página do jogo no site).
+# --demo: versão de demonstração (itch.io), até a onda 3 (o chefe Azael, fim da tela 1), com a marca DEMO e o aviso de fim (js/platform/demo.js).
+# Sai em standalone-build-demo/ + .zip. --demo-url=ENDEREÇO: mostra o botão "jogo completo" apontando para lá; sem ele, o aviso só diz que é preciso adquirir o jogo (sem botão).
 demo = ARGV.include?("--demo")
-demo_url = (ARGV.find { |a| a.start_with?("--demo-url=") }&.split("=", 2)&.last) || "https://yara-demon-hunter.github.io/mini_games/last_torch/last_torch.html"
-DEMO_LAST_SCREEN = 2
+demo_url = ARGV.find { |a| a.start_with?("--demo-url=") }&.split("=", 2)&.last.to_s
+DEMO_LAST_SCREEN = 0
 platform = platform_arg && (platforms[platform_arg] || abort("Plataforma desconhecida: #{platform_arg}. Use --list."))
 if platform
   build_output = source_game.join("platform-builds", platform_arg)
@@ -159,7 +159,7 @@ text_files = Dir.glob(build_output.join("**/*.{html,css,js}"))
 problems = text_files.flat_map do |path|
   File.readlines(path, encoding: "UTF-8").each_with_index.filter_map do |line, index|
     clean = line.gsub("http://www.w3.org/2000/svg", "")
-    clean = clean.gsub(demo_url, "") if demo
+    clean = clean.gsub(demo_url, "") if demo && !demo_url.empty?
     (platform&.dig("hosts") || []).each { |host| clean = clean.gsub("https://#{host}", "") }     # o SDK da plataforma é a única exceção
     leftover = line.match?(/\{%|\{\{/) || clean.match?(%r{https?://|['"(]//})
     "#{path}:#{index + 1}: #{line.strip}" if leftover
@@ -190,6 +190,51 @@ if demo && !platform
   FileUtils.rm_f(zip)
   system("zip", "-qr", zip.to_s, ".", "-x", ".generated-by-last-torch-build", chdir: build_output.to_s) || abort("zip falhou (instale o comando zip)")
   puts "Demo: envie #{zip} (#{format('%.2f', zip.size / 1_048_576.0)} MiB) no itch.io (HTML5, index.html na raiz do zip)."
+end
+
+# --- DESKTOP (--desktop) ---
+# Embrulha o pacote num programa de desktop (NW.js: um Chromium embutido) para quem baixa o zip e joga offline, sem servidor.
+# Gera desktop-builds/NOME-linux-x64/ e NOME-win-x64/ (+ .zip de cada). Combina com --demo. O NW.js é baixado uma vez (versão fixa) para ~/.cache/last_torch/.
+if ARGV.include?("--desktop")
+  abort "--desktop não combina com --platform (portal)." if platform
+  nw_version = "0.92.0"
+  title = demo ? "Demon Hunter: The Last Torch (Demo)" : "Demon Hunter: The Last Torch"
+  base = demo ? "last-torch-demo" : "last-torch"
+  targets = { "linux-x64" => { ext: "tar.gz", exe: "nw", out: "LastTorch" }, "win-x64" => { ext: "zip", exe: "nw.exe", out: "LastTorch.exe" } }
+  targets.each do |target, info|
+    cache = File.join(Dir.home, ".cache", "last_torch", "nwjs-#{nw_version}")
+    FileUtils.mkdir_p(cache)
+    archive = File.join(cache, "nwjs-v#{nw_version}-#{target}.#{info[:ext]}")
+    unless File.size?(archive)
+      puts "Baixando o NW.js #{nw_version} #{target} (só na primeira vez)..."
+      system("curl", "-fL", "--progress-bar", "https://dl.nwjs.io/v#{nw_version}/nwjs-v#{nw_version}-#{target}.#{info[:ext]}", "-o", archive) || (FileUtils.rm_f(archive); abort("Falha ao baixar o NW.js (#{target}). Confira a rede."))
+    end
+    extracted = File.join(cache, "x-#{target}")
+    unless File.directory?(extracted)
+      FileUtils.mkdir_p(extracted)
+      ok = info[:ext] == "zip" ? system("unzip", "-q", archive, "-d", extracted) : system("tar", "xzf", archive, "-C", extracted)
+      abort "Falha ao abrir o NW.js (#{target})" unless ok
+    end
+    runtime = Dir.children(extracted).map { |name| File.join(extracted, name) }.find { |path| File.directory?(path) }
+    folder = source_game.join("desktop-builds", "#{base}-#{target}")
+    FileUtils.rm_rf(folder)
+    FileUtils.mkdir_p(folder.dirname)
+    FileUtils.cp_r(runtime, folder.to_s)
+    FileUtils.mv(folder.join(info[:exe]).to_s, folder.join(info[:out]).to_s)
+        app = folder.join("package.nw")
+    FileUtils.cp_r(build_output.to_s, app.to_s)
+    FileUtils.rm_f(app.join(".generated-by-last-torch-build"))
+    app.join("package.json").write(JSON.pretty_generate(
+      "name" => base, "main" => "index.html",
+      "window" => { "title" => title, "width" => 1280, "height" => 720, "min_width" => 640, "min_height" => 360 },
+      "chromium-args" => "--autoplay-policy=no-user-gesture-required"
+    ))
+    folder.join("README.txt").write("#{title}\n\nRun #{info[:out]} (#{target == 'win-x64' ? 'double-click' : 'in a terminal: ./' + info[:out]}). No installation or internet needed.\nF11 toggles fullscreen.\n")
+    zip = folder.dirname.join("#{folder.basename}.zip")
+    FileUtils.rm_f(zip)
+    system("zip", "-qr", zip.to_s, folder.basename.to_s, chdir: folder.dirname.to_s) || abort("zip falhou (instale o comando zip)")
+    puts "Desktop #{target}: #{zip} (#{format('%.0f', zip.size / 1_048_576.0)} MiB)"
+  end
 end
 
 # `--serve`: depois de gerar, abre o pacote em http://localhost:8000 (o jogo não roda abrindo o index.html do disco:

@@ -2,7 +2,7 @@
 layout: default
 title: "Heróis de Last Torch: quem jogar e como cada um luta"
 seo_title: "Last Torch: Heróis"
-description: "Conheça os heróis de Last Torch: Demon Hunter, Rowan, Padre Avgustino, Gudran, Ninja Kuro, Azael e Capitão Brutos, com seus bônus e como liberar cada um."
+description: "Conheça os heróis de Demon Hunter: The Last Torch, Rowan, Padre Avgustino, Gudran, Ninja Kuro, Azael e Capitão Brutos, com seus bônus e como liberar cada um."
 lang: pt
 translation_id: last-torch-heroes
 last_updated: 2026-11-22

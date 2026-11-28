@@ -93,12 +93,12 @@ last_updated: 2026-11-10
 
 <section class="home-feature home-feature--games" aria-labelledby="games-title">
     <div class="home-feature__art">
-        <img src="{{ '/assets/images/common/mini-game/last_torch_cover.jpeg' | relative_url }}" alt="Arte do jogo Last Torch: Demon Hunter" loading="lazy">
+        <img src="{{ '/assets/images/common/mini-game/last_torch_cover.jpeg' | relative_url }}" alt="Arte do jogo Demon Hunter: The Last Torch" loading="lazy">
     </div>
     <div class="home-feature__content">
         <p class="section-label">Experiência em destaque</p>
         <h2 id="games-title">A névoa está avançando. Mantenha a tocha viva.</h2>
-        <p><em>Last Torch: Demon Hunter</em> é um jogo rápido de ação e sobrevivência dentro do mundo de Yara. Defenda a chama, afaste a escuridão e descubra quanto tempo consegue resistir.</p>
+        <p><em>Demon Hunter: The Last Torch</em> é um jogo rápido de ação e sobrevivência dentro do mundo de Yara. Defenda a chama, afaste a escuridão e descubra quanto tempo consegue resistir.</p>
         <ul class="home-feature__details">
             <li>Gratuito para jogar no navegador</li>
             <li>Ação, sobrevivência e progressão</li>

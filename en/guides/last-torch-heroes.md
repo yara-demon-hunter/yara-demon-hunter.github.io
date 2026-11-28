@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Last Torch Heroes: Who to Play and How They Fight"
-description: "Meet the heroes of Last Torch: Demon Hunter, Rowan, Father Avgustino, Gudran, Ninja Kuro, Azael and Captain Brutos, with their perks and how to unlock each one."
+description: "Meet the heroes of Demon Hunter: The Last Torch, Rowan, Father Avgustino, Gudran, Ninja Kuro, Azael and Captain Brutos, with their perks and how to unlock each one."
 lang: en
 translation_id: last-torch-heroes
 last_updated: 2026-11-22

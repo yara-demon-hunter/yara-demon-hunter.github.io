@@ -14,9 +14,15 @@ ruby mini_games/last_torch/build-standalone.rb --platform=gamemonetize
 # Todas as plataformas de uma vez
 ruby mini_games/last_torch/build-standalone.rb --platform=all
 
-# Demo para o itch.io: vai até o fim da tela 3 (Swamp), com a marca DEMO e o aviso de fim
-# Sai em standalone-build-demo/ e standalone-build-demo.zip (index.html na raiz). --demo-url=ENDEREÇO muda o botão "jogo completo"
+# Demo para o itch.io: vai até a onda 3 (chefe Azael), com a marca DEMO e o aviso de fim
+# Sai em standalone-build-demo/ e standalone-build-demo.zip (index.html na raiz). --demo-url=ENDEREÇO mostra o botão "PLAY THE FULL GAME" no aviso final (sem ele, o aviso só diz que é preciso adquirir o jogo, sem botão)
 ruby mini_games/last_torch/build-standalone.rb --demo --demo-url=https://seu.link/jogo
+ruby mini_games/last_torch/build-standalone.rb --demo # SEM BOTAO DE IR PRO SITE
+ruby mini_games/last_torch/build-standalone.rb --demo --serve # JOGAR
+
+# Programa de desktop (para vender o zip): Windows e Linux, offline, sem servidor. Combina com --demo
+ruby mini_games/last_torch/build-standalone.rb --desktop
+ruby mini_games/last_torch/build-standalone.rb --desktop --demo
 
 # Lista as plataformas
 ruby mini_games/last_torch/build-standalone.rb --list
@@ -27,6 +33,29 @@ ruby mini_games/last_torch/build-standalone.rb --platform=gamemonetize --serve
 ```
 
 Precisa do comando `zip` para criar o `.zip`. As pastas `standalone-build/` e `platform-builds/` são geradas e ficam fora do git.
+
+
+# DESKTOP VERSION
+```bash
+ruby mini_games/last_torch/build-standalone.rb --desktop          # jogo completo (o que você vende)
+ruby mini_games/last_torch/build-standalone.rb --desktop --demo   # demo em versão desktop (opcional)
+```
+## How to Play (Windows & Linux)
+
+**Windows**
+1. Download `last-torch-win-x64.zip`.
+2. Extract the zip.
+3. Open the extracted folder and double-click `LastTorch.exe`.
+
+**Linux**
+1. Download `last-torch-linux-x64.zip`.
+2. Extract the zip.
+3. Open the extracted folder in a terminal and run `./LastTorch`.
+
+- No installation required.
+- On the first launch, NW.js (the embedded runtime) will be downloaded automatically. Internet is only needed for this first launch.
+- Press **F11** to toggle fullscreen.
+- A `README.txt` is included inside the extracted folder.
 
 ## Como o build monta o pacote
 
@@ -88,4 +117,8 @@ Abra o jogo com um SDK falso: defina `window.PLATFORM_NAME` e `window.sdk.showBa
 
 ## Versão demo (`--demo`)
 
-O build grava `window.DEMO_BUILD = { lastScreen: 2, url }` no `index.html`; `js/platform/demo.js` lê isso. Mostra a marca **DEMO** no canto de baixo e, depois de vencer o chefe do Swamp e a caminhada no mapa, em vez de abrir o Graveyard aparece o aviso de fim (gancho em `finishHour`, `js/systems/night.js`). Para mudar até onde vai a demo, troque `DEMO_LAST_SCREEN` em `build-standalone.rb`. Para ver no site sem build: `last_torch.html?demo`. Também combina com plataforma (`--platform=X --demo` gera `platform-builds/X-demo/`).
+O build grava `window.DEMO_BUILD = { lastScreen: 0, url }` no `index.html`; `js/platform/demo.js` lê isso. Mostra a marca **DEMO** no canto de baixo e, depois de vencer o chefe da onda 3 e a caminhada no mapa, em vez de abrir a tela 2 aparece o aviso de fim (gancho em `finishHour`, `js/systems/night.js`). Para mudar até onde vai a demo, troque `DEMO_LAST_SCREEN` em `build-standalone.rb`. Para ver no site sem build: `last_torch.html?demo`. Também combina com plataforma (`--platform=X --demo` gera `platform-builds/X-demo/`).
+
+## Versão desktop (`--desktop`)
+
+Embrulha o pacote no **NW.js** (um Chromium embutido): o comprador extrai o zip e abre `LastTorch.exe` (Windows) ou `./LastTorch` (Linux), sem instalar nada e sem internet. Saída em `desktop-builds/`: `last-torch-win-x64.zip` e `last-torch-linux-x64.zip` (~160 MiB cada); com `--demo`, `last-torch-demo-*`. O NW.js (versão fixa 0.92.0) é baixado uma vez para `~/.cache/last_torch/`. Não combina com `--platform`. Mac não está incluído (exige outro formato de pacote). Em 28/11/2026 os zips foram gerados, mas o programa ainda **não foi aberto** para teste: abra o do seu sistema antes de vender. O jogo salva no perfil do NW.js (separado do navegador).

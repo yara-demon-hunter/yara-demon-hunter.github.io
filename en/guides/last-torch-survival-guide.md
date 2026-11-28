@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Last Torch Beginner's Guide: Survive the Night"
-description: "Learn how to protect the torch, build your skills, spend gold at camp, and prepare for the bosses in Last Torch: Demon Hunter."
+description: "Learn how to protect the torch, build your skills, spend gold at camp, and prepare for the bosses in Demon Hunter: The Last Torch."
 lang: en
 translation_id: last-torch-survival-guide
 last_updated: 2026-11-26

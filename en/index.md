@@ -92,12 +92,12 @@ last_updated: 2026-11-10
 
 <section class="home-feature home-feature--games" aria-labelledby="games-title">
     <div class="home-feature__art">
-        <img src="{{ '/assets/images/common/mini-game/last_torch_cover.jpeg' | relative_url }}" alt="Last Torch: Demon Hunter game art" loading="lazy">
+        <img src="{{ '/assets/images/common/mini-game/last_torch_cover.jpeg' | relative_url }}" alt="Demon Hunter: The Last Torch game art" loading="lazy">
     </div>
     <div class="home-feature__content">
         <p class="section-label">Featured experience</p>
         <h2 id="games-title">The fog is moving. Keep the torch alive.</h2>
-        <p><em>Last Torch: Demon Hunter</em> is a quick action survival game set in Yara's world. Defend the flame, push back the darkness, and see how long you can last.</p>
+        <p><em>Demon Hunter: The Last Torch</em> is a quick action survival game set in Yara's world. Defend the flame, push back the darkness, and see how long you can last.</p>
         <ul class="home-feature__details">
             <li>Free to play in your browser</li>
             <li>Action, survival and progression</li>

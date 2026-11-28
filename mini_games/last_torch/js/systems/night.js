@@ -26,6 +26,8 @@ import { warmSceneryMonsters } from '../render/monster_sprites.js';
 import { rollWaveEvent } from './wave_events.js';
 import { placeHeroAtSpawn } from './player.js';
 import { buildHourPlan, clearBattleEffects, prepareBossSummon, resetFieldForNewTurn, spawnOpening } from './spawner.js';
+import { platform } from '../platform/platform.js';
+import { isBeyondDemo, showDemoEnd } from '../platform/demo.js';
 
 // --- A NOITE ---
 // Fases de uma hora: HUNT (caçada) -> CLEAR (onda de fogo, ouro vem todo, tempo para pegar os itens) ->
