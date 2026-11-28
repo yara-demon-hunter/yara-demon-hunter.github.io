@@ -23,3 +23,4 @@ exclude:
   # Imagens de referência de arte dos mini games: só guiam o desenho em código, nenhuma página as carrega
   - mini_games/yara-rpg/art_reference
   - mini_games/wild-push-smash/art_reference
+  - mini_games/last_torch/previews/gameplay/last_torch_phoenix_gameplay_1920x1080.mp4
