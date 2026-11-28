@@ -27,12 +27,18 @@ if platform_arg == "all"
   end
   exit
 end
+# --demo: versão de demonstração (itch.io), até o fim da tela 3 (Swamp), com a marca DEMO e o aviso de fim (js/platform/demo.js).
+# Sai em standalone-build-demo/ + .zip. --demo-url=ENDEREÇO: para onde vai o botão "jogo completo" (padrão: a página do jogo no site).
+demo = ARGV.include?("--demo")
+demo_url = (ARGV.find { |a| a.start_with?("--demo-url=") }&.split("=", 2)&.last) || "https://yara-demon-hunter.github.io/mini_games/last_torch/last_torch.html"
+DEMO_LAST_SCREEN = 2
 platform = platform_arg && (platforms[platform_arg] || abort("Plataforma desconhecida: #{platform_arg}. Use --list."))
 if platform
   build_output = source_game.join("platform-builds", platform_arg)
 else
-  build_output = source_game.join("standalone-build")
+  build_output = source_game.join(demo ? "standalone-build-demo" : "standalone-build")
 end
+build_output = source_game.join("platform-builds", "#{platform_arg}-demo") if platform && demo
 marker = build_output.join(".generated-by-last-torch-build")
 
 if build_output.exist? && !marker.file?
@@ -97,6 +103,11 @@ if platform
   html = html.sub("</head>") { "    <script>window.PLATFORM_NAME = #{platform_arg.to_json};</script>\n#{head.gsub(/^/, '    ')}</head>" }
 end
 
+if demo
+  config = { lastScreen: DEMO_LAST_SCREEN, url: demo_url }
+  html = html.sub("</head>") { "    <script>window.DEMO_BUILD = #{config.to_json};</script>\n</head>" }
+end
+
 # library: a cópia da biblioteca de personagens e monstros (mini_games/_library, copiada pelo sync)
 %w[js css data_model library images].each do |directory|
   FileUtils.cp_r(source_game.join(directory), build_output.join(directory))
@@ -148,6 +159,7 @@ text_files = Dir.glob(build_output.join("**/*.{html,css,js}"))
 problems = text_files.flat_map do |path|
   File.readlines(path, encoding: "UTF-8").each_with_index.filter_map do |line, index|
     clean = line.gsub("http://www.w3.org/2000/svg", "")
+    clean = clean.gsub(demo_url, "") if demo
     (platform&.dig("hosts") || []).each { |host| clean = clean.gsub("https://#{host}", "") }     # o SDK da plataforma é a única exceção
     leftover = line.match?(/\{%|\{\{/) || clean.match?(%r{https?://|['"(]//})
     "#{path}:#{index + 1}: #{line.strip}" if leftover
@@ -166,11 +178,18 @@ puts "Standalone game package created: #{build_output}"
 puts "#{files.length - 1} files, #{format('%.2f', bytes / 1_048_576.0)} MiB"
 puts "Upload the contents of this folder; index.html is the entry point."
 if platform
-  zip = build_output.dirname.join("#{platform_arg}.zip")
+  zip = build_output.dirname.join("#{build_output.basename}.zip")
   FileUtils.rm_f(zip)
   system("zip", "-qr", zip.to_s, ".", "-x", ".generated-by-last-torch-build", chdir: build_output.to_s) || abort("zip falhou (instale o comando zip)")
   puts "Plataforma #{platform['title']}: envie #{zip} (#{format('%.2f', zip.size / 1_048_576.0)} MiB); index.html na raiz do zip."
   puts "Tamanho pedido: #{platform['size'].join('x')}" if platform["size"]
+end
+
+if demo && !platform
+  zip = build_output.dirname.join("#{build_output.basename}.zip")
+  FileUtils.rm_f(zip)
+  system("zip", "-qr", zip.to_s, ".", "-x", ".generated-by-last-torch-build", chdir: build_output.to_s) || abort("zip falhou (instale o comando zip)")
+  puts "Demo: envie #{zip} (#{format('%.2f', zip.size / 1_048_576.0)} MiB) no itch.io (HTML5, index.html na raiz do zip)."
 end
 
 # `--serve`: depois de gerar, abre o pacote em http://localhost:8000 (o jogo não roda abrindo o index.html do disco:

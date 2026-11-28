@@ -27,10 +27,10 @@ export const BOSS_STATS = {
     GRAVE_KING:          { hp: 35000,  damage: 45.0, speed: 60,  physicalDef: 0.25, magicDef: 0.10 },   // 12 · Graveyard
     BRUTOS:              { hp: 60000,  damage: 53.4, speed: 37,  physicalDef: 0.30, magicDef: 0.00 },   // 15 · Village
     DEMON_LORD:          { hp: 60000,  damage: 44.5, speed: 27,  physicalDef: 0.10, magicDef: 0.10 },   // 15 · Village, só para quem joga de Brutos (no lugar dele)
-    BLOOD_COUNTESS:      { hp: 80000,  damage: 40.3, speed: 75,  physicalDef: 0.20, magicDef: 0.20 },   // 16 · Castle
-    LONG_NIGHT:          { hp: 100000, damage: 55.0, speed: 60,  physicalDef: 0.30, magicDef: 0.20 },   // 17 · Castle
-    AZAEL_FINAL:         { hp: 130000, damage: 35.0, speed: 166, physicalDef: 0.30, magicDef: 0.20 },   // 18 · Castle (a revanche do Azael)
-    DEMON_HUNTER_FINAL:  { hp: 130000, damage: 35.0, speed: 120, physicalDef: 0.20, magicDef: 0.30 }    // 18 · Castle (a revanche, quando você joga de Azael)
+    BLOOD_COUNTESS:      { hp: 80000,  damage: 40.3, speed: 75,  physicalDef: 0.10, magicDef: 0.10 },   // 16 · Castle
+    LONG_NIGHT:          { hp: 100000, damage: 55.0, speed: 60,  physicalDef: 0.20, magicDef: 0.20 },   // 17 · Castle
+    AZAEL_FINAL:         { hp: 130000, damage: 35.0, speed: 166, physicalDef: 0.20, magicDef: 0.20 },   // 18 · Castle (a revanche do Azael)
+    DEMON_HUNTER_FINAL:  { hp: 130000, damage: 35.0, speed: 120, physicalDef: 0.20, magicDef: 0.20 }    // 18 · Castle (a revanche, quando você joga de Azael)
 };
 // Escuridão: por nível acima de 1 (Escuridão 1 = valores de BOSS_STATS). Ex.: hpPerLevel 0.3 = +30% de vida a cada nível (nível 8 = +210%).
 export const BOSS_DARKNESS = { hpPerLevel: 0.3, damagePerLevel: 0.12, speedPerLevel: 0.03 };

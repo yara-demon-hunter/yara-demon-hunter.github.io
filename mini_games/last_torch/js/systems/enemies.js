@@ -897,6 +897,7 @@ function updateBubble(p, i, dt) {
             hurtPlayer(p.damage, p.x, p.y, CHARACTER_MODEL.projectileInvulnerabilitySeconds);
         }
         hurtOaks(p.x, p.y, p.burstRadius, p.damage);
+        if (Math.hypot(state.coreX - p.x, state.coreY - p.y) < p.burstRadius + CORE_MODEL.collisionRadius) hurtTorch(CORE_MODEL.bossAreaTorchDamage, state.coreX, state.coreY);
         hurtSummonsCircle(p.x, p.y, p.burstRadius, p.damage, true);       // a bolha é do Slizork (chefe)
         for (const c of shadowClones) if (c.active && Math.hypot(c.x - p.x, c.y - p.y) < p.burstRadius + 12) damageShadowClone(c, p.damage, p.x, p.y, 0.5);
         const angelB = liveAngel();
@@ -960,6 +961,8 @@ export function updateEnemyProjectiles(dt) {
         if (Math.hypot(player.x - p.x, player.y - p.y) < p.radius + CHARACTER_MODEL.collisionRadius && player.iFrames <= 0) {
             enemyProjectiles.splice(i, 1);
             hurtPlayer(p.damage, p.x - p.vx * 0.05, p.y - p.vy * 0.05, CHARACTER_MODEL.projectileInvulnerabilitySeconds);
+            // Herói colado na tocha servindo de escudo: o tiro de chefe respinga nela
+            if (p.torchDamage && BOSS_MODELS[p.owner] && Math.hypot(state.coreX - p.x, state.coreY - p.y) < CORE_MODEL.bossSplashRadius) hurtTorch(p.torchDamage, p.x, p.y);
             // Morreu, ou reviveu (o revive limpa os tiros da tela)
             if (state.phase !== 'HUNT' || enemyProjectiles.length === 0) return;
             continue;

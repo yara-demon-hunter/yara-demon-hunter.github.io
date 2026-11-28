@@ -49,6 +49,31 @@ export function saveRun(kind) {
     }
 }
 
+// A BUILD do registro acompanha o que o jogador COMPRA: o registro nasce no começo da onda, e as skills compradas depois (com pontos ganhos ao subir de
+// nível no meio da onda) não estavam nele. Morrendo e tocando em CONTINUE > KEEP MY BUILD, tudo voltava a ser ponto de skill e era preciso comprar de novo.
+// Só entram as skills compradas (árvore, atributos, poderes, Juramento) e o que a compra custou ou deu em pontos (pointsDelta). Pontos NÃO gastos, nível e XP
+// ganhos na onda NÃO entram: senão morrer de propósito renderia pontos de graça (5 pontos viravam 16 ao continuar).
+export function syncRunBuild(pointsDelta = 0) {
+    try {
+        const key = RUN_KEY + save.hero;
+        const run = JSON.parse(localStorage.getItem(key));
+        if (!run || run.version !== VERSION || run.hero !== save.hero) return;
+        if (state.turn !== run.turn) return;                // outra onda: o registro não é desta partida
+        run.skillPoints = Math.max(0, run.skillPoints + pointsDelta);
+        run.tree = { ...state.tree };
+        run.attributes = Object.fromEntries(Object.entries(attributes).map(([k, a]) => [k, a.lvl]));
+        run.passives = Object.fromEntries(Object.entries(passives).filter(([, p]) => p.lvl > 0).map(([k, p]) => [k, { lvl: p.lvl, evolved: p.evolved }]));
+        run.powers = Object.fromEntries(Object.entries(powers).filter(([, p]) => p.lvl > 0).map(([k, p]) => [k, { lvl: p.lvl, evolved: p.evolved }]));
+        run.oath = state.oath;
+        run.oathAnnounced = state.oathAnnounced;
+        run.revives = state.revives;
+        if (state.gameState === 'CAMP') run.coins = state.coins;     // no acampamento o ouro é gasto em relíquias; durante a onda, o ouro recolhido fica de fora
+        localStorage.setItem(key, JSON.stringify(run));
+    } catch {
+        // Sem localStorage: o registro fica como estava
+    }
+}
+
 // Move o registro antigo (um só) para o slot do herói dele
 function migrateLegacy() {
     try {

@@ -14,6 +14,10 @@ ruby mini_games/last_torch/build-standalone.rb --platform=gamemonetize
 # Todas as plataformas de uma vez
 ruby mini_games/last_torch/build-standalone.rb --platform=all
 
+# Demo para o itch.io: vai até o fim da tela 3 (Swamp), com a marca DEMO e o aviso de fim
+# Sai em standalone-build-demo/ e standalone-build-demo.zip (index.html na raiz). --demo-url=ENDEREÇO muda o botão "jogo completo"
+ruby mini_games/last_torch/build-standalone.rb --demo --demo-url=https://seu.link/jogo
+
 # Lista as plataformas
 ruby mini_games/last_torch/build-standalone.rb --list
 
@@ -81,3 +85,7 @@ js/platform/adapters/NOME.js   um adaptador por portal, traduz a interface para 
 Abra o jogo com um SDK falso: defina `window.PLATFORM_NAME` e `window.sdk.showBanner` (que dispara `platform:event` com `SDK_GAME_PAUSE` e, depois, `SDK_GAME_START`). Lembre que o primeiro anúncio só sai depois de `AD_GAP_MS`.
 
 **Anúncio com recompensa:** a documentação do GameMonetize (README do SDK no GitHub, lida em nov/2026) só traz `sdk.showBanner()` e três eventos (`SDK_GAME_PAUSE`, `SDK_GAME_START`, `SDK_READY`): não há anúncio com recompensa nem aviso de "assistiu até o fim". Por isso o jogo não oferece "assista para ganhar Brasas" nessa plataforma. Para saber se existe, pergunte em info@gamemonetize.com.
+
+## Versão demo (`--demo`)
+
+O build grava `window.DEMO_BUILD = { lastScreen: 2, url }` no `index.html`; `js/platform/demo.js` lê isso. Mostra a marca **DEMO** no canto de baixo e, depois de vencer o chefe do Swamp e a caminhada no mapa, em vez de abrir o Graveyard aparece o aviso de fim (gancho em `finishHour`, `js/systems/night.js`). Para mudar até onde vai a demo, troque `DEMO_LAST_SCREEN` em `build-standalone.rb`. Para ver no site sem build: `last_torch.html?demo`. Também combina com plataforma (`--platform=X --demo` gera `platform-builds/X-demo/`).

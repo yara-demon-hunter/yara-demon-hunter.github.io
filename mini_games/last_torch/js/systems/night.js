@@ -196,7 +196,11 @@ function finishHour() {
         let entered = false;
         const enterNewScreen = () => { if (!entered) { entered = true; enterScreenForTurn(state.turn); } };
         const stars = grantWaveSpoils(state.turn - 1, () => {
-            showMapTransition(screenIndexOf(state.turn - 1), screenIndexOf(state.turn), () => { enterNewScreen(); openCamp(false, stars); });
+            showMapTransition(screenIndexOf(state.turn - 1), screenIndexOf(state.turn), () => {
+                // Versão demo (js/platform/demo.js): a tela seguinte não existe; no lugar do acampamento, o aviso de fim da demo
+                if (isBeyondDemo(state.turn)) { platform.gameplayStop(); showDemoEnd(() => location.reload()); return; }
+                enterNewScreen(); openCamp(false, stars);
+            });
             enterNewScreen();                                 // o mapa já está na tela (showMapTransition o mostra na hora): o cenário novo se monta por trás dele
         });
         return;

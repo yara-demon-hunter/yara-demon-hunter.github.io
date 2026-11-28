@@ -621,9 +621,9 @@ export const FIREBALLS = {
 export const BLUE_TORCH = {
     light: 0.25,                // raio da luz da tocha
     warmth: 0.2,                // alcance do calor (onde cura o herói)
-    fireDamage: 0.3,            // dano dos golpes da tocha (Flame Sentinel, Hearth Ring, Solar Wall)
+    fireDamage: 1.5,            // dano dos golpes da tocha (Flame Sentinel, Hearth Ring, Solar Wall)
     chill: 0.25,                // lentidão em quem está dentro do calor
-    brittle: 0.15,              // quem está lento leva mais dano dos golpes de fogo da tocha
+    brittle: 0.50,              // quem está lento leva mais dano dos golpes de fogo da tocha
     color: '#60a5fa'
 };
 
@@ -645,7 +645,7 @@ export const HEARTH_PHOENIX = {
     range: 360,                 // a partir da tocha
     speed: 330,
     turnRate: 8,
-    boltDamage: 1.7,            // x dano de feitiço
+    boltDamage: 3.0,            // x dano de feitiço
     hoverY: -170,               // acima da chama
     orbit: 125,                 // raio do voo em volta da tocha
     orbitFlat: 0.5,             // achatamento da elipse (1 = círculo)
@@ -658,7 +658,7 @@ export const HEARTH_PHOENIX = {
     breathRange: 270,           // comprimento do jato a partir do bico
     breathArc: 0.6,             // abertura do cone (radianos, do lado de fora de um lado ao outro)
     breathTick: 0.15,           // segundos entre os danos
-    breathDamage: 0.55,         // x dano do fogo da tocha, por pulso (em todos no cone)
+    breathDamage: 2.5,         // x dano do fogo da tocha, por pulso (em todos no cone)
     breathBurnSeconds: 3,       // quem foi pego segue queimando
     breathTurn: 2.2             // velocidade com que o jato acompanha o alvo (rad/s)
 };
@@ -671,7 +671,7 @@ export const PHOENIX_REBORN = {
     healRatio: 0.45,            // vida com que o herói levanta
     invulnerableSeconds: 2.5,
     radius: 300,                // o pulso de fogo em volta de quem foi salvo
-    damage: 3,                  // x dano de feitiço
+    damage: 10,                  // x dano de feitiço
     knockback: 760
 };
 
@@ -686,11 +686,11 @@ export const PHOENIX_PACT = {
     range: 340,
     speed: 330,
     turnRate: 8,
-    boltDamage: 2.2,            // x dano de feitiço
+    boltDamage: 4.2,            // x dano de feitiço
     splashRadius: 52,
-    splashRatio: 0.5,           // dano nos vizinhos, em relação ao golpe
-    burnRatio: 0.35,            // queimadura por segundo, em relação ao golpe
-    burnSeconds: 2
+    splashRatio: 1.5,           // dano nos vizinhos, em relação ao golpe
+    burnRatio: 0.55,            // queimadura por segundo, em relação ao golpe
+    burnSeconds: 3
 };
 
 // Shadow Shackle: a corrente voa até o monstro mais forte ao alcance da adaga e o prende naquele ponto. Só tira o andar:

@@ -128,11 +128,11 @@ export const POWER_MODELS = {
         },
         // range: o comprimento do cone (e a distância em que o sopro dispara); halfAngle: metade da abertura (radianos); dps: dano de feitiço por segundo; burnDps/burnSeconds: a queimadura que fica
         levels: [
-            { cooldown: 8, range: 250, halfAngle: 0.22, dps: 0.45, burnDps: 0.3, burnSeconds: 2 },
-            { cooldown: 7.5, range: 270, halfAngle: 0.24, dps: 0.55, burnDps: 0.38, burnSeconds: 2.5 },
-            { cooldown: 7, range: 295, halfAngle: 0.26, dps: 0.65, burnDps: 0.46, burnSeconds: 3 },
-            { cooldown: 6.5, range: 320, halfAngle: 0.28, dps: 0.78, burnDps: 0.54, burnSeconds: 3.3 },
-            { cooldown: 6, range: 345, halfAngle: 0.3, dps: 0.9, burnDps: 0.62, burnSeconds: 3.6 }
+            { cooldown: 8, range: 250, halfAngle: 0.22, dps: 0.6, burnDps: 0.3, burnSeconds: 2 },
+            { cooldown: 7.5, range: 270, halfAngle: 0.24, dps: 0.8, burnDps: 0.38, burnSeconds: 2.5 },
+            { cooldown: 7, range: 295, halfAngle: 0.26, dps: 1.0, burnDps: 0.46, burnSeconds: 3 },
+            { cooldown: 6.5, range: 320, halfAngle: 0.28, dps: 1.5, burnDps: 0.54, burnSeconds: 3.3 },
+            { cooldown: 6, range: 450, halfAngle: 0.3, dps: 2.2, burnDps: 0.62, burnSeconds: 5.3 }
         ],
         knockback: 12,
         breathSeconds: 3,        // quanto dura o sopro
@@ -190,10 +190,10 @@ export const POWER_MODELS = {
         // range: o comprimento do cone (e a distância em que o sopro dispara); halfAngle: metade da abertura (radianos); dps: dano de feitiço por segundo
         levels: [
             { cooldown: 8, range: 150, halfAngle: 0.52, dps: 0.5, freeze: 1.0 },
-            { cooldown: 7.5, range: 165, halfAngle: 0.58, dps: 0.55, freeze: 1.3 },
-            { cooldown: 7, range: 180, halfAngle: 0.64, dps: 0.6, freeze: 1.6 },
-            { cooldown: 6.5, range: 195, halfAngle: 0.7, dps: 0.7, freeze: 1.9 },
-            { cooldown: 6, range: 210, halfAngle: 0.78, dps: 0.8, freeze: 2.2 }
+            { cooldown: 7.5, range: 165, halfAngle: 0.58, dps: 0.8, freeze: 1.3 },
+            { cooldown: 7, range: 180, halfAngle: 0.64, dps: 1.0, freeze: 1.6 },
+            { cooldown: 6.5, range: 195, halfAngle: 0.7, dps: 1.5, freeze: 1.9 },
+            { cooldown: 6, range: 210, halfAngle: 0.78, dps: 2.1, freeze: 2.2 }
         ],
         knockback: 25,
         breathSeconds: 3,        // quanto dura o sopro

@@ -33,6 +33,8 @@ export const ACHIEVEMENTS = [
     { id: 'sworn4', group: 'trophy', icon: '📕', name: 'The Dark Pays in Kind', desc: 'Reach Wave 8 under the Oath of Ruin.', stat: 'oath_oathRuin', target: 8 },
     { id: 'sworn5', group: 'trophy', icon: '🦌', name: 'The Forest Remembers', desc: 'Reach Wave 8 under the Oath of the Wild.', stat: 'oath_oathWild', target: 8 },
     { id: 'darkness8', group: 'trophy', icon: '👑', name: 'Lightbringer', desc: 'Win a night on Darkness 8.', stat: 'bestDarknessWon', target: 8 },
+    // 28/11/2026: desafio para quem já conhece o jogo. O tempo é o jogado na noite inteira, somando as tentativas de CONTINUAR (run.playedSeconds); pausa e menus não contam
+    { id: 'speedrun', group: 'trophy', icon: '⏱️', name: 'Speed Hunter', desc: 'Beat the game in under 1 hour of play time (continues count).', stat: 'speedWins', target: 1 },
 
     // --- FAÇANHAS ---
     { id: 'multi3', group: 'feat', icon: '🔪', name: 'Triple Cut', desc: 'Slay 3 monsters at once.', stat: 'bestMultiKill', target: 3 },
@@ -70,7 +72,7 @@ export const ACHIEVEMENTS = [
 export const ACHIEVEMENT_EMBERS = {
     firstNight: 10, hour3: 10, hour4: 10, kills300: 15, kills1000: 25, evolve: 15, chests10: 15, hour6: 20, elites10: 15,
     stars3all: 40, stars5x3: 30, stars5all: 80, kills2000: 40, darkness3: 30,
-    sworn1: 20, sworn2: 20, sworn3: 20, sworn4: 20, sworn5: 20, darkness8: 80,
+    sworn1: 20, sworn2: 20, sworn3: 20, sworn4: 20, sworn5: 20, darkness8: 80, speedrun: 60,
     beast_SKELETON: 15, beast_SKELETON_CRAWLER: 10, beast_BAT: 20, beast_SHADOW_WOLF: 15, beast_VAMPIRE: 15, beast_WITCH: 10, beast_MOTH: 10, beast_BLOATER: 10, beast_ZOMBIE_WOLF: 10, beast_WRAITH: 15, beast_HEADLESS_KNIGHT: 20, beast_BONE_COLOSSUS: 25, beast_GOLEM: 20, beast_TREANT: 20, beast_NECROMANCER: 20,
     multi3: 5, dodge5: 5, multi4: 10, flawless1: 10, streak30: 15, multi6: 15, streak40: 20, dodge25: 20, flawless5: 25, multi10: 30
 };

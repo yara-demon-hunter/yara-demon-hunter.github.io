@@ -7,6 +7,8 @@ export const CORE_MODEL = {
     damageTakenPerMonster: 8,   // monstros sem torchDamage próprio
     bossHitDamage: 5,            // boss encostado na tocha: dano a cada bossHitSeconds
     bossHitSeconds: 1.6,
+    bossAreaTorchDamage: 6,      // golpe de AREA de chefe (círculo, garras, estouro de bolha) que alcança a tocha: ela também apanha, senão o herói se esconde entre ela e o chefe
+    bossSplashRadius: 80,        // tiro de chefe que acerta o herói a até este raio da tocha respinga nela
     bossStopDistance: 74,        // o boss para aqui, em vez de se jogar na chama
     // SEGUNDA CHANCE: uma vez por noite, quando o herói cai, a tocha gasta parte da chama e o traz de volta para junto
     // dela. Só até o nível de Escuridão `maxDarkness` (acima disso a noite não perdoa). 0 em maxDarkness desliga.

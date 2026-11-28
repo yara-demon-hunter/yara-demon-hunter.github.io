@@ -30,6 +30,7 @@ import { resetConversion } from '../systems/conversion.js';
 import { resetArcane } from '../systems/arcane.js';
 import { getHero, mod, refreshModifiers } from '../systems/modifiers.js';
 import { enterScreenForTurn, startHour } from '../systems/night.js';
+import { mountDemoBadge } from '../platform/demo.js';
 import { platform } from '../platform/platform.js';
 import { getMaxPlayerHp } from '../systems/stats.js';
 import { resetTorch } from '../systems/torch.js';
@@ -441,6 +442,8 @@ const END_TEXTS = {
     DAWN: { title: 'DAWN', sub: 'You kept the flame alive through the long night.' }
 };
 
+const SPEEDRUN_SECONDS = 3600;        // Speed Hunter: zerar o jogo em menos de 1 hora
+
 // Soma a partida no histórico: a noite sem fim continua a mesma partida, então conta uma vez só
 function bankRun() {
     const { run } = state;
@@ -494,6 +497,8 @@ export function triggerGameOver(reason) {
     if (reason === 'DAWN') {
         save.stats.victories++;
         save.stats.bestDarknessWon = Math.max(save.stats.bestDarknessWon, save.darkness);
+        // Desafio Speed Hunter (data_model/sanctuary.js): zerar em menos de 1 h jogada, contando as tentativas de CONTINUAR
+        if ((run.playedSeconds ?? Infinity) < SPEEDRUN_SECONDS) save.stats.speedWins = (save.stats.speedWins ?? 0) + 1;
         save.maxDarkness = Math.min(DARKNESS.maxLevel, Math.max(save.maxDarkness, save.darkness + 1));
     }
     pushStats();
@@ -564,7 +569,7 @@ export function triggerGameOver(reason) {
             hero: getHero(),
             darkness: save.darkness,
             waves: Array.from({ length: TOTAL_WAVES }, (_, i) => run.waveStars?.[i + 1] ?? 0),
-            stats: { score: state.totalScore, kills: run.kills, level: state.playerLevel, skillPoints: getSpentSkillPoints() + state.skillPoints, bosses: run.bosses, embers: embersEarned, streak: run.bestStreak, seconds: state.runTime },
+            stats: { score: state.totalScore, kills: run.kills, level: state.playerLevel, skillPoints: getSpentSkillPoints() + state.skillPoints, bosses: run.bosses, embers: embersEarned, streak: run.bestStreak, seconds: run.playedSeconds ?? state.runTime },
             rank: nightRank,
             // MENU depois do amanhecer: anúncio entre partidas, depois o menu
             onMenu: () => platform.showInterstitial().finally(returnToMenu)
@@ -664,6 +669,7 @@ export function setupScreens() {
     play.textContent = '▶ PLAY';
     play.disabled = false;
     window.finishLoading?.();
+    mountDemoBadge();
     platform.init();
     platform.loadingDone();
     // Quem fechou a aba no meio da primeira noite ainda tem runs === 0, mas tem uma noite guardada: vê o menu com o CONTINUE

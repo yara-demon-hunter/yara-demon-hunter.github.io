@@ -22,3 +22,5 @@ local_docs/
 .venv/
 mini_games/last_torch/_tests/out/
 mini_games/last_torch/platform-builds/
+mini_games/last_torch/standalone-build-demo/
+mini_games/last_torch/standalone-build-demo.zip

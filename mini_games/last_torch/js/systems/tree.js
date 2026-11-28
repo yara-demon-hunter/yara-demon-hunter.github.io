@@ -4,6 +4,7 @@ import { EVOLUTIONS, POWER_MODELS } from '../../data_model/powers.js';
 import { RELIC_BY_ID, RELIC_NODES } from '../../data_model/relics.js';
 import { TREE_BRANCHES, TREE_BY_ID, TREE_NODES } from '../../data_model/skill_tree/index.js';
 import { save, persist } from '../core/save.js';
+import { syncRunBuild } from '../core/run_save.js';
 import { attributes, audio, passives, powers, state } from '../core/state.js';
 import { prepareRaven } from '../render/raven.js';
 import { preparePhoenix } from '../render/phoenix.js';
@@ -466,6 +467,7 @@ export function buyNode(id) {
     if (!st?.canBuy) return false;
     if (document.body.classList.contains('is-map-open')) return false;       // enquanto o mapa está na tela (animação ou aberto) não se compra skill
 
+    const pointsBefore = state.skillPoints;
     if (st.currency === 'gold') state.coins -= st.cost;
     else state.skillPoints -= st.cost;
 
@@ -499,6 +501,7 @@ export function buyNode(id) {
     syncTorchMax();
     announceOath();
     updateHUD();
+    syncRunBuild(state.skillPoints - pointsBefore);            // o registro do CONTINUAR guarda a build comprada (e o que ela custou), não a do começo da onda
     if (st.currency === 'gold') audio.playPurchase();
     else audio.playCardPick(node.kind === 'evolve' ? 'evolution' : node.kind === 'power' || node.kind === 'passive' ? 'rare' : 'common');
     return true;

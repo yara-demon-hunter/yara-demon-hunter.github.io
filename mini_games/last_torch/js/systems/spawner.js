@@ -1,6 +1,6 @@
 import { TURN_DIFFICULTY, getTurnDifficulty } from '../../data_model/difficulty.js';
 import { screenOf } from '../../data_model/screens/index.js';
-import { rollElite } from '../../data_model/elites.js';
+import { ELITE_WAVE_SCALE, rollElite } from '../../data_model/elites.js';
 import { DARKNESS, HOUR_EVENTS, NIGHT, rollHourHordes } from '../../data_model/night.js';
 import { save } from '../core/save.js';
 import { BOSS_MODELS, BOSS_SPAWNING, chooseBossType, createBoss, hasDuel, isBossTurn } from '../../data_model/bosses.js';
@@ -98,7 +98,7 @@ export function spawnElite() {
     const e = addMonster(type, x, y, { emerge });
     const elite = rollElite();
     e.elite = elite;
-    e.hp = e.maxHp = Math.round(e.maxHp * elite.hp);
+    e.hp = e.maxHp = Math.round(e.maxHp * elite.hp * (1 + ELITE_WAVE_SCALE * (state.turn - 1)));
     e.speed *= elite.speed;
     e.radius *= elite.radiusScale;
     e.damage *= elite.damage;

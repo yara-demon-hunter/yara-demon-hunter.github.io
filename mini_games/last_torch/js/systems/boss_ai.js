@@ -967,6 +967,10 @@ export function updateTelegraphs(dt) {
             shakeScreen(7);
             audio.playBlast();
             if (hit) hurtPlayer(t.damage, t.lines[1].x1, t.lines[1].y1, 0.5);
+            // A tocha também apanha se algum risco passa por ela
+            if (t.lines.some(L => distanceToSegment(state.coreX, state.coreY, L.x1, L.y1, L.x2, L.y2) < t.width / 2 + CORE_MODEL.collisionRadius)) {
+                hurtTorch(CORE_MODEL.bossAreaTorchDamage, state.coreX, state.coreY);
+            }
             for (const L of t.lines) { hurtSummonsSegment(L.x1, L.y1, L.x2, L.y2, t.width, t.damage, true); hurtOaksOnSegment(L.x1, L.y1, L.x2, L.y2, t.width, t.damage); hurtClonesSegment(L.x1, L.y1, L.x2, L.y2, t.width, t.damage); }
         } else if (t.kind === 'circle') {
             addShockwave(t.x, t.y, { radius: t.radius, color: t.shockColor ?? '#f87171', width: 7, seconds: 0.3 });
@@ -984,8 +988,10 @@ export function updateTelegraphs(dt) {
                 player.rootGoo = true;
             }
             // Boss lutando perto da tocha: o círculo que pega a chama também a fere
-            if (t.torchDamage && Math.hypot(state.coreX - t.x, state.coreY - t.y) < t.radius + CORE_MODEL.collisionRadius) {
-                hurtTorch(t.torchDamage, state.coreX, state.coreY);
+            // (golpe de chefe sem dano próprio na tocha: vale o padrão, para o herói não se esconder atrás dela; a gosma fica de fora)
+            const torchHit = t.torchDamage || (t.boss !== false && !t.goo ? CORE_MODEL.bossAreaTorchDamage : 0);
+            if (torchHit && Math.hypot(state.coreX - t.x, state.coreY - t.y) < t.radius + CORE_MODEL.collisionRadius) {
+                hurtTorch(torchHit, state.coreX, state.coreY);
             }
         } else if (t.kind === 'grave') {
             if (t.onSpawn) t.onSpawn();                      // esqueleto aliado do Summon Skeletons (js/systems/powers.js)

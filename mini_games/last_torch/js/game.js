@@ -70,6 +70,8 @@ function isIdle() {
 export function update(dt) {
     if (state.gameState !== 'PLAYING') return;
     dt = Math.min(dt, 0.05);
+    // Tempo jogado da noite inteira (a tela final mostra): vive em state.run, que o CONTINUAR devolve. state.runTime volta a 0 a cada partida/continue
+    state.run.playedSeconds = (state.run.playedSeconds ?? 0) + dt;
 
     // Hit stop e câmera lenta: a lógica anda com o dt do efeito; tremor e clarão seguem no tempo real
     updateRealTimeEffects(dt);
