@@ -38,7 +38,7 @@ export const PASSIVE_SKILL_MODELS = {
         type: 'skill',      // aprendida na árvore de skills, com pontos (custo em pontos: data_model/skill_tree)
         desc: "Your final combo hit becomes a whirlwind that spins around you, striking every enemy in a wider circle.",
     },
-    mirrorWard: {
+    returnFire: {
         name: 'Return Fire',
         icon: '🪞',
         cost: 60,
@@ -156,7 +156,7 @@ export const PASSIVE_SKILL_MODELS = {
         cost: 70,
         maxLvl: 1,
         type: 'skill',      // aprendida na árvore de skills, com pontos (custo em pontos: data_model/skill_tree)
-        desc: "Every dash leaves a trail of smoke. Monsters inside it slow down, and the hits they take have a chance to be critical.",
+        desc: "A dash leaves a trail of smoke (it recharges for a few seconds, so chained dashes do not stack it). Monsters inside it slow down, and the hits they take have a chance to be critical.",
     },
     flameBlade: {
         name: 'Flaming Sword',
@@ -164,7 +164,8 @@ export const PASSIVE_SKILL_MODELS = {
         cost: 90,
         maxLvl: 1,
         type: 'skill',      // aprendida na árvore de skills, com pontos (custo em pontos: data_model/skill_tree)
-        desc: "Your sword catches fire. Every cut burns monsters, and a burning monster that dies passes the fire to others nearby. Under the Oath of the Hearth, burn damage doubles.",
+        desc: "Your sword catches fire and hits harder, with blade and magic damage at once. Every cut burns monsters, and a burning monster that dies passes the fire on. Combined with other skills it changes them: Crimson Tide's crescents (and the Executioner's fan) fly in flames and burn what they cross, and the Whirlwind spins in fire. Under the Oath of the Hearth, burn damage doubles.",
+        mods: { bladeDamage: 0.15 },          // 30/11/2026: a lâmina em chamas bate mais forte (soma-se ao dano de lâmina); a magia vem junto em cada corte (FLAME_BLADE.magicRatio)
     },
     fireballs: {
         name: 'Fireballs',
@@ -457,7 +458,7 @@ export const PASSIVE_SKILL_MODELS = {
     acornPouch: { name: 'Acorn Pouch', icon: '🌰', cost: 300, maxLvl: 1, desc: 'Seeds, saplings and oaks grow 30% faster.', mods: { oakGrowth: 0.3 } },
     mossyStone: { name: 'Mossy Stone', icon: '🪨', cost: 900, maxLvl: 1, desc: 'Roots hold monsters 30% longer.', mods: { rootSeconds: 0.3 } },
     sporeJar: { name: 'Spore Jar', icon: '🫙', cost: 2000, maxLvl: 1, desc: 'Spore clouds and poison hit 25% harder.', mods: { poison: 0.25 } },
-    wolfTotem: { name: 'Wolf Totem', icon: '🐾', cost: 3800, maxLvl: 1, desc: 'Your wolf bites 20% harder and has 20% more health.', mods: { wolfPower: 0.2 } },
+    wolfTotem: { name: 'Wolf Totem', icon: '🐾', cost: 3800, maxLvl: 1, desc: 'Your wolves bite 20% harder and have 20% more health.', mods: { wolfPower: 0.2 } },
     dewVial: { name: 'Dew Vial', icon: '💧', cost: 300, maxLvl: 1, desc: 'Recover 0.5 health per second.', mods: { hpRegen: 0.5 } },
     sunpetal: { name: 'Sunpetal', icon: '🌼', cost: 900, maxLvl: 1, desc: '+12% spell damage, -6% spell recharge.', mods: { spellDamage: 0.12, spellHaste: 0.06 } },
     lotusBloom: { name: 'Lotus Bloom', icon: '🪷', cost: 2000, maxLvl: 1, desc: '+10% max health and recover 0.4 health per second.', mods: { maxHp: 0.1, hpRegen: 0.4 } },
@@ -514,8 +515,8 @@ export const FAN_OF_KNIVES = {
     spreadDegrees: 14           // ângulo entre uma adaga e a vizinha
 };
 
-// Mirror Ward: rebate o tiro que chega perto do herói para o monstro mais próximo
-export const MIRROR_WARD = {
+// Return Fire: rebate o tiro que chega perto do herói para o monstro mais próximo
+export const RETURN_FIRE = {
     cooldownSeconds: 5,
     catchRadius: 34,            // distância do herói em que o tiro é rebatido (além do raio do tiro)
     speedMultiplier: 1.5,
@@ -562,6 +563,7 @@ export const EXECUTIONER = {
 // Smoke Bomb: o dash deixa um rasto de fumaça. Quem está nela anda devagar e cada golpe que recebe tem uma chance extra de ser crítico
 export const SMOKE_BOMB = {
     seconds: 7,                 // quanto tempo cada nuvem fica
+    cooldownSeconds: 12,        // tempo mínimo entre dois rastos: com vários dashs seguidos só o primeiro solta fumaça (antes todo dash soltava; ficava forte demais)
     radius: 58,
     spacing: 34,                // distância entre uma nuvem e a seguinte ao longo do dash
     slow: 0.65,
@@ -596,6 +598,10 @@ export const ARCANE_BOLT = {
 };
 
 export const FLAME_BLADE = {
+    // 30/11/2026: SOZINHA a espada só põe fogo na arma, bate mais forte (lâmina +15% e, em cada corte, `magicRatio` x o dano de magia somado num número só, azul, como a Blessed Blade)
+    // e queima. As COMBINAÇÕES é que mudam o outro golpe: com a Crimson Tide a meia-lua de sangue sai em fogo e acende quem atravessa (o leque do Executioner herda); com o
+    // Whirlwind o golpe é o mesmo, mas o giro é desenhado em fogo (js/render/entities.js, drawTornado).
+    magicRatio: 0.5,
     burnRatio: 0.4,
     burnSeconds: 3,
     oathMultiplier: 2,          // sob o Oath of the Hearth
@@ -710,7 +716,7 @@ export const ROSE_PETALS = {
     durationSeconds: 5,
     radius: 170,                // raio grande, em volta do herói
     tickSeconds: 0.4,
-    damage: 0.9,                // x dano de feitiço, por pulso, em cada monstro dentro do raio
+    damage: 2.5,                // x dano de feitiço, por pulso, em cada monstro dentro do raio
     knockback: 28,              // empurrão para fora a cada pulso
     slow: 0.25,                 // e a lentidão enquanto o furacão dura
     firstDelaySeconds: 6        // a primeira vez que se forma, depois de aprender
@@ -722,11 +728,11 @@ export const ROSE_PETALS = {
 export const ROSE_WHIP = {
     cooldownSeconds: 20,        // conta a partir do lançamento
     range: 300,                 // alcance do chicote, a partir do herói
-    holdSeconds: 6,             // quanto tempo fica enrolado
+    holdSeconds: 7,             // quanto tempo fica enrolado
     bossRatio: 0.5,             // num chefe segura só esta parte do tempo
     speed: 900,                 // velocidade da ponta do chicote
-    lashDamage: 3.2,            // o açoite, x dano de feitiço
-    thornDps: 0.7,              // os espinhos, x dano de feitiço por segundo enquanto está enrolado
+    lashDamage: 2.0,            // o açoite, x dano de feitiço
+    thornDps: 2.5,              // os espinhos, x dano de feitiço por segundo enquanto está enrolado
     tickSeconds: 0.5
 };
 

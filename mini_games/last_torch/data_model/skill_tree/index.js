@@ -17,7 +17,7 @@ import { LIGHT_NODES } from './nodes/light.js';
 
 export { req, formatPercent } from './helpers.js';
 export { TREE_POINTS } from './points.js';
-export { AFFINITY_BONUS, TREE_BRANCHES, TREE_LAYOUT, affinityLabel } from './branches.js';
+export { AFFINITY_BONUS, TREE_BRANCHES, TREE_LAYOUT, affinityLabel, heroAffinityBonus } from './branches.js';
 
 export const TREE_NODES = [...BLADE_NODES, ...SHADOW_NODES, ...FLAME_NODES, ...CURSE_NODES, ...NATURE_NODES, ...LIGHT_NODES];
 

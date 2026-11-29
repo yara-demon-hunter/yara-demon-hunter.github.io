@@ -37,7 +37,7 @@ import {
     renderBolts, renderChillAura, renderDashGhosts, renderGroundFires, renderLightning,
     renderFireBreaths, renderFrostBreaths, renderIcePatches, renderLaughingSkulls, renderSpectralBlade, renderStars
 } from './powers.js';
-import { renderReflectWard } from './reflect.js';
+import { renderBossReflects, renderReflectWard } from './reflect.js';
 import { renderGuardianWard, renderSnares } from './druid.js';
 import { renderLightFront, renderLightGround } from './light.js';
 import { renderBossFx, renderCastShadows, renderTorchLight, renderVignette } from './atmosphere.js';
@@ -242,6 +242,7 @@ export function render() {
     renderNatureFront();
     renderLightFront();
     renderReflectWard();
+    renderBossReflects();
     renderCrescents();
     renderSkillHits();
     renderPhoenix();

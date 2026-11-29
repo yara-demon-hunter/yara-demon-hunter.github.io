@@ -165,7 +165,7 @@ function moveToward(a, x, y, stopAt, dt) {
 
 // --- O ATAQUE DE CADA CONVERTIDO: o mesmo golpe que ele usava contra o herói, agora contra os monstros ---
 // Tiro (bruxa, cavaleiro, pedra do golem, necromante): para a uma distância e atira um tiro que persegue o monstro (o "tiro
-// refletido" do Mirror Ward, em js/systems/enemies.js, com a cor do monstro). Soco (treant) em leque e pancada em área (golem),
+// refletido" do Return Fire, em js/systems/enemies.js, com a cor do monstro). Soco (treant) em leque e pancada em área (golem),
 // com a mesma preparação de braços. Investida (espectro, lobo zumbi): mira e dispara atravessando. Inchado: corre e explode.
 // Os outros: mordida corpo a corpo, com um tranco para a frente para o golpe aparecer.
 const GOLD = '#fde68a';

@@ -5,7 +5,7 @@ import { registerLayout } from '../layouts.js';
 
 registerLayout('river_crossing_2', {
   profile: 'landscape',
-  savedAt: 1795388245602,
+  savedAt: 1795964598581,
   baked: [4, 8, 10, 11, 3, 6, 5, 9, 7, 12],
   placed: [
     {"prop": "stump", "x": 0.2516, "y": 0.8507, "from": 4, "attrs": {"radius": 15.006, "sides": [0.898, 0.421, 0.817]}},
@@ -175,7 +175,15 @@ registerLayout('river_crossing_2', {
     {"prop": "water_current", "x": 0.0418, "y": 0.4772, "from": 12, "variant": 2, "scale": 0.988, "phase": 0.091},
     {"prop": "water_current", "x": 0.8142, "y": 0.5742, "from": 12, "variant": 0, "scale": 1.027, "phase": 0.081},
     {"prop": "water_current", "x": 0.9889, "y": 0.4784, "from": 12, "variant": 2, "scale": 1.001, "phase": 0.048},
-    {"prop": "water_current", "x": 0.8658, "y": 0.5647, "from": 12, "variant": 1, "scale": 1.027, "phase": 0.09}
+    {"prop": "water_current", "x": 0.8658, "y": 0.5647, "from": 12, "variant": 1, "scale": 1.027, "phase": 0.09},
+    {"prop": "dead_tree", "x": 0.3151, "y": 0.2048, "seed": 8156, "scale": 1},
+    {"prop": "dead_tree", "x": 0.6836, "y": 0.1658, "seed": 3687, "scale": 1},
+    {"prop": "dead_tree", "x": 0.7071, "y": 0.7578, "seed": 4636, "scale": 1},
+    {"prop": "dead_tree", "x": 0.2888, "y": 0.7436, "seed": 1473, "scale": 1},
+    {"prop": "dead_tree", "x": 0.2656, "y": 0.3117, "seed": 5406, "scale": 1},
+    {"prop": "dead_tree", "x": 0.723, "y": 0.3092, "seed": 1463, "scale": 1},
+    {"prop": "dead_tree", "x": 0.7035, "y": 0.958, "seed": 259, "scale": 1},
+    {"prop": "dead_tree", "x": 0.3251, "y": 0.9852, "seed": 1486, "scale": 1}
   ],
   // Áreas de contato: ninguém passa (x, y = centro em fração do mundo; w, h, r em unidades; rot em graus)
   colliders: [
@@ -185,6 +193,14 @@ registerLayout('river_crossing_2', {
     {"shape": "rect", "x": 0.1938, "y": 0.9072, "w": 268, "h": 78, "rot": 0, "kind": "spawn", "weight": 1, "types": ["BAT", "VAMPIRE", "MOTH", "WITCH", "WRAITH", "SHADOW_WOLF", "RIVER_EEL", "DROWNED"], "boss": false},
     {"shape": "rect", "x": 0.8412, "y": 0.9072, "w": 268, "h": 78, "rot": 0, "kind": "spawn", "weight": 1, "types": ["BAT", "VAMPIRE", "MOTH", "WITCH", "WRAITH", "SHADOW_WOLF", "RIVER_EEL", "DROWNED"], "boss": false},
     {"shape": "rect", "x": 0.8338, "y": 0.0785, "w": 268, "h": 78, "rot": 0, "kind": "spawn", "weight": 1, "types": ["BAT", "VAMPIRE", "MOTH", "WITCH", "WRAITH", "SHADOW_WOLF", "RIVER_EEL", "DROWNED"], "boss": false},
-    {"shape": "circle", "x": 0.5046, "y": 0.0847, "r": 41, "kind": "spawn", "weight": 1, "types": [], "boss": true}
+    {"shape": "circle", "x": 0.5046, "y": 0.0847, "r": 41, "kind": "spawn", "weight": 1, "types": [], "boss": true},
+    {"shape": "rect", "x": 0.3195, "y": 0.0993, "w": 31, "h": 129, "rot": 0, "kind": "behind"},
+    {"shape": "rect", "x": 0.2754, "y": 0.2026, "w": 34, "h": 128, "rot": 0, "kind": "behind"},
+    {"shape": "rect", "x": 0.6839, "y": 0.0754, "w": 34, "h": 128, "rot": 0, "kind": "behind"},
+    {"shape": "rect", "x": 0.7244, "y": 0.217, "w": 34, "h": 128, "rot": 0, "kind": "behind"},
+    {"shape": "rect", "x": 0.7074, "y": 0.6467, "w": 34, "h": 128, "rot": 0, "kind": "behind"},
+    {"shape": "rect", "x": 0.7007, "y": 0.8592, "w": 34, "h": 128, "rot": 0, "kind": "behind"},
+    {"shape": "rect", "x": 0.3168, "y": 0.876, "w": 34, "h": 128, "rot": 0, "kind": "behind"},
+    {"shape": "rect", "x": 0.2863, "y": 0.6565, "w": 34, "h": 128, "rot": 0, "kind": "behind"}
   ]
 });

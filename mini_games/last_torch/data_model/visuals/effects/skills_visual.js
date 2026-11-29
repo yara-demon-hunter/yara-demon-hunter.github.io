@@ -6,6 +6,7 @@ export const SKILLS_VISUALS = {
     warCry: { aura: 'rgba(248, 113, 113, 0.55)', radius: 34 },
     crack: { color: 'rgba(10, 8, 6, 0.85)', edge: 'rgba(168, 162, 158, 0.3)', molten: '#fb923c', moltenCore: '#fef08a', width: 3.2 },
     crescent: { color: '#dc2626', core: '#fecaca', glow: 'rgba(239, 68, 68, 0.75)', radius: 30 },
+    fireCrescent: { color: '#ea580c', core: '#fef3c7', glow: 'rgba(251, 146, 60, 0.85)' },       // os cortes de fogo da Flaming Sword (mesma forma da meia-lua da Crimson Tide)
     execution: { color: '#ef4444', core: '#fff1f2', glow: 'rgba(220, 38, 38, 0.85)', length: 34 },
     stun: { color: '#fde047', orbit: 11, dots: 3 },
 

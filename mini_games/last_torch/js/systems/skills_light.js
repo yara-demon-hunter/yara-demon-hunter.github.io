@@ -479,6 +479,8 @@ function pickBeamLine(A, level) {
 
 // Archangel: o raio sai da ponta do cajado e cruza a tela toda (como o do Gudran, js/systems/fury.js), na direção em que o anjo OLHA
 // (o gesto o vira para a maior fila de monstros antes). Fere e atordoa em pulsos tudo o que está no caminho.
+// O raio ACOMPANHA o anjo (30/11/2026, como o cone do Freezing Breath): a cada quadro ele sai da ponta do cajado e vai para onde o anjo olha agora, e o anjo vai
+// virando para o monstro que está atacando (updateAngelBeams); assim o raio varre a frente dele em vez de ficar parado na direção do disparo.
 function fireAngelBeam(A, level) {
     const E = EVOLUTIONS.guardianAngel;
     const { tip } = heroBladeTip(A, A.anim, 'angel');
@@ -489,15 +491,31 @@ function fireAngelBeam(A, level) {
         pulsesLeft: level.beamPulses, nextPulse: 0.1, pulseSeconds: level.beamPulseSeconds,
         width: level.beamWidth, damage: getSpellDamage() * level.beamDamage, stun: level.beamStun, bossStunRatio: E.bossStunRatio
     });
+    if (A.move) A.move.fixedAngle = false;          // solta a trava de direção: daqui em diante o anjo vira para o alvo e o raio vai junto
     screenFlash('#ffffff', 0.12);
     shakeScreen(3);
     audio.playAngelBeam?.();
 }
 
 function updateAngelBeams(dt) {
+    // Enquanto o raio dura, o anjo vira para o alvo (A.angle) com a mesma suavidade do cone do Freezing Breath: depois do gesto do cajado o corpo dele não segue mais
+    // o rumo sozinho, então a direção é guiada aqui, e o raio (abaixo) acompanha o corpo
+    if (L.angelBeams.length && L.angel.on && L.angel.anim) L.angel.anim.facing = lerpAngle(L.angel.anim.facing, L.angel.angle, Math.min(1, dt * 7));
     for (let i = L.angelBeams.length - 1; i >= 0; i--) {
         const b = L.angelBeams[i];
         b.age += dt;
+        // O raio acompanha o anjo: sai da ponta do cajado e aponta para onde ele olha agora (o rumo do dano e o do desenho são os mesmos: ox/oy, dx/dy, sx/sy)
+        if (L.angel.on && L.angel.anim) {
+            const { tip } = heroBladeTip(L.angel, L.angel.anim, 'angel');
+            const facing = L.angel.anim.facing;
+            b.angle = facing;
+            b.dx = Math.cos(facing);
+            b.dy = Math.sin(facing);
+            b.sx = tip.x;
+            b.sy = tip.y;
+            b.ox = L.angel.x;
+            b.oy = L.angel.y;
+        }
         while (b.pulsesLeft > 0 && b.age >= b.nextPulse) {
             b.pulsesLeft--;
             b.nextPulse += b.pulseSeconds;

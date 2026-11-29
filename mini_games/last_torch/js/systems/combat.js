@@ -183,8 +183,8 @@ export function updateAutoAttack(dt) {
             // Em pleno dash a marca espera: é o dash que vai detoná-la, com o bônus
             if (e.marked > 0 && player.dashTimer <= 0) detonateMark(e, false);
         },
-        // Blessed Blade (Avgustino): a lâmina benta soma uma parte pequena da magia a cada golpe (um número só, azul)
-        passives.blessedBlade.lvl > 0 ? getSpellDamage() * BLESSED_BLADE.magicRatio : 0);
+        // Magia somada a cada golpe (um número só, azul): a lâmina benta (Avgustino) e a Flaming Sword (lâmina e magia ao mesmo tempo)
+        (passives.blessedBlade.lvl > 0 ? getSpellDamage() * BLESSED_BLADE.magicRatio : 0) + (passives.flameBlade.lvl > 0 ? getSpellDamage() * FLAME_BLADE.magicRatio : 0));
     if (hits > 0) feedBloodlust();         // Bloodlust: cada golpe que acerta alguém soma um stack (não precisa matar: com só um chefe em campo ela também sobe)
     launchCrescent(atkAngle);
     if (hits > 0) {

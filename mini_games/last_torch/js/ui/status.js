@@ -11,6 +11,7 @@ import {
 import { getHero } from '../systems/modifiers.js';
 import { getHourName } from '../../data_model/night.js';
 import { STAT_GROUPS, getFuryGroup } from './stat_sheet.js';
+import { AFFINITY_BONUS, TREE_BRANCHES, heroAffinityBonus } from '../../data_model/skill_tree/index.js';
 
 // --- STATUS ---
 // O medalhão pausa a partida e mostra a build: stats, poderes e relíquias. Som, efeitos e controles ficam em settings.js.
@@ -42,10 +43,24 @@ function createStatRow({ name, note, level, value, empty, tone }) {
     return item;
 }
 
+// Bônus dos caminhos do herói (afinidade): ficam aqui, na build, e não escritos na árvore (lá não há espaço). Uma linha por ramo com bônus.
+function getPathGroup() {
+    const hero = getHero();
+    const rows = [];
+    const add = (key, text) => rows.push({
+        name: TREE_BRANCHES[key].path.replace(/\b(\w)(\w*)/g, (m, a, b) => a + b.toLowerCase()), note: `Bonus for the skills of the ${TREE_BRANCHES[key].name.toLowerCase()} path.`,
+        icon: TREE_BRANCHES[key].icon, amount: () => 1, format: () => text
+    });
+    if (hero.affinity) add(hero.affinity, hero.affinityMods ? (hero.affinityLabel ?? '') : `+${Math.round(heroAffinityBonus(hero) * 100)}% damage`);
+    for (const key of hero.extraAffinities ?? []) add(key, `+${Math.round(AFFINITY_BONUS * 100)}% damage`);
+    for (const [key, bonus] of Object.entries(hero.affinityBonuses ?? {})) add(key, `+${Math.round(bonus * 100)}% damage`);
+    return rows.length ? { title: 'Path bonuses', rows } : null;
+}
+
 function renderStats() {
     const list = document.getElementById('shopList');
     list.innerHTML = '';
-    [getFuryGroup(), ...STAT_GROUPS].filter(Boolean).forEach(({ title, summary, rows }) => {
+    [getPathGroup(), getFuryGroup(), ...STAT_GROUPS].filter(Boolean).forEach(({ title, summary, rows }) => {
         const heading = document.createElement('h3');
         heading.className = 'stat-group';
         heading.textContent = title;

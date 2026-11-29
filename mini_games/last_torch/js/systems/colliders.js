@@ -199,6 +199,8 @@ export function applyColliders() {
     const target = { x: player.targetX, y: player.targetY };
     if (resolve(list, target, CHARACTER_MODEL.collisionRadius, 'hero')) { player.targetX = target.x; player.targetY = target.y; }
     for (const e of state.enemies) settle(list, e, e.radius * 0.85, 'monsters');
+    // Aliados que andam como monstros (os esqueletos do Summon Skeletons e os convertidos do Avgustino, state.converts): também não atravessam rio, parede nem prédio
+    for (const a of state.converts) settle(list, a, a.radius * 0.85, 'monsters');
     blockShots(list, state.knives, () => 2, 'heroShots');
     blockShots(list, state.enemyProjectiles, (s) => Math.min(6, (s.radius ?? 4) * 0.5), 'monsterShots');
 }

@@ -258,11 +258,11 @@ export const POWER_MODELS = {
         // Os dois crescem com a magia do herói: quem não tem magia (magicDamage 0) invoca esqueletos que não aguentam nada, e o Gudran (magia 52) os faz ~2,6x mais firmes que o Caçador (20).
         // Eles NÃO somem pelo tempo: ficam até morrer.
         levels: [
-            { cooldown: 18, damage: 0.5, hpPerMagic: 8 },
-            { cooldown: 17, damage: 0.6, hpPerMagic: 10 },
-            { cooldown: 16, damage: 0.7, hpPerMagic: 12.5 },
-            { cooldown: 15, damage: 0.8, hpPerMagic: 15.5 },
-            { cooldown: 14, damage: 1.0, hpPerMagic: 19 }
+            { cooldown: 20, damage: 0.5, hpPerMagic: 5 },
+            { cooldown: 19, damage: 0.6, hpPerMagic: 8 },
+            { cooldown: 18, damage: 0.7, hpPerMagic: 11.5 },
+            { cooldown: 17, damage: 0.8, hpPerMagic: 13.5 },
+            { cooldown: 16, damage: 1.0, hpPerMagic: 15 }
         ],
         // Cada invocação levanta base.perCast esqueletos, cada um de um tipo sorteado (base.types). O arqueiro é frágil, o rastejante um pouco mais firme.
         // Cada esqueleto escolhe um monstro DIFERENTE para enfrentar (js/systems/conversion.js, stickyTarget)
@@ -550,11 +550,11 @@ export const POWER_MODELS = {
             );
         },
         levels: [
-            { cooldown: 4.4, count: 1, damage: 1.2, burst: 34, hpRatio: 0.6 },
-            { cooldown: 4.1, count: 1, damage: 1.5, burst: 38, hpRatio: 0.7 },
-            { cooldown: 3.8, count: 2, damage: 1.5, burst: 40, hpRatio: 0.8 },
-            { cooldown: 3.5, count: 2, damage: 1.8, burst: 44, hpRatio: 0.9 },
-            { cooldown: 3.2, count: 3, damage: 2, burst: 48, hpRatio: 1 }
+            { cooldown: 4.4, count: 1, damage: 1.2, burst: 34, hpRatio: 0.5 },
+            { cooldown: 4.1, count: 1, damage: 1.5, burst: 38, hpRatio: 1.0 },
+            { cooldown: 3.8, count: 2, damage: 1.5, burst: 40, hpRatio: 2.0 },
+            { cooldown: 3.5, count: 2, damage: 1.8, burst: 44, hpRatio: 3.0 },
+            { cooldown: 3.2, count: 3, damage: 2, burst: 48, hpRatio: 4.0 }
         ],
         range: 330,             // alcance do cajado, contado a partir do anjo
         shotSeconds: 0.3,       // tempo da bola no ar
@@ -604,13 +604,13 @@ export const POWER_MODELS = {
             );
         },
         levels: [
-            { cooldown: 13, count: 2, seconds: 1.0, dps: 0.5 },
-            { cooldown: 12, count: 3, seconds: 1.25, dps: 0.6 },
-            { cooldown: 11, count: 3, seconds: 1.50, dps: 0.7 },
-            { cooldown: 10, count: 4, seconds: 1.75, dps: 0.8 },
-            { cooldown: 9, count: 5, seconds: 2.0, dps: 0.9 }
+            { cooldown: 13, count: 2, seconds: 2.0, dps: 1.0 },
+            { cooldown: 12, count: 3, seconds: 3.0, dps: 1.5 },
+            { cooldown: 11, count: 3, seconds: 4.0, dps: 2.0 },
+            { cooldown: 10, count: 4, seconds: 5.0, dps: 2.5 },
+            { cooldown: 9, count: 5, seconds: 6.0, dps: 3.0 }
         ],
-        range: 300,             // até onde as raízes alcançam, a partir do herói
+        range: 350,             // até onde as raízes alcançam, a partir do herói
         tickSeconds: 0.5,
         bossRatio: 0.35         // fração do tempo que um boss fica preso
     },
@@ -635,7 +635,7 @@ export const POWER_MODELS = {
     },
     shelterOak: {
         name: 'Wicked Oak', icon: '🌳', maxLvl: 5,
-        desc: "A seed is thrown at the nearby monster with the most health, draining it. If it dies, a sapling grows there and heals you while you stand near it. It grows into a walking oak that lashes nearby monsters and grips the strongest monster on screen; kills speed up its growth. You have only one tree: it stays all night and can be destroyed (plant a new seed if it falls).",
+        desc: "A seed is thrown at the nearby monster with the most health, draining it. If it dies, a sapling grows there and heals you while you stand near it. It grows into a walking oak that lashes nearby monsters and lashes the strongest monster near it with a quick root whip; kills speed up its growth. You have only one tree: it stays all night and can be destroyed (plant a new seed if it falls).",
         get upgrades() {
             return this.levels.map(level =>
                 `${level.hp} oak health · ${level.reach} reach · ${formatMultiplier(level.damage)} lash every ${formatNumber(level.lashSeconds)}s · new seed ${formatNumber(level.cooldown)}s after it falls`
@@ -670,9 +670,9 @@ export const POWER_MODELS = {
         // A árvore adulta anda, bem devagar: até o monstro mais perto (dentro de reach x seekRatio) que ainda não está ao alcance
         // dos galhos; sem monstros, volta para perto do herói (se estiver a mais de heroDistance)
         walk: { speed: 9, seekRatio: 3, heroDistance: 160 },
-        // Raízes que prendem: a árvore adulta agarra o monstro MAIS FORTE da tela (maior vida) e o segura no chão por bem mais tempo que as raízes comuns,
-        // como o Shadow Shackle. O bônus de raízes do druida (ROOTS +50%, mod rootSeconds) vale aqui também; chefe segura menos (bossRatio das raízes)
-        grip: { cooldownSeconds: 15, seconds: 6.5, firstDelay: 5, dps: 0.6 }
+        // Chicote de raiz (30/11/2026; antes era um agarrão que segurava o monstro): a árvore adulta estala uma raiz como chicote no monstro MAIS FORTE perto dela
+        // (até `range` px da árvore) e pronto: um golpe rápido, sem prender. damage: múltiplo do dano de feitiço. hitAt/seconds: o instante do golpe e a duração do desenho.
+        whip: { cooldownSeconds: 3.5, firstDelay: 3, range: 240, damage: 2.5, hitAt: 0.12, seconds: 0.4, knockback: 70 }
     },
     sporePods: {
         name: 'Spore Pods', icon: '🍄', maxLvl: 5,
@@ -703,11 +703,13 @@ export const POWER_MODELS = {
             );
         },
         levels: [
-            { damage: 0.9, biteSeconds: 1.1, hp: 70 },
-            { damage: 1.2, biteSeconds: 1, hp: 85 },
-            { damage: 1.45, biteSeconds: 0.95, hp: 100 },
-            { damage: 1.7, biteSeconds: 0.9, hp: 120 },
-            { damage: 2, biteSeconds: 0.85, hp: 145 }
+            // 30/11/2026: vida cortada em cerca de 25% (era 70, 85, 100, 120, 145)
+            // 30/11/2026 (nerf): a mordida ficou mais devagar e um pouco mais fraca, cerca de 25% menos dano por segundo (era 0.9/1.1s, 1.2/1s, 1.45/0.95s, 1.7/0.9s, 2/0.85s)
+            { damage: 0.9, biteSeconds: 1.4, hp: 55 },
+            { damage: 1.15, biteSeconds: 1.3, hp: 65 },
+            { damage: 1.4, biteSeconds: 1.2, hp: 75 },
+            { damage: 1.65, biteSeconds: 1.1, hp: 90 },
+            { damage: 1.9, biteSeconds: 1.05, hp: 110 }
         ],
         runSpeed: 300,          // a corrida atrás da presa e a volta ao herói
         huntRange: 280,         // procura presa até aqui do lobo
@@ -722,6 +724,30 @@ export const POWER_MODELS = {
         regen: 0.03,            // cura por segundo (fração da vida) quando está solto perto do herói
         respawnSeconds: 12,     // o lobo caído volta depois disto
         rootedBonus: 1.6        // mordida em monstro preso por raízes
+    },
+    // The White Wolf (30/11/2026): deixou de ser a evolução do Shadow Wolf e virou uma skill própria, de 5 níveis, que se liga ao Shadow Wolf no nível 5.
+    // Passam a existir DOIS lobos (o sombra e o branco), cada um com os próprios níveis; o resto do jeito de caçar (velocidade, alcance, recuo...) é o do Shadow Wolf
+    // (spiritWolves). Cada mordida do branco deixa o monstro mais lento por um instante (não prende mais).
+    whiteWolf: {
+        name: 'The White Wolf', icon: '🌕', maxLvl: 5,
+        desc: "A second wolf, white and faster, joins your Shadow Wolf and hunts on its own. Every bite of its slows the monster for a moment. If it falls, it returns sooner than the Shadow Wolf.",
+        get upgrades() {
+            return this.levels.map(level =>
+                `${formatMultiplier(level.damage)} spell damage per bite · a bite every ${formatNumber(level.biteSeconds)}s · ${level.hp} health`
+            );
+        },
+        levels: [
+            // 30/11/2026 (nerf): mordida mais devagar e um pouco mais fraca, cerca de 25% menos dano por segundo (era 1/0.95s ... 2.2/0.75s)
+            { damage: 1, biteSeconds: 1.2, hp: 80 },
+            { damage: 1.25, biteSeconds: 1.15, hp: 100 },
+            { damage: 1.5, biteSeconds: 1.1, hp: 120 },
+            { damage: 1.8, biteSeconds: 1, hp: 145 },
+            { damage: 2.05, biteSeconds: 0.95, hp: 170 }
+        ],
+        speedBonus: 0.06,       // corre um pouco mais que o Shadow Wolf
+        respawnSeconds: 8,      // o Shadow Wolf volta em 12
+        slow: 0.5,              // fração da velocidade que a mordida tira
+        slowSeconds: 1.2        // por quanto tempo
     },
     phantomDash: {
         name: 'Phantom Rush', icon: '👻', maxLvl: 5,
@@ -801,8 +827,8 @@ export const EVOLUTIONS = {
     // só alguns pulsos, direção travada e recarga longa.
     guardianAngel: {
         name: 'Archangel', icon: '🌟',
-        desc: "The angel is sturdier and now looses a white beam of holy light across the whole screen, in the direction it faces, stunning everything in its path.",
-        levels: { hpRatio: 1.25, beamEvery: 15, beamDamage: 0.8, beamPulses: 5, beamPulseSeconds: 0.25, beamWidth: 30, beamLength: 2400, beamStun: 0.5 },
+        desc: "The angel is sturdier and now looses a white beam of holy light across the whole screen. The beam follows where the angel faces, sweeping along as it turns to the monster it attacks, stunning everything in its path.",
+        levels: { hpRatio: 5.0, beamEvery: 15, beamDamage: 5.0, beamPulses: 5, beamPulseSeconds: 0.25, beamWidth: 30, beamLength: 2400, beamStun: 2.0 },
         bossStunRatio: 0.3,
         beamCastSeconds: 1.1    // o gesto longo do cajado antes do raio (sai no meio dele)
     },
@@ -832,7 +858,7 @@ export const EVOLUTIONS = {
     graspingRoots: {
         name: 'Strangling Grove', icon: '🪴',
         desc: "Roots pin more monsters, for longer, and crush harder. Pinned monsters take extra damage from every hit; when one dies, its roots leap to the nearest monster.",
-        levels: { cooldown: 8, count: 7, seconds: 2.5, dps: 1.2 },
+        levels: { cooldown: 8, count: 7, seconds: 6.5, dps: 5.0 },
         rootedDamage: 0.3,      // o que era a Barbed Roots: preso por raízes leva mais de tudo
         spreadRange: 160
     },
@@ -842,16 +868,6 @@ export const EVOLUTIONS = {
         levels: { count: 1, cooldown: 11, seconds: 18, hp: 400, reach: 110, damage: 1.5, lashSeconds: 0.85 },
         burst: { radiusRatio: 1.6, seconds: 3, damage: 2 },
         thornBark: { damage: 0.6, rootSeconds: 1 }      // o que era o nó Thorn Bark: quem bate na árvore leva dano e fica preso
-    },
-    spiritWolves: {
-        name: 'The White Wolf', icon: '🌕',
-        desc: "The wolf turns white: stronger, tougher and faster, and it returns sooner. Every bite hamstrings: the monster is pinned for a moment.",
-        levels: { damage: 2.4, biteSeconds: 0.75, hp: 200 },
-        damageBonus: 0.12,      // o que era o Pack Instinct, agora do lobo branco
-        speedBonus: 0.06,
-        healthBonus: 0.15,
-        respawnSeconds: 7,
-        hamstringSeconds: 0.7
     },
     sporePods: {
         name: 'Plague Garden', icon: '☣️',
@@ -909,7 +925,7 @@ export const EVOLUTIONS = {
     chainLightning: {
         name: 'Wrath of Heaven', icon: '🌩️',
         desc: "Lightning leaps to more monsters and hits harder.",
-        levels: { jumps: 8, damage: 3.5 }      // sem cooldown: a recarga é a do Storm Sigil (não muda com a evolução)
+        levels: { jumps: 8, damage: 5.5 }      // sem cooldown: a recarga é a do Storm Sigil (não muda com a evolução)
     },
     soulNova: {
         name: 'Absolute Zero', icon: '🧊',

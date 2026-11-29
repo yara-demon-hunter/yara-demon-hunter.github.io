@@ -415,27 +415,29 @@ export function renderRoots() {
 // O mesmo sprite do Shadow Wolf (já montado para a partida), com brilho verde de aliado. Na corrida ele alonga, sobe um
 // pouco e deixa um rastro; na mordida dá um tranco para a frente; ferido, pisca em vermelho e mostra a barra de vida.
 const WOLF_RADIUS = 12;
+const CLAW_SECONDS = 0.55;          // o mesmo de CLAW_SECONDS em js/systems/skills_nature.js (tempo da marca de garra)
 export function renderSpiritWolves() {
     if (N.wolves.length === 0) return;
-    // The White Wolf (evolução): arte própria, o lobo branco (_library/buddies/white_wolf), montada só quando evolui
-    const white = powers.spiritWolves.evolved;
-    const sprite = getMonsterSprite(white ? 'BUDDY_WHITE_WOLF' : 'BUDDY_SHADOW_WOLF');
-    if (!sprite?.atlas) return;
+    // Dois lobos: o Shadow Wolf e o The White Wolf (arte própria, _library/buddies/white_wolf; montada só quando alguém a pede)
+    const sprites = {
+        shadow: getMonsterSprite('BUDDY_SHADOW_WOLF'),
+        white: N.wolves.some(w => w.kind === 'white') ? getMonsterSprite('BUDDY_WHITE_WOLF') : null
+    };
     const t = performance.now() / 1000;
-    const atlas = sprite.atlas;
-    const base = sprite.worldSize * (WOLF_RADIUS / sprite.radius);
-    const live = N.wolves.filter(w => !w.dead);
+    const baseOf = (sprite) => sprite.worldSize * (WOLF_RADIUS / sprite.radius);
+    const live = N.wolves.filter(w => !w.dead && sprites[w.kind]?.atlas);
     // Sombras no chão e brilhos
     for (const w of live) {
         ctx.fillStyle = 'rgba(2, 10, 6, 0.35)';
         ctx.beginPath();
         ctx.ellipse(w.x, w.y + 6, 9 - w.lift * 0.3, 3.4, 0, 0, TAU);
         ctx.fill();
-        drawGlow(ctx, white ? 'rgba(220, 238, 255, 0.9)' : 'rgba(74, 222, 128, 0.85)', w.x, w.y - w.lift, w.mode === 'hunt' ? 28 : 22, (w.mode === 'hunt' ? 0.6 : 0.4) * Math.min(1, w.age * 2));
+        drawGlow(ctx, w.kind === 'white' ? 'rgba(220, 238, 255, 0.9)' : 'rgba(74, 222, 128, 0.85)', w.x, w.y - w.lift, w.mode === 'hunt' ? 28 : 22, (w.mode === 'hunt' ? 0.6 : 0.4) * Math.min(1, w.age * 2));
     }
     // Rastro da corrida: imagens que vão sumindo
     for (const w of live) {
         if (w.mode !== 'hunt' || !w.moving || w.lift <= 0) continue;
+        const sprite = sprites[w.kind], atlas = sprite.atlas, base = baseOf(sprite);
         const f = spriteFrame(sprite, w.angle, 0.3);
         for (let k = w.trail.length - 1; k >= 1; k--) {
             const p = w.trail[k];
@@ -444,6 +446,7 @@ export function renderSpiritWolves() {
         }
     }
     for (const w of live) {
+        const sprite = sprites[w.kind], atlas = sprite.atlas, base = baseOf(sprite);
         const running = w.mode === 'hunt' && w.moving && w.lift > 0;
         const cycle = w.moving ? (t / (sprite.spec.playSeconds ?? 0.4) / (w.mode === 'hunt' ? 0.7 : 1) + w.seed) % 1 : 0;
         const f = spriteFrame(sprite, w.angle, cycle);
@@ -471,27 +474,33 @@ export function renderSpiritWolves() {
         ctx.fillStyle = ratio > 0.35 ? '#4ade80' : '#f87171';
         ctx.fillRect(w.x - 11, w.y - 17, 22 * ratio, 3);
     }
-    // Marcas de garra das mordidas: três riscos que somem
+    // Marcas de garra das mordidas: três riscos de rasgo de pata, grandes, que aparecem um depois do outro e somem devagar (verde: Shadow Wolf; branco-azulado: Lobo Branco)
     if (N.claws.length > 0) {
         ctx.lineCap = 'round';
         for (const c of N.claws) {
-            const k = 1 - c.age / 0.3;
-            ctx.globalAlpha = k;
-            for (const off of [-5, 0, 5]) {
+            const k = 1 - c.age / CLAW_SECONDS;
+            const white = c.kind === 'white';
+            const dirX = Math.cos(c.angle - 0.9), dirY = Math.sin(c.angle - 0.9);
+            [-9, 0, 9].forEach((off, idx) => {
+                const grow = Math.min(1, Math.max(0, (c.age - idx * 0.035) / 0.09));          // cada risco "corta" um instante depois do outro
+                if (grow <= 0) return;
                 const px = c.x - Math.sin(c.angle) * off;
                 const py = c.y + Math.cos(c.angle) * off;
-                ctx.strokeStyle = '#f0fdf4';
-                ctx.lineWidth = 1.6;
+                const len = 17;
+                const x0 = px - dirX * len, y0 = py - dirY * len;
+                const x1 = x0 + dirX * len * 2 * grow, y1 = y0 + dirY * len * 2 * grow;
                 ctx.beginPath();
-                ctx.moveTo(px - Math.cos(c.angle - 0.9) * 9, py - Math.sin(c.angle - 0.9) * 9);
-                ctx.lineTo(px + Math.cos(c.angle - 0.9) * 9, py + Math.sin(c.angle - 0.9) * 9);
-                ctx.stroke();
-                ctx.strokeStyle = 'rgba(74, 222, 128, 0.7)';
-                ctx.lineWidth = 3.4;
+                ctx.moveTo(x0, y0);
+                ctx.lineTo(x1, y1);
+                ctx.strokeStyle = white ? 'rgba(147, 197, 253, 0.8)' : 'rgba(74, 222, 128, 0.75)';
+                ctx.lineWidth = 7;
                 ctx.globalAlpha = k * 0.4;
                 ctx.stroke();
-                ctx.globalAlpha = k;
-            }
+                ctx.strokeStyle = white ? '#ffffff' : '#f0fdf4';
+                ctx.lineWidth = 2.8;
+                ctx.globalAlpha = Math.min(1, k * 1.4);
+                ctx.stroke();
+            });
         }
         ctx.globalAlpha = 1;
     }
@@ -634,86 +643,59 @@ function renderLeechVines(t) {
 }
 
 
-// --- O AGARRÃO DO CARVALHO ---
-// A árvore adulta prende o monstro mais forte da tela (grip em powers.js). O desenho é PRÓPRIO, para não se confundir com o Leech Vine (cipó verde que
-// drena): uma raiz de casca marrom sai do pé da árvore, rasteja pelo chão até o monstro e ENROLA nele em espiral, apertando (com espinhos), enquanto ele
-// estiver preso e levando dano. No fim, solta. oak.gripAge (segundos desde o agarrão) é contado em js/systems/skills_nature.js.
+// --- O CHICOTE DE RAIZ DO CARVALHO ---
+// A árvore adulta estala uma raiz como chicote no monstro mais forte perto dela (whip em powers.js, shelterOak). Um golpe rápido, sem prender: a raiz de casca
+// marrom (com espinhos) sai do pé da árvore e vai até o monstro quase de uma vez, estala e some. oak.gripAge (segundos desde o estalo) é contado em js/systems/skills_nature.js.
 const GRIP_STROKES = [['rgba(24, 14, 5, 0.92)', 6.2], ['#6b4a24', 3.8], ['#b88a4a', 1.3]];
 const GRIP_THORN = '#d9bd84';
 function renderOakGrip(t) {
+    const W = POWER_MODELS.shelterOak.whip;
     for (const oak of N.oaks) {
         const e = oak.gripTarget;
-        if (!e || !(e.rooted > 0) || e.hp <= 0 || !state.enemies.includes(e)) continue;
+        if (!e || e.hp <= 0 || !state.enemies.includes(e)) continue;
         const age = oak.gripAge ?? 0;
-        const reach = Math.min(1, age / 0.35);                         // a raiz rasteja até o monstro
-        const wrap = Math.min(1, Math.max(0, (age - 0.25) / 0.6));     // e então enrola, subindo pelo corpo
-        const fade = Math.min(1, e.rooted / 0.45);                     // no fim, solta e some
-        const squeeze = Math.max(0, 1 - ((t * 2) % 1) / 0.28);        // aperto a cada meio segundo (o ritmo do dano)
-        const r = e.radius;
-        const x0 = oak.x, y0 = oak.y + 6, x1 = e.x, y1 = e.y + r * 0.45;
+        const reach = Math.min(1, age / W.hitAt);                                   // a raiz voa até o monstro
+        const fade = 1 - Math.min(1, Math.max(0, (age - W.hitAt) / Math.max(0.05, W.seconds - W.hitAt)));      // depois do estalo, some
+        if (fade <= 0) continue;
+        const x0 = oak.x, y0 = oak.y + 6, x1 = e.x, y1 = e.y + e.radius * 0.45;
+        const dx = x1 - x0, dy = y1 - y0, n = Math.hypot(dx, dy) || 1;
+        const path = [];
+        const steps = 16;
+        for (let k = 0; k <= steps * reach; k++) {
+            const u = k / steps;
+            const bend = Math.sin(u * Math.PI) * 14 * fade + Math.sin(u * 10 + t * 18) * 3 * Math.sin(u * Math.PI);
+            path.push([x0 + dx * u - (dy / n) * bend, y0 + dy * u + (dx / n) * bend]);
+        }
+        if (path.length < 2) continue;
         ctx.save();
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.globalAlpha = fade;
-        // A raiz pelo chão: curva com ondulação, desenhada só até onde já chegou
-        const path = [];
-        const steps = 18;
-        for (let k = 0; k <= steps * reach; k++) {
-            const u = k / steps;
-            const bend = Math.sin(u * Math.PI) * 18 + Math.sin(u * 9 + t * 4 + oak.x) * 3 * Math.sin(u * Math.PI);
-            const dx = x1 - x0, dy = y1 - y0, n = Math.hypot(dx, dy) || 1;
-            path.push([x0 + dx * u - (dy / n) * bend, y0 + dy * u + (dx / n) * bend]);
-        }
-        // O enrolar: espiral em volta do corpo, de baixo para cima, apertando com o tempo
-        const coil = [];
-        const loops = 3, samples = 30;
-        for (let k = 0; k <= samples * wrap; k++) {
-            const u = k / samples;
-            const a = u * loops * TAU + 0.8 + t * 0.5;
-            const rr = r * (1.3 - 0.3 * wrap - 0.07 * squeeze);
-            coil.push([e.x + Math.cos(a) * rr, e.y + r * 0.55 - u * r * 1.7 + Math.sin(a) * rr * 0.42]);
-        }
         for (const [color, width] of GRIP_STROKES) {
             ctx.strokeStyle = color;
             ctx.lineWidth = width;
-            for (const line of [path, coil]) {
-                if (line.length < 2) continue;
-                ctx.beginPath();
-                ctx.moveTo(line[0][0], line[0][1]);
-                for (let k = 1; k < line.length; k++) ctx.lineTo(line[k][0], line[k][1]);
-                ctx.stroke();
-            }
+            ctx.beginPath();
+            ctx.moveTo(path[0][0], path[0][1]);
+            for (let k = 1; k < path.length; k++) ctx.lineTo(path[k][0], path[k][1]);
+            ctx.stroke();
         }
-        // Espinhos claros ao longo do enrolar e na raiz
         ctx.fillStyle = GRIP_THORN;
         ctx.strokeStyle = 'rgba(24, 14, 5, 0.9)';
         ctx.lineWidth = 0.6;
-        const thorns = (line, every, size) => {
-            for (let k = 2; k < line.length - 1; k += every) {
-                const [px, py] = line[k], [qx, qy] = line[k + 1];
-                const tx = qx - px, ty = qy - py, n = Math.hypot(tx, ty) || 1;
-                const nx = -ty / n, ny = tx / n, side = (k / every) % 2 ? 1 : -1;
-                ctx.beginPath();
-                ctx.moveTo(px - tx / n * 1.6, py - ty / n * 1.6);
-                ctx.lineTo(px + nx * side * size, py + ny * side * size);
-                ctx.lineTo(px + tx / n * 1.6, py + ty / n * 1.6);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-            }
-        };
-        thorns(path, 3, 4.5);
-        thorns(coil, 2, 5 + 1.5 * squeeze);
-        // Pontinha da raiz no alto do enrolar e um clarão discreto a cada aperto
-        const tip = coil[coil.length - 1];
-        if (tip && wrap > 0.2) {
-            ctx.fillStyle = '#b88a4a';
+        for (let k = 2; k < path.length - 1; k += 3) {
+            const [px, py] = path[k], [qx, qy] = path[k + 1];
+            const tx = qx - px, ty = qy - py, tn = Math.hypot(tx, ty) || 1;
+            const nx = -ty / tn, ny = tx / tn, side = (k / 3) % 2 ? 1 : -1;
             ctx.beginPath();
-            ctx.arc(tip[0], tip[1], 2.2, 0, TAU);
+            ctx.moveTo(px - tx / tn * 1.6, py - ty / tn * 1.6);
+            ctx.lineTo(px + nx * side * 4.5, py + ny * side * 4.5);
+            ctx.lineTo(px + tx / tn * 1.6, py + ty / tn * 1.6);
+            ctx.closePath();
             ctx.fill();
+            ctx.stroke();
         }
         ctx.restore();
-        if (squeeze > 0 && wrap > 0.5) drawGlow(ctx, 'rgba(217, 189, 132, 0.8)', e.x, e.y - r * 0.2, r * 1.5, 0.28 * squeeze * fade);
+        if (reach >= 1) drawGlow(ctx, 'rgba(217, 189, 132, 0.8)', e.x, e.y - e.radius * 0.2, e.radius * 1.5, 0.35 * fade);       // o estalo
     }
 }
 

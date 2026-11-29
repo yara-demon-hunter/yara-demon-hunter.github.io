@@ -87,6 +87,7 @@ export const state = {
     dawn: 0,                    // 0 a 1: a noite clareando
 
     // Números da partida (tela final, conquistas)
+    xpLocked: false,            // a onda refeita depois de F5/morte, com o nível e as skills do meio dela já guardados: sem XP (senão dava para farmar nível; js/core/run_save.js)
     replay: null,               // "jogar a onda de novo" (treino do mapa, sem ouro nem XP): { wave, back } com o que volta ao fim (js/systems/night.js)
     run: { kills: 0, damage: 0, bestStreak: 0, bosses: 0, elites: 0, goldEarned: 0, evolutions: 0, victory: false, revivesUsed: 0 },
     streak: 0,

@@ -65,6 +65,7 @@ export function startGame(keepSavedRun = false) {
     audio.init();
     audio.playRunStart();
     state.turn = 1;
+    state.xpLocked = false;
     enterScreenForTurn(1);                  // a partida começa na primeira tela do mapa (a anterior pode ter acabado no Castle)
     prepareScenery();
     prepareCore();
@@ -216,11 +217,19 @@ export function continueRun(respec = false) {
     state.playerXp = snap.playerXp;
     state.playerMaxXp = snap.playerMaxXp;
     // Partida guardada antes do renome frenzyNova -> furySkill (a skill Fury): leva o nível para o nome novo
+    // Partida guardada antes do renome mirrorWard -> returnFire (a skill Return Fire): leva o nível para o nome novo
+    for (const bag of [snap.passives, snap.tree]) if (bag && bag.mirrorWard !== undefined) { bag.returnFire ??= bag.mirrorWard; delete bag.mirrorWard; }
     for (const bag of [snap.attributes, snap.tree]) if (bag && bag.frenzyNova !== undefined) { bag.furySkill ??= bag.frenzyNova; delete bag.frenzyNova; }
     state.tree = { ...snap.tree };
     for (const [key, lvl] of Object.entries(snap.attributes)) if (attributes[key]) attributes[key].lvl = lvl;
     for (const [key, p] of Object.entries(snap.passives)) if (passives[key]) Object.assign(passives[key], p);
     for (const [key, p] of Object.entries(snap.powers)) if (powers[key]) Object.assign(powers[key], p);
+    // Partida guardada antes de o Lobo Branco virar skill própria (30/11/2026): o Shadow Wolf evoluído vira Shadow Wolf nível 5 + Lobo Branco nível 1
+    if (powers.spiritWolves.evolved) {
+        powers.spiritWolves.evolved = false;
+        powers.spiritWolves.lvl = Math.max(powers.spiritWolves.lvl, 5);
+        powers.whiteWolf.lvl = Math.max(powers.whiteWolf.lvl, 1);
+    }
     state.oath = snap.oath;
     state.oathAnnounced = snap.oathAnnounced;
     state.oathCeremony = null;
@@ -229,6 +238,7 @@ export function continueRun(respec = false) {
     state.nextOmen = snap.omen ? Object.values(OMENS).find(o => o.name === snap.omen) ?? null : null;
     refreshModifiers();
     state.revives = snap.revives;
+    state.xpLocked = !!snap.xpLocked;          // nível e skills desta onda já valem: a onda refeita não dá XP (js/core/run_save.js); vale também se ele for ao acampamento antes
     // Recomeçar com outra build: a árvore é zerada e todos os pontos gastos voltam (js/systems/tree.js > respecSkills)
     if (respec) respecSkills();
     state.coreHpMax = getTorchMaxHp();
@@ -245,6 +255,7 @@ export function continueRun(respec = false) {
     else {
         startHour();
         saveRun('hunt');
+        if (state.xpLocked) showToast('🔒', 'No XP on this replay', 'You already earned this wave\'s XP before leaving');
     }
     updateHUD();
     return true;

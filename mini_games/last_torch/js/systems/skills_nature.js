@@ -20,6 +20,7 @@ import { noteAmbientHeal } from './torch.js';
 const N = state.nature;
 const COLOR = '#4ade80';
 const TAU = Math.PI * 2;
+const CLAW_SECONDS = 0.55;          // quanto tempo a marca de garra (3 riscos) de uma mordida fica na tela (js/render/nature.js)
 
 // --- RAÍZES ---
 // Prende um monstro. Boss fica só uma fração do tempo; o Captain Brutos (imparável) não fica.
@@ -44,7 +45,7 @@ export function hurtOaksOnSegment(x1, y1, x2, y2, width, amount) {
 }
 
 export function rootEnemy(e, seconds, dps = 0) {
-    if (e.unstoppable || e.hp <= 0) return false;
+    if (e.unstoppable || e.hp <= 0 || e.invulnerable || e.untargetable) return false;       // preso, mas sem levar dano nem mostrar a barra: ficava parado até acabar o tempo
     const M = POWER_MODELS.graspingRoots;
     const time = seconds * (1 + mod('rootSeconds')) * (e.isBoss ? M.bossRatio : 1);
     e.rootDps = e.rooted > 0 ? Math.max(e.rootDps ?? 0, dps) : dps;
@@ -326,24 +327,38 @@ function updateShelterOak(dt) {
         }
         const grown = oak.stage === 'adult' || oak.stage === 'elder';
         if (grown) {
-            // Raízes que prendem o monstro mais forte da tela (por mais tempo que as raízes comuns)
-            oak.gripCd = (oak.gripCd ?? M.grip.firstDelay) - dt;
-            if (oak.gripTarget) oak.gripAge = (oak.gripAge ?? 0) + dt;       // desde o agarrão (a animação do enrolar, js/render/nature.js)
+            // Chicote de raiz: a cada recarga, um golpe rápido no monstro mais forte PERTO da árvore (whip.range), sem prender (powers.js, shelterOak.whip)
+            const W = M.whip;
+            oak.gripCd = (oak.gripCd ?? W.firstDelay) - dt;
+            if (oak.gripTarget) {
+                oak.gripAge = (oak.gripAge ?? 0) + dt;       // desde o estalo (o desenho, js/render/nature.js)
+                const e = oak.gripTarget;
+                if (!oak.gripHit && oak.gripAge >= W.hitAt) {
+                    oak.gripHit = true;
+                    if (e.hp > 0 && state.enemies.includes(e) && !e.invulnerable && !e.untargetable) {
+                        const a = Math.atan2(e.y - oak.y, e.x - oak.x);
+                        dealDamage(e, getSpellDamage() * W.damage, { noCrit: true, style: 'spell', number: true, kbX: Math.cos(a) * W.knockback, kbY: Math.sin(a) * W.knockback });
+                        createExplosion(e.x, e.y, '#4ade80', 8);
+                        addShockwave(e.x, e.y, { radius: e.radius * 1.8, color: COLOR, width: 4, seconds: 0.25 });
+                    }
+                }
+                if (oak.gripAge >= W.seconds) oak.gripTarget = null;
+            }
             if (oak.gripCd <= 0 && state.phase === 'HUNT') {
                 let strongest = null;
                 for (const e of state.enemies) {
-                    if (e.hp <= 0 || e.unstoppable || e.emerge || e.x < 0 || e.x > state.width || e.y < 0 || e.y > state.height) continue;
+                    if (e.hp <= 0 || e.unstoppable || e.emerge || e.invulnerable || e.untargetable || e.x < 0 || e.x > state.width || e.y < 0 || e.y > state.height) continue;
+                    if (Math.hypot(e.x - oak.x, e.y - oak.y) > W.range) continue;          // só quem está perto da árvore (não a tela inteira)
                     if (!strongest || e.maxHp > strongest.maxHp) strongest = e;
                 }
-                if (strongest && rootEnemy(strongest, M.grip.seconds, M.grip.dps)) {
+                if (strongest) {
                     oak.gripTarget = strongest;
                     oak.gripAge = 0;
-                    oak.gripCd = M.grip.cooldownSeconds;
-                    oak.shake = 0.3;
-                    addShockwave(strongest.x, strongest.y, { radius: strongest.radius * 2.2, color: COLOR, width: 5, seconds: 0.4 });
-                    createExplosion(strongest.x, strongest.y, '#4ade80', 12);
+                    oak.gripHit = false;
+                    oak.gripCd = W.cooldownSeconds;
+                    oak.shake = 0.2;
                     audio.playSummon();
-                } else oak.gripCd = 1.5;        // nada para agarrar agora: tenta de novo logo
+                } else oak.gripCd = 1;        // ninguém perto agora: tenta de novo logo
             }
             oak.age += dt;
             // Quarto estágio: o carvalho adulto continua crescendo (tempo + mortes) até ficar furioso de vez
@@ -549,39 +564,50 @@ function wolfHome(w, i, t) {
     return { x: player.x + Math.cos(a) * M.homeRadius, y: player.y + Math.sin(a) * M.homeRadius * 0.7 + 6 };
 }
 
-function wolfMaxHp(level, evolved) {
-    const E = EVOLUTIONS.spiritWolves;
-    return (evolved ? E.levels.hp * (1 + E.healthBonus) : level.hp) * (1 + mod('wolfPower'));
+// Dois lobos (30/11/2026): o Shadow Wolf (skill spiritWolves) e o The White Wolf (skill whiteWolf, liberada com o Shadow Wolf no nível 5). Cada um tem os
+// próprios níveis; a relíquia Wolf Totem (wolfPower) vale para os dois. Devolve null se aquele lobo ainda não foi aprendido.
+function wolfParams(kind) {
+    const power = kind === 'white' ? powers.whiteWolf : powers.spiritWolves;
+    const level = getPowerLevel(power);
+    if (!level) return null;
+    const M = POWER_MODELS.spiritWolves;
+    const W = POWER_MODELS.whiteWolf;
+    const boost = 1 + mod('wolfPower');
+    return {
+        damage: level.damage * boost,
+        biteSeconds: level.biteSeconds,
+        maxHp: level.hp * boost,
+        respawn: kind === 'white' ? W.respawnSeconds : M.respawnSeconds,
+        run: M.runSpeed * (kind === 'white' ? 1 + W.speedBonus : 1),
+        slow: kind === 'white' ? { fraction: W.slow, seconds: W.slowSeconds } : null
+    };
 }
 
-function newWolf(level, evolved, index) {
+function newWolf(kind, index) {
     const a = Math.random() * 6.283;
-    const hp = wolfMaxHp(level, evolved);
-    return { x: player.x + Math.cos(a) * 30, y: player.y + Math.sin(a) * 30, angle: a, mode: 'roam', prey: null, following: false, cool: 0.4 + index * 0.4, seed: index * 2.1, age: 0, lift: 0, trail: [], bit: 0, moving: false, hp, maxHp: hp, dead: false, respawn: 0, hurt: 0 };
+    const hp = wolfParams(kind).maxHp;
+    return { kind, x: player.x + Math.cos(a) * 30, y: player.y + Math.sin(a) * 30, angle: a, mode: 'roam', prey: null, following: false, cool: 0.4 + index * 0.4, seed: index * 2.1, age: 0, lift: 0, trail: [], bit: 0, moving: false, hp, maxHp: hp, dead: false, respawn: 0, hurt: 0 };
 }
 
 function updateSpiritWolves(dt) {
-    const level = getPowerLevel(powers.spiritWolves);
     const wolves = N.wolves;
-    if (!level) {
+    const params = { shadow: wolfParams('shadow'), white: wolfParams('white') };
+    const kinds = ['shadow', 'white'].filter(k => params[k]);
+    if (kinds.length === 0) {
         wolves.length = 0;
         return;
     }
     const M = POWER_MODELS.spiritWolves;
-    const evolved = powers.spiritWolves.evolved;
-    while (wolves.length < 1) {
-        wolves.push(newWolf(level, evolved, wolves.length));
+    // Um lobo de cada tipo aprendido; a ordem é sempre a mesma (sombra, depois branco) para o lugar de cada um ao lado do herói não trocar
+    for (let i = wolves.length - 1; i >= 0; i--) if (!kinds.includes(wolves[i].kind)) wolves.splice(i, 1);
+    for (const k of kinds) {
+        if (wolves.some(w => w.kind === k)) continue;
+        wolves.push(newWolf(k, wolves.length));
         createExplosion(player.x, player.y, COLOR, 8);
     }
-    wolves.length = 1;
+    wolves.sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
     const t = state.runTime;
-    const E = EVOLUTIONS.spiritWolves;
-    const run = M.runSpeed * (evolved ? 1 + E.speedBonus : 1);
     const bodyRadius = M.bodyRadius;
-    const biteDamage = (evolved ? E.levels.damage * (1 + E.damageBonus) : level.damage) * (1 + mod('wolfPower'));
-    const maxHp = wolfMaxHp(level, evolved);
-    const respawnSeconds = evolved ? EVOLUTIONS.spiritWolves.respawnSeconds : M.respawnSeconds;
-    const biteSeconds = evolved ? EVOLUTIONS.spiritWolves.levels.biteSeconds : level.biteSeconds;
 
     // Cada monstro bate num lobo no seu ritmo
     for (const e of state.enemies) if (e.wolfCd > 0) e.wolfCd -= dt;
@@ -589,10 +615,11 @@ function updateSpiritWolves(dt) {
     const taken = new Set();
     for (const w of wolves) if (!w.dead && w.prey) taken.add(w.prey);
     wolves.forEach((w, i) => {
+        const P = params[w.kind];
         if (w.dead) {
             w.respawn -= dt;
             if (w.respawn <= 0) {
-                Object.assign(w, newWolf(level, evolved, i), { cool: 0.3 });
+                Object.assign(w, newWolf(w.kind, i), { cool: 0.3 });
                 createExplosion(player.x, player.y, COLOR, 10);
             }
             return;
@@ -601,9 +628,9 @@ function updateSpiritWolves(dt) {
         if (w.cool > 0) w.cool -= dt;
         if (w.bit > 0) w.bit -= dt;
         if (w.hurt > 0) w.hurt -= dt;
-        if (w.maxHp !== maxHp) {
-            w.hp = Math.min(maxHp, w.hp * (maxHp / w.maxHp));
-            w.maxHp = maxHp;
+        if (w.maxHp !== P.maxHp) {
+            w.hp = Math.min(P.maxHp, w.hp * (P.maxHp / w.maxHp));
+            w.maxHp = P.maxHp;
         }
         w.trail.unshift({ x: w.x, y: w.y });
         if (w.trail.length > 5) w.trail.pop();
@@ -623,7 +650,7 @@ function updateSpiritWolves(dt) {
         }
         if (w.hp <= 0) {
             w.dead = true;
-            w.respawn = respawnSeconds;
+            w.respawn = P.respawn;
             w.prey = null;
             w.lift = 0;
             createExplosion(w.x, w.y, '#bbf7d0', 14);
@@ -658,7 +685,7 @@ function updateSpiritWolves(dt) {
             w.angle = Math.atan2(dy, dx);
             w.moving = true;
             if (d > reach) {
-                const step = Math.min(d - reach + 1, run * dt);
+                const step = Math.min(d - reach + 1, P.run * dt);
                 w.x += (dx / d) * step;
                 w.y += (dy / d) * step;
                 if (d > reach + 40) w.lift = Math.sin(Math.min(1, (d - reach - 40) / 90) * Math.PI) * 5;
@@ -668,13 +695,16 @@ function updateSpiritWolves(dt) {
             w.moving = false;
             if (w.cool <= 0) {
                 const rooted = prey.rooted > 0 ? M.rootedBonus : 1;
-                dealDamage(prey, getSpellDamage() * biteDamage * rooted, { noCrit: true, style: 'spell', kbX: Math.cos(w.angle) * 70, kbY: Math.sin(w.angle) * 70 });
-                N.claws.push({ x: prey.x, y: prey.y, angle: w.angle, age: 0 });
-                if (N.claws.length > 8) N.claws.shift();
+                dealDamage(prey, getSpellDamage() * P.damage * rooted, { noCrit: true, style: 'spell', kbX: Math.cos(w.angle) * 70, kbY: Math.sin(w.angle) * 70 });
+                N.claws.push({ x: prey.x, y: prey.y, angle: w.angle, age: 0, kind: w.kind });
+                if (N.claws.length > 10) N.claws.shift();
                 createExplosion(prey.x, prey.y, '#bbf7d0', 5);
-                if (evolved) rootEnemy(prey, EVOLUTIONS.spiritWolves.hamstringSeconds);
+                if (P.slow) {                       // o Lobo Branco: a mordida deixa o monstro mais lento por um instante (não prende)
+                    prey.wolfSlowTimer = Math.max(prey.wolfSlowTimer ?? 0, P.slow.seconds);
+                    prey.wolfSlow = P.slow.fraction;
+                }
                 w.bit = 0.2;
-                w.cool = biteSeconds * (0.9 + 0.2 * Math.random());
+                w.cool = P.biteSeconds * (0.9 + 0.2 * Math.random());
                 shakeScreen(1);
                 audio.playSlice();
             }
@@ -694,7 +724,7 @@ function updateSpiritWolves(dt) {
         if (w.following) {
             w.mode = 'return';
             w.moving = true;
-            const speed = Math.min(run, 70 + d * 3.2);
+            const speed = Math.min(P.run, 70 + d * 3.2);
             const step = Math.min(d, speed * dt);
             w.x += (dx / d) * step;
             w.y += (dy / d) * step;
@@ -711,7 +741,7 @@ function updateSpiritWolves(dt) {
     });
     for (let i = N.claws.length - 1; i >= 0; i--) {
         N.claws[i].age += dt;
-        if (N.claws[i].age > 0.3) N.claws.splice(i, 1);
+        if (N.claws[i].age > CLAW_SECONDS) N.claws.splice(i, 1);
     }
 }
 
@@ -868,7 +898,7 @@ function roseWhipConfig() {
 function whipTarget(fromX, fromY, range) {
     let best = null;
     for (const e of state.enemies) {
-        if (e.hp <= 0 || e.chained || e.unstoppable || Math.hypot(e.x - fromX, e.y - fromY) > range) continue;
+        if (e.hp <= 0 || e.chained || e.unstoppable || e.invulnerable || e.untargetable || e.emerge || Math.hypot(e.x - fromX, e.y - fromY) > range) continue;      // invulnerável/invisível (Goblin do Baú piscando): não leva dano nem some da trava
         if (!best || e.maxHp > best.maxHp) best = e;
     }
     return best;
@@ -919,6 +949,12 @@ export function updateRoseWhip(dt) {
         const w = N.whips[i];
         const e = w.target;
         if (e.hp <= 0 || !state.enemies.includes(e)) {
+            unbindWhip(w);
+            N.whips.splice(i, 1);
+            continue;
+        }
+        // O alvo ficou invulnerável ou invisível (o Goblin do Baú piscando): o chicote solta, senão ele ficava preso sem levar dano até o tempo acabar
+        if (e.invulnerable || e.untargetable) {
             unbindWhip(w);
             N.whips.splice(i, 1);
             continue;

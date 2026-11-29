@@ -17,7 +17,8 @@ export const GUDRAN = {
     // abaixo, os mods de adaga, a mira automática e o arrastar para mirar), com o gesto de erguer o cajado. O Escudo de Runas deixou de ser o clique e virou uma skill da árvore
     // (poder Rune Shield, no Curse Path; data_model/powers.js). Árvore: o ramo Blade e a Flaming Sword ficam selados (como no Rowan); o dele é o Curse Path
     thrown: 'arcane',
-    sealedSkills: ['flameBlade'],
+    sealedSkills: ['flameBlade', 'fireballs'],          // 29/11/2026: sem a Flaming Sword (cajado, não lâmina) e sem as Fireballs (a magia dele é arcana, não de fogo)
+    sealedSkillReasons: { fireballs: 'his magic is arcane, not fire.' },        // por que está selada (tela da árvore)
     order: 3.5,                     // posição na tela de escolha: depois do Avgustino, antes do Azael
 
     // --- QUEM É ---
@@ -80,7 +81,7 @@ export const GUDRAN = {
         magicKnife: true,           // o arremesso usa o dano de MAGIA (número azul) em vez do dano de lâmina: a bola de energia, a rosa e a adaga benta são magia
 
         // ===== MAGIC: o dano da magia (feitiços, tocha, fênix, bolas de fogo, luz...); 0 = não usa magia =====
-        magicDamage: 52             // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
+        magicDamage: 75            // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
     },
 
     // ===== FURY: a FÚRIA (o especial que dispara sozinho quando a barra enche; cada personagem tem a sua) =====

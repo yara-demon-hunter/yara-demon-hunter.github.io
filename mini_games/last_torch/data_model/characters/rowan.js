@@ -8,12 +8,12 @@ import { ROWAN_VISUALS } from '../../library/characters/rowan/rowan_visual.js';
 export const ROWAN = {
     id: 'rowan',
     // Caminhos (árvore): no Nature Path, em vez de +5% de dano, tudo o que segura dura 50% mais (rootSeconds) e os carvalhos crescem 20% mais
-    // depressa (oakGrowth), em affinityMods; o Flame Path é proibido (e o Blade, porque o cajado não corta)
+    // depressa (oakGrowth), em affinityMods; o Flame Path e o Light Path são proibidos (e o Blade, porque o cajado não corta)
     affinity: 'nature',
     affinityMods: { rootSeconds: 0.5, oakGrowth: 0.2 },
     affinityLabel: 'HOLD +50% · OAK GROW +20%',                        // o resumo na árvore de skills
     affinityText: 'hold 50% and oak grow 20% faster',                  // a frase completa na ficha do herói: "NATURE PATH: ..." 
-    sealedBranches: ['blade', 'flame'],
+    sealedBranches: ['blade', 'flame', 'light'],          // 29/11/2026: o Light Path também é proibido para ele
     model: 'rowan',                 // boneco 2.5D (js/render/bodies.js)
     // Árvore de skills: o cajado não corta. O ramo Blade fica selado (menos a skill Fury, que é da Fúria de todos) e também a Flaming Sword
     sealedSkills: ['flameBlade'],
@@ -78,7 +78,7 @@ export const ROWAN = {
         magicKnife: true,           // o arremesso usa o dano de MAGIA (número azul) em vez do dano de lâmina: a rosa e a adaga benta são magia
 
         // ===== MAGIC: o dano da magia (feitiços, tocha, fênix, bolas de fogo, luz...); 0 = não usa magia =====
-        magicDamage: 40             // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
+        magicDamage: 60             // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
     },
 
     // ===== FURY: a FÚRIA (o especial que dispara sozinho quando a barra enche; cada personagem tem a sua) =====

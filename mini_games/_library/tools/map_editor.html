@@ -24,17 +24,21 @@
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; padding: 12px 14px 40px; align-items: start; }
     @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
     #stageWrap { position: relative; }
-    #frame { width: 100%; cursor: crosshair; user-select: none; touch-action: none; }
+    #stageWrap.is-phone { margin: 0 auto; }
+    #frame { width: 100%; transform-origin: top left; cursor: crosshair; user-select: none; touch-action: none; }
     #frame .map-label { pointer-events: auto; cursor: move; }
     #frame .map-label.sel { outline: 2px dashed var(--accent); outline-offset: 3px; }
     #frame .map-node { pointer-events: auto; cursor: move; }
+    #frame .map-waves.sel, #frame .map-sum.sel { outline: 2px dashed var(--accent); outline-offset: 3px; }
+    #frame .map-bosses.sel { outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: 0.6rem; }
     #frame .map-node.sel { outline: 3px solid var(--accent); outline-offset: 2px; }
     #ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #ov .leg { fill: none; stroke: rgba(30, 64, 175, .75); stroke-width: 3; stroke-dasharray: 8 6; pointer-events: stroke; cursor: copy; }
     #ov .leg.hot { stroke: rgba(220, 38, 38, .9); }
     #ov .pt { fill: #38bdf8; stroke: #082f49; stroke-width: 2; pointer-events: all; cursor: move; }
     #ov .pt.sel { fill: var(--accent); stroke: #7c2d12; }
-    #frame .map-marker { transition: none; pointer-events: none; }
+    #frame .map-marker { transition: none; pointer-events: auto; cursor: grab; }
+    #frame .map-marker.sel img { outline: 3px dashed var(--accent); outline-offset: 3px; }
     aside { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow: auto; }
     aside h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
     aside h2:first-child { margin-top: 0; }
@@ -55,6 +59,7 @@
 <header>
     <a class="home" href="index.html">← Ateliê</a>
     <h1>Editor do mapa</h1>
+    <select id="device" title="Para qual aparelho você está ajustando as caras dos chefes (cada um tem tamanho e posição próprios, como nos cenários)"><option value="desktop">Computador</option><option value="landscape">Celular deitado</option><option value="portrait">Celular em pé</option></select>
     <button id="play" title="Mostra a caminhada do herói pelo caminho escolhido, como no jogo">▶ Ver animação</button>
     <select id="playLeg" title="Qual passagem animar"></select>
     <button id="undo">↶ Desfazer</button>
@@ -71,7 +76,7 @@
                 <svg id="ov" viewBox="0 0 1375 767" preserveAspectRatio="none"></svg>
                 <div id="nodes" class="map-nodes"></div>
                 <div id="labels" class="map-labels"></div>
-                <div id="marker" class="map-marker is-arrived"><img id="markerImg" src="/last_torch/images/characters/demon-hunter-small.webp" alt="" draggable="false"></div>
+                <div id="marker" class="map-marker is-arrived" data-kind="marker" data-i="0"><img id="markerImg" src="/last_torch/images/characters/demon-hunter-small.webp" alt="" draggable="false"></div>
             </div>
         </div>
         <p class="hint"><b>Arraste</b> as bolinhas das telas, os pontos azuis do caminho e os textos. <b>Duplo clique</b> numa linha pontilhada cria um ponto; <b>Delete</b> apaga o ponto ou o texto selecionado. Setas movem 1 px (Shift = 10). <b>Ctrl+Z</b> desfaz.</p>
@@ -91,7 +96,19 @@
     const clone = (v) => JSON.parse(JSON.stringify(v));
     const round = (v) => Math.round(v);
 
-    const fileLayout = clone(MAP_LAYOUT);
+    // As caras de cada tela (exemplo no editor): quem seria o chefe de cada tela para o Demon Hunter. Imagens do jogo.
+    const BOSS_FACES = [['azael'], ['river-spirit'], ['slizork'], ['grave-king'], ['brutos'], ['blood-countess', 'the-long-night', 'azael']];
+    // Completa o que faltar das caras dos chefes (arquivo gravado por um servidor antigo, rascunho antigo): nunca depende de o arquivo ter estes blocos
+    const DEFAULT_BOSSES = { size: 3.8, gap: 0.6, darkness: 1, border: '#f87171', beatenBorder: '#fbbf24' };
+    const withBosses = (lay) => {
+        lay.screens.forEach((s) => { s.boss ??= [s.node[0], s.node[1] + 117]; s.stars ??= [s.node[0], s.node[1] + 42]; });
+        lay.bosses = { ...DEFAULT_BOSSES, ...lay.bosses };
+        delete lay.bosses.sizeSmall;
+        lay.profiles ??= {};
+        for (const k of ['landscape', 'portrait']) lay.profiles[k] = { marker: k === 'portrait' ? 11.5 : 10.4, size: 6, gap: 0.6, boss: lay.screens.map((s) => [...s.boss]), stars: lay.screens.map((s) => [...s.stars]), ...lay.profiles[k] };
+        return lay;
+    };
+    const fileLayout = withBosses(clone(MAP_LAYOUT));
     let L = clone(fileLayout);
     let sel = null;                       // { k: 'node' | 'pt' | 'label', i, j }
     let canWrite = false;
@@ -99,9 +116,32 @@
 
     try {
         const local = JSON.parse(localStorage.getItem(STORE) || 'null');
-        if (local && local.screens?.length === 6 && JSON.stringify(local) !== JSON.stringify(fileLayout)) { L = local; status('↩ Retomado do que você estava fazendo neste navegador (ainda não gravado no arquivo).', 'ok'); }
+        if (local && local.screens?.length === 6 && JSON.stringify(local) !== JSON.stringify(fileLayout)) { L = withBosses(local); status('↩ Retomado do que você estava fazendo neste navegador (ainda não gravado no arquivo).', 'ok'); }
     } catch { /* sem armazenamento */ }
 
+    // Aparelho em edição: o desktop usa bosses/screens[i].boss; celular deitado e em pé usam profiles.<perfil> (tamanho, espaço e posição próprios)
+    const device = () => $('device').value;
+    const prof = () => (device() === 'desktop' ? null : L.profiles[device()]);
+    const bossAt = (i) => (prof() ? prof().boss[i] : L.screens[i].boss);
+    const starsAt = (i) => (prof() ? prof().stars[i] : L.screens[i].stars);
+    const markerOff = () => (prof() ? prof().markerOffset : L.marker.offset) ?? [0, 0];          // cada aparelho começa do zero (como no jogo)
+    const offsetted = (p) => [p[0] + markerOff()[0], p[1] + markerOff()[1]];
+    function setMarkerOff(a, v) { const o = [...markerOff()]; o[a] = Math.max(-400, Math.min(400, Math.round(+v || 0))); if (prof()) prof().markerOffset = o; else L.marker.offset = o; }
+    const markerSize = () => prof()?.marker ?? L.marker.size;
+    const bossSize = () => (prof() ?? L.bosses).size;
+    const bossGap = () => (prof() ?? L.bosses).gap;
+    const curPos = (k, i, j) => (k === 'node' ? L.screens[i].node : k === 'pt' ? L.screens[i].leg[j] : k === 'boss' ? bossAt(i) : k === 'stars' ? starsAt(i) : k === 'marker' ? offsetted(L.screens[i].node) : [L.labels[i].x, L.labels[i].y]);
+    // Tamanho do mapa em cada aparelho (largura em px que ele ocupa no jogo) e quanto o editor o amplia para dar para mexer
+    const DEVICE_VIEW = { desktop: [0, 1], landscape: [400, 2], portrait: [360, 2.2] };
+    function applyDevice() {
+        const [w, k] = DEVICE_VIEW[device()];
+        const wrap = $('stageWrap');
+        wrap.classList.toggle('is-phone', w > 0);
+        frame.style.width = w ? `${w}px` : '100%';
+        frame.style.transform = w ? `scale(${k})` : '';
+        wrap.style.width = w ? `${Math.round(w * k)}px` : '';
+        wrap.style.height = w ? `${Math.round(frame.offsetHeight * k)}px` : '';
+    }
     function status(text, cls = '') { const el = $('status'); el.textContent = text; el.className = cls; }
     function persist() { try { localStorage.setItem(STORE, JSON.stringify(L)); } catch { /* ok */ } }
     function snapshot() { history.push(JSON.stringify(L)); if (history.length > 80) history.shift(); }
@@ -129,7 +169,9 @@
             // as ondas da tela (3 por tela, a última é a do chefe), como no jogo: ★★★ por onda, exemplo de vencidas até a passagem escolhida
             const waves = document.createElement('div');
             waves.className = 'map-waves';
-            [waves.style.left, waves.style.top] = pct(s.node);
+            waves.dataset.kind = 'stars'; waves.dataset.i = i; waves.style.pointerEvents = 'auto'; waves.style.cursor = 'grab';
+            if (sel?.k === 'stars' && sel.i === i) waves.classList.add('sel');
+            [waves.style.left, waves.style.top] = pct(starsAt(i));
             const sample = [3, 2, 3];
             for (let j = 1; j <= WAVES_PER_SCREEN; j++) {
                 const won = i <= here;
@@ -139,6 +181,29 @@
                 waves.appendChild(slot);
             }
             nodes.appendChild(waves);
+            const sum = document.createElement('div');           // em tela estreita o jogo troca os 9 ★ por este resumo (css: container query de map.css)
+            sum.className = 'map-sum';
+            sum.dataset.kind = 'stars'; sum.dataset.i = i; sum.style.pointerEvents = 'auto'; sum.style.cursor = 'grab';
+            if (sel?.k === 'stars' && sel.i === i) sum.classList.add('sel');
+            [sum.style.left, sum.style.top] = pct(starsAt(i));
+            sum.textContent = `★ ${i <= here ? 8 : 0}/9`;
+            nodes.appendChild(sum);
+            // as caras dos chefes dessa tela (arraste); as das telas já passadas aparecem reveladas, como no jogo
+            const bx = document.createElement('div');
+            bx.className = 'map-bosses' + (sel?.k === 'boss' && sel.i === i ? ' sel' : '');
+            bx.dataset.kind = 'boss'; bx.dataset.i = i;
+            bx.style.pointerEvents = 'auto'; bx.style.cursor = 'grab';
+            [bx.style.left, bx.style.top] = pct(bossAt(i) ?? [s.node[0], s.node[1] + 117]);
+            const B = L.bosses;
+            bx.style.setProperty('--mb-size', bossSize()); bx.style.setProperty('--mb-gap', bossGap());
+            bx.style.setProperty('--mb-dark', B.darkness); bx.style.setProperty('--mb-border', B.border); bx.style.setProperty('--mb-border-won', B.beatenBorder);
+            (BOSS_FACES[i] ?? []).forEach((img) => {
+                const f = document.createElement('span');
+                f.className = 'mb-face' + (i <= here ? ' is-beaten' : '');
+                f.innerHTML = `<img src="/last_torch/images/characters/${img}-small.webp" alt="" draggable="false">`;
+                bx.appendChild(f);
+            });
+            nodes.appendChild(bx);
         });
         // textos
         const labels = $('labels');
@@ -156,10 +221,17 @@
         });
         // marcador (estilo)
         const marker = $('marker');
-        marker.style.width = `${L.marker.size}%`;
+        marker.style.width = `${markerSize()}%`;
+        const hereIdx = Math.max(0, Math.min(5, Number($('playLeg').value) || 0));
+        marker.dataset.i = hereIdx;
+        marker.classList.toggle('sel', sel?.k === 'marker');
+        if (prof()) {          // como no jogo (js/ui/map_screen.js, markerPlace): no celular o retrato fica acima do ponto e a ponta é proporcional
+            marker.style.setProperty('--mk-tip', `${(markerSize() * 0.07).toFixed(2)}cqw`);
+            marker.style.setProperty('--mk-y', `calc(-100% - ${(markerSize() * 0.07 + 0.2).toFixed(2)}cqw)`);
+        } else { marker.style.removeProperty('--mk-tip'); marker.style.removeProperty('--mk-y'); }
         marker.style.setProperty('--border', L.marker.border);
         marker.style.setProperty('--border-w', `${L.marker.borderWidth}px`);
-        if (!playing) [marker.style.left, marker.style.top] = pct(L.screens[Math.max(0, Math.min(5, Number($('playLeg').value) || 0))].node);       // o retrato fica sempre em cima do local do mapa
+        if (!playing) [marker.style.left, marker.style.top] = pct(offsetted(L.screens[Math.max(0, Math.min(5, Number($('playLeg').value) || 0))].node));       // o retrato fica sempre em cima do local do mapa
         // caminhos e pontos
         const ov = $('ov');
         let svg = '';
@@ -186,10 +258,11 @@
         const kind = t.dataset.kind;
         const i = +t.dataset.i;
         if (kind === 'leg') return;
+        if (kind === 'marker' && playing) return;          // durante a animação o retrato anda sozinho
         e.preventDefault();
         sel = { k: kind, i, j: t.dataset.j !== undefined ? +t.dataset.j : undefined };
         const [mx, my] = toMap(e);
-        const origin = kind === 'node' ? L.screens[i].node : kind === 'pt' ? L.screens[i].leg[sel.j] : [L.labels[i].x, L.labels[i].y];
+        const origin = curPos(kind, i, sel.j);
         drag = { kind, i, j: sel.j, dx: origin[0] - mx, dy: origin[1] - my, moved: false };
         frame.setPointerCapture(e.pointerId);
         renderStage(); renderSide();
@@ -214,6 +287,9 @@
             if (s.leg) s.leg[0] = [x, y];                                  // o caminho sai do nó
             if (i > 0 && L.screens[i - 1].leg) L.screens[i - 1].leg[L.screens[i - 1].leg.length - 1] = [x, y];       // e o anterior chega nele
         } else if (kind === 'pt') L.screens[i].leg[j] = [x, y];
+        else if (kind === 'boss') { if (prof()) prof().boss[i] = [x, y]; else L.screens[i].boss = [x, y]; }
+        else if (kind === 'marker') { setMarkerOff(0, x - L.screens[i].node[0]); setMarkerOff(1, y - L.screens[i].node[1]); }
+        else if (kind === 'stars') { if (prof()) prof().stars[i] = [x, y]; else L.screens[i].stars = [x, y]; }
         else { L.labels[i].x = x; L.labels[i].y = y; }
     }
 
@@ -247,7 +323,7 @@
         if (!d) return;
         e.preventDefault();
         snapshot();
-        const cur = sel.k === 'node' ? L.screens[sel.i].node : sel.k === 'pt' ? L.screens[sel.i].leg[sel.j] : [L.labels[sel.i].x, L.labels[sel.i].y];
+        const cur = curPos(sel.k, sel.i, sel.j);
         setPos(sel.k, sel.i, sel.j, cur[0] + d[0], cur[1] + d[1]);
         commit(); syncPosInputs();
     });
@@ -280,12 +356,23 @@
         } else if (sel?.k === 'label') {
             const l = L.labels[sel.i];
             h += `<h2>Texto</h2>${field('Texto', `<input type="text" id="p_text" value="${esc(l.text)}" maxlength="200">`)}${field('X', `<input type="number" id="p_x" value="${l.x}">`)}${field('Y', `<input type="number" id="p_y" value="${l.y}">`)}${field('Tamanho', `<input type="number" id="p_size" value="${l.size}" min="4" max="400">`)}${field('Cor', `<input type="color" id="p_color" value="${hexOf(l.color)}">`)}${field('Fonte', `<select id="p_font"><option value="cinzel"${l.font !== 'inter' ? ' selected' : ''}>Cinzel (títulos)</option><option value="inter"${l.font === 'inter' ? ' selected' : ''}>Inter (texto)</option></select>`)}${field('Peso', `<input type="number" id="p_weight" value="${l.weight ?? 700}" min="100" max="900" step="100">`)}${field('Giro (graus)', `<input type="number" id="p_rot" value="${l.rot ?? 0}" min="-360" max="360">`)}${field('Opacidade', `<input type="range" id="p_opacity" min="0" max="1" step="0.05" value="${l.opacity ?? 1}">`)}${field('Itálico', `<input type="checkbox" id="p_italic"${l.italic ? ' checked' : ''}>`)}${field('Sombra', `<input type="checkbox" id="p_shadow"${l.shadow === false ? '' : ' checked'}>`)}<div class="btns"><button id="p_dup">Duplicar</button><button id="p_del">Apagar texto</button></div>`;
+        } else if (sel?.k === 'marker') {
+            h += `<h2>Retrato do herói</h2><p class="hint">Arraste o retrato (ou use as setas; Shift = 10) para ajustar onde ele fica em relação ao ponto da tela. Vale só para o aparelho escolhido no topo; em <b>Marcador do herói</b>, abaixo, estão os números (Deslocar X e Y).</p>`;
+        } else if (sel?.k === 'stars') {
+            const p = starsAt(sel.i);
+            h += `<h2>Estrelas da tela ${sel.i + 1}</h2><p class="hint">Centro das estrelas das ondas (no celular, do resumo ★ 0/9). Só vale para o aparelho escolhido no topo. Arraste ou use as setas.</p>${field('X', `<input type="number" id="p_x" value="${p[0]}">`)}${field('Y', `<input type="number" id="p_y" value="${p[1]}">`)}`;
+        } else if (sel?.k === 'boss') {
+            const p = bossAt(sel.i);
+            h += `<h2>Chefes da tela ${sel.i + 1}</h2><p class="hint">Centro do grupo de caras. Arraste ou use as setas.</p>${field('X', `<input type="number" id="p_x" value="${p[0]}">`)}${field('Y', `<input type="number" id="p_y" value="${p[1]}">`)}`;
         } else {
             h += `<h2>Selecione algo</h2><p class="hint">Clique numa bolinha de tela, num ponto do caminho ou num texto para editar.</p>`;
         }
         h += `<h2>Textos por cima do mapa</h2><div class="btns"><button id="addLabel">+ Novo texto</button></div><div class="list" id="labelList">${L.labels.map((l, i) => `<button data-label="${i}" class="${sel?.k === 'label' && sel.i === i ? 'on' : ''}">${esc(l.text || '(vazio)')}</button>`).join('') || '<p class="hint">Nenhum ainda.</p>'}</div>`;
         h += `<h2>Telas</h2><div class="list" id="screenList">${L.screens.map((s, i) => `<button data-screen="${i}" class="${sel?.k === 'node' && sel.i === i ? 'on' : ''}">${i + 1}. ${esc(s.name)}</button>`).join('')}</div>`;
-        h += `<h2>Marcador do herói</h2>${field('Tamanho (%)', `<input type="range" id="m_size" min="2" max="14" step="0.2" value="${L.marker.size}">`)}${field('Cor da borda', `<input type="color" id="m_border" value="${hexOf(L.marker.border)}">`)}${field('Borda (px)', `<input type="number" id="m_bw" min="0" max="12" value="${L.marker.borderWidth}">`)}`;
+        h += `<h2>Estrelas das ondas</h2><div class="list" id="starsList">${L.screens.map((s, i) => `<button data-stars="${i}" class="${sel?.k === 'stars' && sel.i === i ? 'on' : ''}">${i + 1}. ${esc(s.name)}</button>`).join('')}</div>`;
+        h += `<h2>Chefes (silhuetas)</h2><div class="list" id="bossList">${L.screens.map((s, i) => `<button data-boss="${i}" class="${sel?.k === 'boss' && sel.i === i ? 'on' : ''}">${i + 1}. ${esc(s.name)}</button>`).join('')}</div>`;
+        h += `${field('Tamanho (%)', `<input type="range" id="b_size" min="0.8" max="12" step="0.1" value="${bossSize()}">`)}${field('Espaço entre (%)', `<input type="range" id="b_gap" min="0" max="3" step="0.1" value="${bossGap()}">`)}${field('Escuro (0 a 1)', `<input type="range" id="b_dark" min="0" max="1" step="0.05" value="${L.bosses.darkness}">`)}${field('Borda', `<input type="color" id="b_border" value="${hexOf(L.bosses.border)}">`)}${field('Borda vencido', `<input type="color" id="b_won" value="${hexOf(L.bosses.beatenBorder)}">`)}<p class="hint">Tamanho, espaço e posição valem só para o aparelho escolhido no topo (<b>${{ desktop: 'Computador', landscape: 'Celular deitado', portrait: 'Celular em pé' }[device()]}</b>). Escuro (1 = silhueta preta, 0 = colorida, só quem ainda não foi vencido) e as cores valem para todos.</p>`;
+        h += `<h2>Marcador do herói <small style="text-transform:none;letter-spacing:0">(tamanho: só do aparelho escolhido)</small></h2>${field('Tamanho (%)', `<input type="range" id="m_size" min="1" max="14" step="0.2" value="${markerSize()}">`)}${field('Cor da borda', `<input type="color" id="m_border" value="${hexOf(L.marker.border)}">`)}${field('Borda (px)', `<input type="number" id="m_bw" min="0" max="12" value="${L.marker.borderWidth}">`)}${field('Deslocar X (px)', `<input type="number" id="m_ox" min="-400" max="400" step="1" value="${markerOff()[0]}">`)}${field('Deslocar Y (px)', `<input type="number" id="m_oy" min="-400" max="400" step="1" value="${markerOff()[1]}">`)}${field('Altura (Y)', `<input type="range" id="m_oyr" min="-150" max="150" step="1" value="${markerOff()[1]}">`)}<p class="hint">Desloca só o retrato do herói em relação ao ponto da tela (em pixels do mapa; Y negativo sobe). Vale só para o aparelho escolhido no topo.</p>`;
         h += `<h2>Bolinhas das telas</h2>${field('Tamanho (%)', `<input type="range" id="n_size" min="0.4" max="4" step="0.1" value="${L.nodes.size}">`)}${field('Já passou', `<input type="color" id="n_done" value="${hexOf(L.nodes.done)}">`)}${field('Próxima e as que faltam', `<input type="color" id="n_next" value="${hexOf(L.nodes.next)}">`)}`;
         h += `<h2>Animação e textos</h2>${field('Duração (s)', `<input type="number" id="w_sec" min="0.5" max="12" step="0.1" value="${L.walk.seconds}">`)}${field('Título', `<input type="text" id="t_title" value="${esc(L.texts.title)}" maxlength="80">`)}${field('Subtítulo', `<input type="text" id="t_sub" value="${esc(L.texts.sub)}" maxlength="80">`)}${field('Botão', `<input type="text" id="t_btn" value="${esc(L.texts.button)}" maxlength="80">`)}<p class="hint">No título e no subtítulo, <code>{from}</code> e <code>{to}</code> viram o nome das telas.</p>`;
         side.innerHTML = h;
@@ -294,7 +381,8 @@
 
     function syncPosInputs() {
         if (!sel) return;
-        const cur = sel.k === 'node' ? L.screens[sel.i].node : sel.k === 'pt' ? L.screens[sel.i].leg[sel.j] : [L.labels[sel.i].x, L.labels[sel.i].y];
+        const cur = curPos(sel.k, sel.i, sel.j);
+        if (sel.k === 'marker') { if ($('m_ox')) $('m_ox').value = markerOff()[0]; if ($('m_oy')) $('m_oy').value = markerOff()[1]; if ($('m_oyr')) $('m_oyr').value = markerOff()[1]; }
         if ($('p_x')) $('p_x').value = cur[0];
         if ($('p_y')) $('p_y').value = cur[1];
     }
@@ -309,6 +397,10 @@
         } else if (sel?.k === 'pt') {
             ['p_x', 'p_y'].forEach((id, a) => bind(id, (el) => { const p = [...L.screens[sel.i].leg[sel.j]]; p[a] = +el.value || 0; L.screens[sel.i].leg[sel.j] = p; }));
             $('p_del').onclick = removeSel;
+        } else if (sel?.k === 'stars') {
+            ['p_x', 'p_y'].forEach((id, a) => bind(id, (el) => { const p = [...starsAt(sel.i)]; p[a] = +el.value || 0; setPos('stars', sel.i, undefined, p[0], p[1]); }));
+        } else if (sel?.k === 'boss') {
+            ['p_x', 'p_y'].forEach((id, a) => bind(id, (el) => { const p = [...bossAt(sel.i)]; p[a] = +el.value || 0; setPos('boss', sel.i, undefined, p[0], p[1]); }));
         } else if (sel?.k === 'label') {
             const l = L.labels[sel.i];
             bind('p_text', (el) => { l.text = el.value; });
@@ -330,8 +422,13 @@
             sel = { k: 'label', i: L.labels.length - 1 }; commit(); renderSide();
         };
         document.querySelectorAll('[data-label]').forEach(b => { b.onclick = () => { sel = { k: 'label', i: +b.dataset.label }; renderStage(); renderSide(); }; });
+        document.querySelectorAll('[data-stars]').forEach(b => { b.onclick = () => { sel = { k: 'stars', i: +b.dataset.stars }; renderStage(); renderSide(); }; });
+        document.querySelectorAll('[data-boss]').forEach(b => { b.onclick = () => { sel = { k: 'boss', i: +b.dataset.boss }; renderStage(); renderSide(); }; });
+        bind('b_size', (el) => { (prof() ?? L.bosses).size = +el.value; }); bind('b_gap', (el) => { (prof() ?? L.bosses).gap = +el.value; });
+        bind('b_dark', (el) => { L.bosses.darkness = +el.value; }); bind('b_border', (el) => { L.bosses.border = el.value; }); bind('b_won', (el) => { L.bosses.beatenBorder = el.value; });
         document.querySelectorAll('[data-screen]').forEach(b => { b.onclick = () => { sel = { k: 'node', i: +b.dataset.screen }; renderStage(); renderSide(); }; });
-        bind('m_size', (el) => { L.marker.size = +el.value; }); bind('m_border', (el) => { L.marker.border = el.value; }); bind('m_bw', (el) => { L.marker.borderWidth = +el.value || 0; });
+        bind('m_ox', (el) => { setMarkerOff(0, el.value); }); bind('m_oy', (el) => { setMarkerOff(1, el.value); if ($('m_oyr')) $('m_oyr').value = markerOff()[1]; }); bind('m_oyr', (el) => { setMarkerOff(1, el.value); if ($('m_oy')) $('m_oy').value = markerOff()[1]; });
+        bind('m_size', (el) => { if (prof()) prof().marker = +el.value; else L.marker.size = +el.value; }); bind('m_border', (el) => { L.marker.border = el.value; }); bind('m_bw', (el) => { L.marker.borderWidth = +el.value || 0; });
         bind('n_size', (el) => { L.nodes.size = +el.value; }); bind('n_done', (el) => { L.nodes.done = el.value; }); bind('n_next', (el) => { L.nodes.next = el.value; });
         bind('w_sec', (el) => { L.walk.seconds = Math.max(0.5, +el.value || 2.8); });
         bind('t_title', (el) => { L.texts.title = el.value; }); bind('t_sub', (el) => { L.texts.sub = el.value; }); bind('t_btn', (el) => { L.texts.button = el.value; });
@@ -365,7 +462,7 @@
         const start = performance.now() + 300;
         const step = (now) => {
             const k = Math.max(0, Math.min(1, (now - start) / (L.walk.seconds * 1000)));
-            [marker.style.left, marker.style.top] = pct(pointAlong(leg, easeInOut(k)));
+            [marker.style.left, marker.style.top] = pct(offsetted(pointAlong(leg, easeInOut(k))));
             if (k < 1) raf = requestAnimationFrame(step); else playing = false;
         };
         raf = requestAnimationFrame(step);
@@ -394,12 +491,18 @@
     };
     fetch('/__layout_api').then(r => (r.ok ? r.json() : null)).then(j => {
         canWrite = Boolean(j?.ok && (j.features ?? []).includes('map'));
+        // Um servidor aberto antes das caras dos chefes grava o arquivo SEM elas: avisa em vez de perder o trabalho
+        const stale = canWrite && !(j.features ?? []).includes('map_bosses');
+        if (stale) { canWrite = false; $('saveNote').textContent = '⚠ O servidor é antigo e perderia as caras dos chefes: feche e abra de novo (python3 mini_games/_library/tools/serve.py). Seu trabalho fica salvo neste navegador.'; }
         $('save').hidden = !canWrite;
-        if (!canWrite) $('saveNote').textContent = 'Para gravar, abra por: python3 mini_games/_library/tools/serve.py (reinicie se já estava aberto)';
+        if (!canWrite && !stale) $('saveNote').textContent = 'Para gravar, abra por: python3 mini_games/_library/tools/serve.py (reinicie se já estava aberto)';
     }).catch(() => { $('saveNote').textContent = 'Para gravar, abra por: python3 mini_games/_library/tools/serve.py'; });
 
     // --- INÍCIO ---
     fillLegSelect();
+    $('device').addEventListener('change', () => { try { localStorage.setItem('map_editor_device', device()); } catch { /* ok */ } applyDevice(); sel = sel?.k === 'boss' ? sel : null; renderStage(); renderSide(); });
+    try { const d = localStorage.getItem('map_editor_device'); if (d && DEVICE_VIEW[d]) $('device').value = d; } catch { /* ok */ }
+    applyDevice();
     frame.style.maxWidth = `min(100%, calc((100vh - 150px) * ${MAP_W / MAP_H}))`;
     renderStage();
     renderSide();

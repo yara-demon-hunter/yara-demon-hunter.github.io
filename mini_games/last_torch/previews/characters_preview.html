@@ -288,7 +288,7 @@
             state.dashGhosts = s.ghosts;
             state.frenzyActiveTimer = s.frenzy ? 1 : 0;
             state.levelUpFx = s.levelUp ?? null;
-            passives.mirrorWard.lvl = s.ward ? 1 : 0;
+            passives.returnFire.lvl = s.ward ? 1 : 0;
             ageFx(s.fx, dt);
             Object.assign(state, s.fx);
             state.oath = s.oath ?? null;

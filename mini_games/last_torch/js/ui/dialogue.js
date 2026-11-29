@@ -1,4 +1,4 @@
-import { BOSS_INTROS, DIALOGUE_TYPE_SECONDS, DUEL_DIALOGUES } from '../../data_model/dialogues.js';
+import { BOSS_DEATHS, BOSS_INTROS, DIALOGUE_TYPE_SECONDS, DUEL_DIALOGUES } from '../../data_model/dialogues.js';
 import { BOSS_MODELS, BOSS_SPAWNING, RIVAL_OF, chooseBossType } from '../../data_model/bosses.js';
 import { HEROES } from '../../data_model/heroes.js';
 import { releaseTouchControls } from '../core/input.js';
@@ -144,10 +144,10 @@ export function playDuelDialogue(bossType, moment, onDone) {
     play(script, key, false, onDone);
 }
 
-// Provocação antes de um boss que não é o rival: quem fala é o rival do herói (RIVAL_OF). Sem falas, segue direto.
+// Apresentação de um boss que não é o rival: o próprio chefe fala (data_model/boss_dialogues.js); na onda 17 o rival solta The Long Night. Sem falas, segue direto.
 // As falas de cada herói (byHero) valem primeiro; sem elas, as do rival para todos
-function introScript(rival, bossType, heroModel = getHero().model) {
-    const set = BOSS_INTROS[rival];
+function introScript(rival, bossType, heroModel = getHero().model, table = BOSS_INTROS) {
+    const set = table[rival];
     const own = set?.byHero?.[heroModel];
     return own?.[bossType] ?? own?.default ?? set?.[bossType] ?? set?.default;
 }
@@ -161,6 +161,18 @@ export function playBossIntro(bossType, onDone) {
     const rival = RIVAL_OF[getHero().model] ?? RIVAL_OF.hunter;
     const boss = BOSS_MODELS[bossType];
     play(introScript(rival, bossType), rival, true, onDone, { name: boss.name, portraitImage: boss.portraitImage });
+}
+
+// Últimas palavras de um boss que não é o rival, quando ele cai (mesma tela da apresentação). Sem falas, segue direto.
+export function hasBossDeath(bossType) {
+    const rival = RIVAL_OF[getHero().model] ?? RIVAL_OF.hunter;
+    return !!introScript(rival, bossType, getHero().model, BOSS_DEATHS);
+}
+
+export function playBossDeath(bossType, onDone) {
+    const rival = RIVAL_OF[getHero().model] ?? RIVAL_OF.hunter;
+    const boss = BOSS_MODELS[bossType];
+    play(introScript(rival, bossType, getHero().model, BOSS_DEATHS), rival, false, onDone, { name: boss.name, portraitImage: boss.portraitImage });
 }
 
 // rivalType: o boss do rival (AZAEL ou DEMON_HUNTER), de onde vem o retrato dele
@@ -200,7 +212,8 @@ export function listDialogueScenes(heroKey) {
         if (slot === 'RIVAL' || slot === 'RIVAL_FINAL') return;
         const boss = chooseBossType(+wave, model);
         if (!boss || boss === rivalType) return;
-        add(`Wave ${wave} · ${BOSS_MODELS[boss].name} is called`, introScript(rivalType, boss, model), true, boss);
+        add(`Wave ${wave} · ${BOSS_MODELS[boss].name} appears`, introScript(rivalType, boss, model), true, boss);
+        add(`Wave ${wave} · ${BOSS_MODELS[boss].name} falls`, introScript(rivalType, boss, model, BOSS_DEATHS), false, boss);
     });
     add(`Wave 18 · ${BOSS_MODELS[`${rivalType}_FINAL`].name}, the rematch, appears`, duel?.final?.before, false);
     add(`Wave 18 · ${BOSS_MODELS[`${rivalType}_FINAL`].name} falls`, duel?.final?.after, false);

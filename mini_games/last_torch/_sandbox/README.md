@@ -88,3 +88,13 @@ O botão **💾 SAVE TO THE GAME FILE** grava os ajustes direto em `data_model/f
 - A tocha fica imortal e o chefe é o único monstro. As caixas da aba Arena são trocadas só durante a luta e voltam ao abrir o painel.
 - **💾 Save changes to bosses.js:** grava em `BOSS_STATS` (data_model/bosses.js) os cinco números de todo chefe que você editou na aba, e só eles: comentários, espaçamento e o resto do arquivo não mudam (pede confirmação). Depois de gravar, os valores do arquivo passam a ser os novos. Precisa do `serve.py` (rota `POST /__save_bosses`): reinicie o servidor se ele já estava aberto.
 - **⟲ Reset everything to default:** zera a aba toda (números editados de todos os chefes, pontos de skill por onda, caminhos, limite de tempo, % de aprovação, velocidade). **↺ Back to file values** continua voltando só o chefe aberto.
+
+## Aba Skill balance (testar uma build de skills, onda por onda)
+
+Última aba do painel (**🎯 Skill balance**): a **árvore de skills do herói** (só os 3 caminhos que ele pode usar) para você montar a build que quer testar.
+
+- **Montar a build:** clique esquerdo num nó = +1 nível; clique direito (ou Shift+clique) = −1. Um nó só entra se o anterior já estiver na build, e só dá para tirar um nó se nenhum outro da build depender dele. Só um Juramento. Não há pontos de skill a contar: a build inteira é aplicada no começo. A última build de cada herói fica guardada neste navegador.
+- **De onda a onda:** "Start at wave" e "Play until wave" (por exemplo 1 a 18, ou 5 a 18). O herói joga sozinho, tela por tela, passando pelos chefes, o mapa e o acampamento, só com as skills da build (nenhum ponto novo é gasto durante a partida), até acabar a onda final ou até morrer.
+- **Imortal ou mortal:** *Immortal* (herói e tocha nunca morrem) mostra até onde a build vai; *Mortal* mostra se ele aguenta as ondas de verdade.
+- **PLAY** esconde o painel e usa a mesma barra de velocidade da Fast run (×1 até ×50; padrão ×10). A barra mostra o andamento e o resultado: **✅ SURVIVED waves X to Y** (com abates e tempo) ou **☠ DIED on wave N**, e o tempo de cada onda.
+- Por baixo é a Fast run (`startBuild` em `fastrun.js`): piloto automático, acampamento automático (sem comprar nada) e prêmios de herói fechados sozinhos.

@@ -8,7 +8,9 @@ export const TREE_LAYOUT = {
 // Afinidade do herói (affinity no arquivo dele): as skills desse ramo dão este tanto a mais de dano
 export const AFFINITY_BONUS = 0.05;
 // Quem tem affinityMods (o Rowan: raízes seguram mais) troca o +5% de dano por esses modificadores; affinityLabel é o texto curto dele
-export const affinityLabel = (hero) => hero.affinityLabel ?? `+${Math.round(AFFINITY_BONUS * 100)}%`;
+// affinityBonus (no arquivo do herói): troca o +5% por outro número só para ele (o Brutos: +10% no Blade Path)
+export const heroAffinityBonus = (hero) => hero.affinityBonus ?? AFFINITY_BONUS;
+export const affinityLabel = (hero) => hero.affinityLabel ?? `+${Math.round(heroAffinityBonus(hero) * 100)}%`;
 
 export const TREE_BRANCHES = {
     blade: { name: 'BLADE', path: 'BLADE PATH', icon: '🤺', color: '#f87171', style: 'Warrior: raw strength, kill everything.' },

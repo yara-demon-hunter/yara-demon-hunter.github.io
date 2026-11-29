@@ -163,6 +163,7 @@ function updateGoblin(ev, def, dt) {
             g.phase = 'out';
             g.timer = def.fadeSeconds;
             e.invulnerable = true;
+            e.rooted = 0;                                    // raiz/trava já foram soltas (skills_nature.js): ele some limpo
             createExplosion(e.x, e.y, '#facc15', 8);
             audio.playBlink?.();
         }

@@ -248,11 +248,15 @@ function reflectKnife(k, boss) {
     state.enemyProjectiles.push({
         owner: boss.type, color: BOSS_MODELS[boss.type].color, range: 0, travelled: 0,
         x: k.x, y: k.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-        radius: 7, damage: boss.damage * R.damageMultiplier, torchDamage: 0
+        radius: 7, damage: boss.damage * R.damageMultiplier, torchDamage: 0,
+        // É O MESMO golpe voltando (a rosa do Rowan, a adaga...): desenhado exatamente como o arremesso do herói (js/render/entities.js, renderReturnedWeapon),
+        // para não parecer um ataque novo do Brutos
+        returnStyle: k.style ?? 'dagger', returnScale: k.scale ?? 1, returnFromX: k.x, returnFromY: k.y
     });
-    addShockwave(boss.x, boss.y, { radius: boss.radius * 1.8, color: '#fde047', width: 5, seconds: 0.3 });
-    createExplosion(k.x, k.y, '#fde047', 8);
-    audio.playHit(1);
+    boss.reflectFx = { time: performance.now(), angle: Math.atan2(k.y - boss.y, k.x - boss.x) };        // o escudo azul do Return Fire, no chefe (js/render/reflect.js)
+    addShockwave(boss.x, boss.y, { radius: boss.radius * 1.8, color: '#7dd3fc', width: 5, seconds: 0.3 });
+    createExplosion(k.x, k.y, '#7dd3fc', 8);
+    audio.playReflect?.();          // o mesmo som do rebate do Return Fire: avisa que o golpe está voltando
     return true;
 }
 

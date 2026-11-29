@@ -18,7 +18,7 @@ import { resetStreak } from './streak.js';
 import { resetFury } from './fury.js';
 import { clearSkillEffects } from './skills.js';
 import { clearNatureSkills } from './skills_nature.js';
-import { hasBossIntro, playBossIntro, playDuelDialogue, whenHunting } from '../ui/dialogue.js';
+import { hasBossDeath, hasBossIntro, playBossDeath, playBossIntro, playDuelDialogue, whenHunting } from '../ui/dialogue.js';
 import { CAMPAIGN_RUNTIME, screenIndexOf, screenOfTurn, startsNewScreen } from '../../data_model/campaign.js';
 import { showMapTransition } from '../ui/map_screen.js';
 import { getSceneryId, prepareScenery, setScenery } from '../render/scenery.js';
@@ -184,6 +184,7 @@ function finishHour() {
     state.goldVacuum = false;
     collectAllPickups();
     state.turn++;
+    state.xpLocked = false;                // a próxima onda volta a dar XP
     save.stats.bestHour = Math.max(save.stats.bestHour, state.turn);
     persist();
     state.nextOmen = rollOmen(state.turn);
@@ -281,8 +282,10 @@ export function onBossKilled(e, model) {
         bumpStat('bosses');
     }
 
-    // Rival: os ataques dele somem já, e a conversa entre os dois vem antes de a noite seguir
-    if (hasDuel(model)) {
+    // Rival: os ataques dele somem já, e a conversa entre os dois vem antes de a noite seguir.
+    // Os outros chefes também dão as últimas palavras ao cair (js/ui/dialogue.js, playBossDeath)
+    const lastWords = !hasDuel(model) && !state.replay && hasBossDeath(e.type);
+    if (hasDuel(model) || lastWords) {
         // Boss caído: nada mais nasce e o que estava em campo explode já (antes, na pausa até a conversa, o spawner soltava hordas novas)
         state.bossSlain = true;
         purgeMonsters();
@@ -291,7 +294,7 @@ export function onBossKilled(e, model) {
     state.bossFx = state.bossZone = state.bossShackle = null;
     player.shackledTimer = 0;
     player.rootedTimer = 0;
-        setTimeout(() => whenHunting(() => playDuelDialogue(e.type, 'after', afterBoss)), DUEL_DIALOGUE_DELAY_MS);
+        setTimeout(() => whenHunting(() => (lastWords ? playBossDeath(e.type, afterBoss) : playDuelDialogue(e.type, 'after', afterBoss))), DUEL_DIALOGUE_DELAY_MS);
         return;
     }
     afterBoss();

@@ -1,5 +1,5 @@
 import {
-    BLUE_TORCH, CONVERSION, EXECUTIONER, FAN_OF_KNIVES, FINAL_BLOW, FIREBALLS, FIRE_TORNADO, FLAME_BLADE, HEARTH_PHOENIX, LEVELS, MIRROR_WARD, PARRY,
+    BLUE_TORCH, CONVERSION, EXECUTIONER, FAN_OF_KNIVES, FINAL_BLOW, FIREBALLS, FIRE_TORNADO, FLAME_BLADE, HEARTH_PHOENIX, LEVELS, RETURN_FIRE, PARRY,
     PASSIVE_SKILL_MODELS, PHOENIX_PACT, PHOENIX_REBORN, RAVEN_DECOY, ROSE_PETALS, ROSE_WHIP, SHADOW_CLONE, SHADOW_SHACKLE, SHATTER_STRIKE, SMOKE_BOMB, THORN_BURST,
     THORN_ROSES, WAR_CRY, WHIRLWIND
 } from './passives.js';
@@ -83,14 +83,14 @@ const PASSIVE_ROWS = {
     ravenDecoy: () => [row('⌛', 'Lasts', sec(RAVEN_DECOY.seconds)), row('📣', 'Lure Range', px(RAVEN_DECOY.lures)), row('📏', 'Blast Range', px(RAVEN_DECOY.radius)),
         row('💥', 'Blast Damage', mult(RAVEN_DECOY.damage)), row('🪶', 'Feathers', String(RAVEN_DECOY.feathers))],
     fanOfKnives: () => [row('🔱', 'Daggers', String(FAN_OF_KNIVES.count)), row('📐', 'Spread', `${FAN_OF_KNIVES.spreadDegrees}°`)],
-    mirrorWard: () => [row('⏳', 'Recharge', sec(MIRROR_WARD.cooldownSeconds)), row('💥', 'Returned Damage', mult(MIRROR_WARD.damageMultiplier)), row('📏', 'Catch Range', px(MIRROR_WARD.catchRadius))],
+    returnFire: () => [row('⏳', 'Recharge', sec(RETURN_FIRE.cooldownSeconds)), row('💥', 'Returned Damage', mult(RETURN_FIRE.damageMultiplier)), row('📏', 'Catch Range', px(RETURN_FIRE.catchRadius))],
     shadowClone: () => [row('⏳', 'Returns After', sec(SHADOW_CLONE.respawnSeconds)), row('❤️', 'Health', `${pct(SHADOW_CLONE.hpRatio)} of yours`),
         row('⚔️', 'Damage', `${pct(SHADOW_CLONE.damageMultiplier)} of your blade`), row('📏', 'Guard Area', px(SHADOW_CLONE.areaRadius))],
     shadowShackle: () => [row('⏳', 'Recharge', sec(SHADOW_SHACKLE.cooldownSeconds)), row('⛓️', 'Holds For', sec(SHADOW_SHACKLE.holdSeconds)),
         row('👑', 'Holds a Boss For', sec(SHADOW_SHACKLE.holdSeconds * SHADOW_SHACKLE.bossRatio))],
-    smokeBomb: () => [row('⌛', 'Cloud Lasts', sec(SMOKE_BOMB.seconds)), row('📏', 'Cloud Range', px(SMOKE_BOMB.radius)), row('🐌', 'Slow', pct(SMOKE_BOMB.slow)),
+    smokeBomb: () => [row('⏳', 'Recharge', sec(SMOKE_BOMB.cooldownSeconds)), row('⌛', 'Cloud Lasts', sec(SMOKE_BOMB.seconds)), row('📏', 'Cloud Range', px(SMOKE_BOMB.radius)), row('🐌', 'Slow', pct(SMOKE_BOMB.slow)),
         row('🎲', 'Crit Chance Inside', plus(SMOKE_BOMB.critChance))],
-    flameBlade: () => [row('🔥', 'Burn per Second', `${pct(FLAME_BLADE.burnRatio)} of the hit`), row('⌛', 'Burns For', sec(FLAME_BLADE.burnSeconds)), row('📏', 'Fire Spreads', px(FLAME_BLADE.spreadRadius))],
+    flameBlade: () => [row('⚔️', 'Blade Damage', plus(0.15)), row('✨', 'Magic per Cut', `${pct(FLAME_BLADE.magicRatio)} of magic`), row('🔥', 'Burn per Second', `${pct(FLAME_BLADE.burnRatio)} of the hit`), row('⌛', 'Burns For', sec(FLAME_BLADE.burnSeconds)), row('📏', 'Fire Spreads', px(FLAME_BLADE.spreadRadius))],
     fireballs: () => [row('📏', 'Burst Range', px(FIREBALLS.splashRadius)), row('💥', 'Burst Damage', `${pct(FIREBALLS.splashRatio)} of dagger`), row('🔥', 'Burn per Second', `${pct(FIREBALLS.burnRatio)} of dagger`),
         row('⌛', 'Burns For', sec(FIREBALLS.burnSeconds)), row('🌋', 'Ground Fire', sec(FIREBALLS.patchSeconds)), row('🔥', 'Full Charge', sec(FIREBALLS.charge.seconds))],
     fireTornado: () => [row('⏳', 'Recharge', sec(FIRE_TORNADO.cooldownSeconds)), row('⌛', 'Lasts', sec(FIRE_TORNADO.durationSeconds)), row('📏', 'Range', px(FIRE_TORNADO.radius)),

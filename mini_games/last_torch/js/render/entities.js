@@ -38,7 +38,6 @@ import { resetWorldView, stamp } from './fx/stamp.js';
 import { drawSpawnFx, spawnPose } from '../../library/monsters/25d/spawn.js';
 import { colossusCharge, renderBoneColossus } from '../../library/monsters/topdown/bone_colossus/bone_colossus.js';
 import { getBoltSprite, getMonsterSprite, spriteFrame, withBossPalette25D, withColors } from './monster_sprites.js';
-import { renderReflectedBolt } from './reflect.js';
 import { renderRival } from './rival.js';
 import { renderVampire } from '../../library/monsters/topdown/vampire/vampire.js';
 
@@ -125,7 +124,7 @@ function strokeWaveTrail(startRadius, frontRadius, half, color, alpha) {
 }
 
 // Whirlwind: um único corte afiado que gira 360° em volta do herói enquanto abre para fora (cabeça brilhante + rastro afinando)
-function drawTornado(R, progress, fade, color) {
+function drawTornado(R, progress, fade, color, fire = false) {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
@@ -146,8 +145,20 @@ function drawTornado(R, progress, fade, color) {
             ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
             ctx.globalAlpha = a; ctx.lineWidth = w;
             ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
-            ctx.strokeStyle = '#f5e8ff'; ctx.lineWidth = Math.max(1, w * 0.3);
+            ctx.strokeStyle = fire ? '#fef3c7' : '#f5e8ff'; ctx.lineWidth = Math.max(1, w * 0.3);
             ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+            // Whirlwind + Flaming Sword: línguas de fogo saindo do giro, tremendo (mais perto da cabeça, maiores)
+            if (fire && i % 2 === 0 && t > 0.35) {
+                const flick = 0.6 + 0.4 * Math.sin(state.runTime * 34 + i * 2.1);
+                const len = (6 + 16 * t) * flick;
+                const nx = Math.cos(ang), ny = Math.sin(ang);
+                ctx.globalAlpha = a * 0.9;
+                ctx.strokeStyle = '#ea580c'; ctx.lineWidth = Math.max(2, w * 0.55);
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + nx * len, y + ny * len); ctx.stroke();
+                ctx.strokeStyle = '#fde68a'; ctx.lineWidth = Math.max(1, w * 0.22);
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + nx * len * 0.6, y + ny * len * 0.6); ctx.stroke();
+                ctx.globalAlpha = a;
+            }
         }
         px = x; py = y;
     }
@@ -199,7 +210,7 @@ export function renderBladeSlashes() {
             fillAirWave(travel, half, width * W.thicknessScale, color, waveAlpha);
         }
 
-        if (look.spin) drawTornado(s.radius, progress, fadeOut, color);
+        if (look.spin) drawTornado(s.radius, progress, fadeOut, color, passives.flameBlade.lvl > 0 && !s.shadow);
         else for (let l = 0; l < look.lines; l++) {
             const r = s.radius * (0.88 + progress * 0.12) - l * SLASH_VISUALS.doubleLineGap;
             // Brilho: um traço largo e translúcido por baixo (bem mais barato que shadowBlur)
@@ -225,9 +236,49 @@ export function renderBladeSlashes() {
     });
 }
 
+// A arma lançada pelo herói que o Brutos devolveu: EXATAMENTE o mesmo desenho do arremesso (renderKnives: mesma arma, cores, rastro e giro), só que voltando
+function renderReturnedWeapon(p) {
+    const weapon = getThrownWeapon(p.returnStyle);
+    const dagger = getDaggerSprite(p.returnStyle);
+    const angle = Math.atan2(p.vy, p.vx);
+    const travelled = Math.hypot(p.x - p.returnFromX, p.y - p.returnFromY);
+    const width = DAGGER_LENGTH * K.flightScale * p.returnScale * weapon.scale;
+    const height = DAGGER_WIDTH * K.flightScale * p.returnScale * weapon.scale;
+    const turn = angle + travelled * weapon.spin;
+    const y = p.y - K.flightHeight;
+    const trail = Math.min(1, travelled / 40);
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    ctx.fillStyle = weapon.colors.shadow;
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, K.shadowLength, K.shadowWidth, angle, 0, TAU);
+    ctx.fill();
+    drawGlow(ctx, weapon.colors.glow, p.x, y, K.glowRadius, 0.55);
+    ctx.strokeStyle = weapon.colors.trail;
+    ctx.lineWidth = 0.8;
+    ctx.globalAlpha = 0.35 * trail;
+    ctx.beginPath();
+    ctx.moveTo(p.x - dx * 6, y - dy * 6);
+    ctx.lineTo(p.x - dx * (6 + K.trailLength * trail), y - dy * (6 + K.trailLength * trail));
+    ctx.stroke();
+    for (let g = K.ghostCount; g >= 1; g--) {
+        ctx.globalAlpha = 0.28 * (1 - g / (K.ghostCount + 1)) * trail;
+        const back = g * K.ghostGap * trail;
+        stamp(dagger, 0, 0, dagger.width, dagger.height, p.x - dx * back, y - dy * back, turn - (g * K.ghostGap * trail) * weapon.spin, width, height);
+    }
+    ctx.globalAlpha = 1;
+    stamp(dagger, 0, 0, dagger.width, dagger.height, p.x, y, turn, width, height);
+    resetWorldView();
+}
+
 export function renderEnemyProjectiles() {
     if (state.enemyProjectiles.length === 0) return;
     for (const p of state.enemyProjectiles) {
+        // Golpe devolvido pelo Brutos (knives.js, reflectKnife): a própria arma que o herói lançou (rosa, adaga...) voltando, igual ao arremesso (sem amarelo)
+        if (p.returnStyle) {
+            renderReturnedWeapon(p);
+            continue;
+        }
         // Meia-lua de sangue do Azael (Maré Carmesim): a mesma da skill do herói, vermelha, apontando para onde voa
         if (p.crescent) {
             resetWorldView();
@@ -299,11 +350,7 @@ export function renderEnemyProjectiles() {
             ctx.restore();
             continue;
         }
-        if (p.reflected && !p.allyShot) {
-            resetWorldView();
-            renderReflectedBolt(p);
-            continue;
-        }
+        // Tiro rebatido pelo Return Fire (p.reflected): volta o MESMO tiro, desenhado como o original (sem a bola azul de antes); só o som e o clarão do herói avisam do rebate
         // Tiro de um convertido do Avgustino: o desenho do próprio monstro, com um halo dourado
         if (p.allyShot) {
             resetWorldView();

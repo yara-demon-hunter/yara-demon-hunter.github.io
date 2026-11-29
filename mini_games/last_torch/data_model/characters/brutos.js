@@ -6,9 +6,11 @@ import { BRUTOS_VISUALS } from '../../library/characters/brutos/brutos_visual.js
 
 export const BRUTOS = {
     id: 'brutos',
-    // Caminhos (árvore): +5% de dano no Blade Path (golpe da lâmina e skills do ramo); o Shadow Path é proibido para ele
+    // Caminhos (árvore): só Blade, Light e Flame (Curse, Nature e Shadow são proibidos; 29/11/2026). No Blade Path ele tem +10% de dano (golpe do machado e skills do ramo),
+    // o dobro do +5% dos outros heróis (affinityBonus)
     affinity: 'blade',
-    sealedBranches: ['shadow'],
+    affinityBonus: 0.10,
+    sealedBranches: ['curse', 'nature', 'shadow'],
     model: 'brutos',                // boneco 2.5D (js/render/bodies.js)
     order: 2,                       // posição na tela de escolha
 

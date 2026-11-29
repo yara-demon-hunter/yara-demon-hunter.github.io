@@ -1,6 +1,6 @@
-// --- DADOS VISUAIS: Rebate (passiva Mirror Ward). ---
+// --- DADOS VISUAIS: Rebate (passiva Return Fire). ---
 // Cores, tamanhos e ritmos de animação lidos por js/render/reflect.js.
-// O tempo de recarga e o dano ficam em MIRROR_WARD (data_model/passives.js).
+// O tempo de recarga e o dano ficam em RETURN_FIRE (data_model/passives.js).
 
 export const REFLECT_VISUALS = {
     colors: {

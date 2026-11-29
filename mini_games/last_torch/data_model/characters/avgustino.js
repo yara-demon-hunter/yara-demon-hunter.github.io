@@ -7,9 +7,9 @@ import { AVGUSTINO_VISUALS } from '../../library/characters/avgustino/avgustino_
 
 export const AVGUSTINO = {
     id: 'avgustino',
-    // Caminhos (árvore): +5% de dano nas skills do Light Path; o Curse Path e o Shadow Path são proibidos para ele
+    // Caminhos (árvore): +5% de dano nas skills do Light Path; só Light, Blade e Nature (29/11/2026): Curse, Flame e Shadow são proibidos para ele
     affinity: 'light',
-    sealedBranches: ['curse', 'shadow'],
+    sealedBranches: ['curse', 'flame', 'shadow'],
     model: 'avgustino',             // boneco 2.5D (js/render/bodies.js)
     thrown: 'cross',                // o que lança com a mão livre: um crucifixo de prata no lugar da adaga (_library/weapons/cross)
     order: 2.5,                     // posição na tela de escolha: depois do Rowan, antes do Azael
@@ -74,7 +74,7 @@ export const AVGUSTINO = {
         magicKnife: true,           // o arremesso usa o dano de MAGIA (número azul) em vez do dano de lâmina: a rosa e a adaga benta são magia
 
         // ===== MAGIC: o dano da magia (feitiços, tocha, fênix, bolas de fogo, luz...); 0 = não usa magia =====
-        magicDamage: 30             // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
+        magicDamage: 50             // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
     },
 
     // ===== FURY: a FÚRIA (o especial que dispara sozinho quando a barra enche; cada personagem tem a sua) =====

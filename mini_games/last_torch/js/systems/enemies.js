@@ -3,7 +3,7 @@ import { CHARACTER_MODEL } from '../../data_model/character.js';
 import { BOSS_MODELS } from '../../data_model/bosses.js';
 import { CORE_MODEL } from '../../data_model/core.js';
 import { MONSTER_MODELS, MONSTER_SPAWNING, createVampireBat, rollMonsterGold } from '../../data_model/monsters.js';
-import { MIRROR_WARD, SHATTER_STRIKE } from '../../data_model/passives.js';
+import { RETURN_FIRE, SHATTER_STRIKE } from '../../data_model/passives.js';
 import { POWER_MODELS } from '../../data_model/powers.js';
 import { audio, passives, player, shadowClones, state } from '../core/state.js';
 import { updateHUD } from '../ui/hud.js';
@@ -626,6 +626,11 @@ export function updateEnemies(dt) {
         const toTargetAngle = Math.atan2(targetY - e.y, targetX - e.x);
         // Imparável (Captain Brutos): nada o atrasa
         // Lentidão com tempo (a rosa do druida): enquanto durar, vale como a lentidão de qualquer outro efeito
+        // Mordida do Lobo Branco: lentidão curta (js/systems/skills_nature.js, whiteWolf.slow)
+        if (e.wolfSlowTimer > 0) {
+            e.wolfSlowTimer -= dt;
+            e.slow = Math.max(e.slow ?? 0, e.wolfSlow ?? 0.5);
+        }
         if (e.roseSlowTimer > 0) {
             e.roseSlowTimer -= dt;
             e.slow = Math.max(e.slow ?? 0, ROSE_SKILL.slow);
@@ -633,6 +638,13 @@ export function updateEnemies(dt) {
         const slow = e.unstoppable ? 0 : (e.slow ?? 0);
         e.slow = 0;
 
+        // Preso (raiz, Rose Whip, Shadow Shackle), congelado ou atordoado no meio do dash: o dash acaba na hora. Antes o monstro ficava com lungeState 2 (imune a dano,
+        // js/systems/damage.js) e parado, porque updateLunge só roda para quem está livre: preso por muito tempo sem tomar dano nem mostrar a barra de vida.
+        if (e.lungeState > 0 && model.lunge && (e.chained || e.rooted > 0 || e.frozen > 0 || e.stunned > 0)) {
+            e.lungeState = 0;
+            e.lungeTimer = model.lunge.cooldownSeconds;
+            for (let t = state.telegraphs.length - 1; t >= 0; t--) if (state.telegraphs[t].owner === e) state.telegraphs.splice(t, 1);
+        }
         if (e.frozen > 0) {
             e.frozen -= dt;
         } else if (e.stunned > 0) {
@@ -798,7 +810,7 @@ export function updateEnemies(dt) {
 }
 
 // --- PROJÉTEIS INIMIGOS ---
-// Mirror Ward: rebate o tiro para o monstro mais próximo (null se não houver alvo)
+// Return Fire: rebate o tiro para o monstro mais próximo (null se não houver alvo)
 function tryReflect(p) {
     let target = null;
     let best = Infinity;
@@ -809,14 +821,14 @@ function tryReflect(p) {
     if (!target) return false;
 
     const angle = Math.atan2(target.y - p.y, target.x - p.x);
-    const speed = Math.hypot(p.vx, p.vy) * MIRROR_WARD.speedMultiplier;
+    const speed = Math.hypot(p.vx, p.vy) * RETURN_FIRE.speedMultiplier;
     p.reflected = true;
     p.target = target;
     p.vx = Math.cos(angle) * speed;
     p.vy = Math.sin(angle) * speed;
-    p.damage = Math.max(MIRROR_WARD.minimumDamage, p.damage * MIRROR_WARD.damageMultiplier);
+    p.damage = Math.max(RETURN_FIRE.minimumDamage, p.damage * RETURN_FIRE.damageMultiplier);
 
-    player.reflectTimer = MIRROR_WARD.cooldownSeconds;
+    player.reflectTimer = RETURN_FIRE.cooldownSeconds;
     player.reflectTime = performance.now();
     player.reflectAngle = Math.atan2(p.y - player.y, p.x - player.x);
     audio.playReflect();
@@ -825,7 +837,7 @@ function tryReflect(p) {
     return true;
 }
 
-// Torch Ward: vira o tiro contra o monstro mais próximo (como o Mirror Ward, mas a favor da tocha)
+// Torch Ward: vira o tiro contra o monstro mais próximo (como o Return Fire, mas a favor da tocha)
 function reflectAtMonsters(p) {
     let target = null;
     let best = Infinity;
@@ -835,12 +847,12 @@ function reflectAtMonsters(p) {
     }
     if (!target) return false;
     const angle = Math.atan2(target.y - p.y, target.x - p.x);
-    const speed = Math.hypot(p.vx, p.vy) * MIRROR_WARD.speedMultiplier;
+    const speed = Math.hypot(p.vx, p.vy) * RETURN_FIRE.speedMultiplier;
     p.reflected = true;
     p.target = target;
     p.vx = Math.cos(angle) * speed;
     p.vy = Math.sin(angle) * speed;
-    p.damage = Math.max(MIRROR_WARD.minimumDamage, p.damage * MIRROR_WARD.damageMultiplier);
+    p.damage = Math.max(RETURN_FIRE.minimumDamage, p.damage * RETURN_FIRE.damageMultiplier);
     audio.playReflect();
     createExplosion(p.x, p.y, '#fde68a', 8);
     return true;
@@ -855,7 +867,7 @@ function updateReflectedProjectile(p, i, dt) {
         let diff = Math.atan2(p.target.y - p.y, p.target.x - p.x) - current;
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
-        const turned = current + Math.max(-1, Math.min(1, diff)) * Math.min(Math.abs(diff), MIRROR_WARD.homingTurnRate * dt);
+        const turned = current + Math.max(-1, Math.min(1, diff)) * Math.min(Math.abs(diff), RETURN_FIRE.homingTurnRate * dt);
         p.vx = Math.cos(turned) * speed;
         p.vy = Math.sin(turned) * speed;
     }
@@ -943,8 +955,8 @@ export function updateEnemyProjectiles(dt) {
             continue;
         }
 
-        if (passives.mirrorWard.lvl > 0 && player.reflectTimer <= 0
-            && Math.hypot(player.x - p.x, player.y - p.y) < p.radius + MIRROR_WARD.catchRadius
+        if (passives.returnFire.lvl > 0 && player.reflectTimer <= 0
+            && Math.hypot(player.x - p.x, player.y - p.y) < p.radius + RETURN_FIRE.catchRadius
             && tryReflect(p)) {
             continue;
         }

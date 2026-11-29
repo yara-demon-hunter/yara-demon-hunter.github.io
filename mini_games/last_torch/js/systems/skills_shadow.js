@@ -84,6 +84,10 @@ function addSmoke(x, y) {
 
 export function onDashStart(x, y) {
     if (passives.smokeBomb.lvl <= 0) return;
+    // Em recarga (um dash logo depois de outro): este dash não solta fumaça
+    player.smokeActive = (player.smokeCd ?? 0) <= 0;
+    if (!player.smokeActive) return;
+    player.smokeCd = SMOKE_BOMB.cooldownSeconds;
     player.smokeX = x;
     player.smokeY = y;
     addSmoke(x, y);
@@ -92,7 +96,7 @@ export function onDashStart(x, y) {
 
 // Durante o avanço: uma nuvem a cada `spacing`, formando o rasto
 export function leaveSmokeTrail() {
-    if (passives.smokeBomb.lvl <= 0) return;
+    if (passives.smokeBomb.lvl <= 0 || !player.smokeActive) return;
     if (Math.hypot(player.x - player.smokeX, player.y - player.smokeY) < SMOKE_BOMB.spacing) return;
     player.smokeX = player.x;
     player.smokeY = player.y;
@@ -101,6 +105,7 @@ export function leaveSmokeTrail() {
 
 function updateSmokes(dt) {
     const { smokes } = state;
+    if (player.smokeCd > 0) player.smokeCd -= dt;
     for (let i = smokes.length - 1; i >= 0; i--) {
         const s = smokes[i];
         s.age += dt;
@@ -365,7 +370,7 @@ function shackleTarget() {
     const range = getKnifeRange();
     let best = null;
     for (const e of state.enemies) {
-        if (e.hp <= 0 || e.chained || e.unstoppable || Math.hypot(e.x - player.x, e.y - player.y) > range) continue;
+        if (e.hp <= 0 || e.chained || e.unstoppable || e.invulnerable || e.untargetable || e.emerge || Math.hypot(e.x - player.x, e.y - player.y) > range) continue;
         if (!best || e.maxHp > best.maxHp) best = e;
     }
     return best;
@@ -397,7 +402,7 @@ export function updateShackle(dt) {
     const s = state.shackle;
     if (s) {
         const e = s.target;
-        if (e.hp <= 0 || !state.enemies.includes(e)) {
+        if (e.hp <= 0 || !state.enemies.includes(e) || e.invulnerable || e.untargetable) {          // invulnerável/invisível (Goblin do Baú piscando): solta
             releaseShackle();
         } else if (s.held) {
             s.age += dt;

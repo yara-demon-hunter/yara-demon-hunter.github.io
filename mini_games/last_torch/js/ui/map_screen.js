@@ -8,6 +8,7 @@ import { startWaveReplay } from '../systems/night.js';
 import { NIGHT } from '../../data_model/night.js';
 import { CAMPAIGN as CAMP, screenIndexOf, startsNewScreen } from '../../data_model/campaign.js';
 import { BOSS_MODELS, chooseBossType } from '../../data_model/bosses.js';
+import { currentProfile } from '../render/scenery.js';
 
 // --- O MAPA ENTRE AS TELAS ---
 // Depois do chefe de uma tela, o mapa (images/map/map.webp) aparece e o retrato do herói anda pelo caminho pontilhado até a tela seguinte
@@ -84,9 +85,8 @@ function buildNodes(from, to) {
         // As ondas da tela, como no Ranks: cada onda mostra ★★★ (as que ganhou acesas, as que faltam apagadas); a última é a do chefe (caveira)
         const waves = document.createElement('div');
         waves.className = 'map-waves';
-        [waves.style.left, waves.style.top] = pct(s.node);
+        [waves.style.left, waves.style.top] = pct(starsPos(i, s));
         let total = 0;
-        let skulls = 0;
         for (let j = 1; j <= CAMP.wavesPerScreen; j++) {
             const wave = i * CAMP.wavesPerScreen + j;
             const won = wave < state.turn;
@@ -94,7 +94,6 @@ function buildNodes(from, to) {
             total += earned;
             const slot = document.createElement('span');
             const isBossWave = !!chooseBossType(wave, HEROES[save.hero]?.model ?? 'hunter');
-            if (isBossWave) skulls++;
             slot.className = 'mw-slot' + (isBossWave ? ' is-boss' : '') + (won ? ' is-won' : wave === state.turn ? ' is-now' : '');
             const replayable = replayEnabled && wave < state.turn;
             if (replayable) { slot.classList.add('is-replayable'); slot.dataset.wave = wave; }
@@ -107,10 +106,72 @@ function buildNodes(from, to) {
         const sum = document.createElement('div');
         sum.className = 'map-sum' + (total === CAMP.wavesPerScreen * 3 ? ' is-full' : '');
         if (replayEnabled && i * CAMP.wavesPerScreen + 1 < state.turn) { sum.classList.add('is-replayable'); sum.dataset.screen = i; }
-        [sum.style.left, sum.style.top] = pct(s.node);
-        sum.textContent = `★ ${total}/${CAMP.wavesPerScreen * 3}${skulls ? ` ${'💀'.repeat(skulls)}` : ''}`;
+        [sum.style.left, sum.style.top] = pct(starsPos(i, s));
+        sum.textContent = `★ ${total}/${CAMP.wavesPerScreen * 3}`;
         host.appendChild(sum);
+        host.appendChild(buildBossFaces(s.node, i, to >= 0));
     });
+}
+
+// Os chefes de cada tela, em silhueta escura (misteriosos) embaixo das ondas; quem já caiu aparece colorido com o nome no toque/passar do mouse.
+// reveal: o mapa abriu logo depois do chefe cair (caminhada entre telas): a cara dele se acende ali, como troféu.
+const bossPortrait = (type) => BOSS_MODELS[type].portraitImage ?? HEROES[BOSS_MODELS[type].heroKey]?.portraitImage ?? HERO_FALLBACK;
+// Tamanho, espaço, escuro e bordas das caras (MAP_LAYOUT.bosses; o editor do mapa grava lá): viram variáveis de CSS (css/components/map.css)
+// O retrato do herói: tamanho do aparelho (MAP_LAYOUT.profiles.<perfil>.marker, ou MAP_LAYOUT.marker no desktop). No celular a ponta é proporcional ao
+// retrato e ele fica todo acima do ponto da tela (senão desce sobre as estrelas); no desktop continua como era.
+function markerPlace(marker) {
+    const prof = bossProfile();
+    const size = prof?.marker ?? MAP_LAYOUT.marker.size;
+    marker.style.width = `${size}%`;
+    if (prof) {
+        marker.style.setProperty('--mk-tip', `${(size * 0.07).toFixed(2)}cqw`);
+        marker.style.setProperty('--mk-y', `calc(-100% - ${(size * 0.07 + 0.2).toFixed(2)}cqw)`);
+    } else {
+        marker.style.removeProperty('--mk-tip');
+        marker.style.removeProperty('--mk-y');
+    }
+}
+// Onde ficam as estrelas das ondas de cada tela (o CENTRO delas), por aparelho: profiles.<perfil>.stars[i], screens[i].stars no desktop; sem posição, logo abaixo do ponto
+const starsPos = (i, s) => bossProfile()?.stars?.[i] ?? s.stars ?? [s.node[0], s.node[1] + 42];
+// Deslocamento do retrato do herói em relação ao ponto da tela (em pixels do mapa), por aparelho: profiles.<perfil>.markerOffset ou marker.offset no desktop.
+// O ponto e o caminho não mudam; só o retrato sobe/desce/anda de lado (a altura em relação às estrelas, por exemplo).
+function withMarkerOffset(p) {
+    const prof = bossProfile();
+    const [dx, dy] = (prof ? prof.markerOffset : MAP_LAYOUT.marker.offset) ?? [0, 0];          // cada aparelho começa do zero (não herda o do desktop)
+    return [p[0] + dx, p[1] + dy];
+}
+// Cada aparelho tem o seu: desktop usa MAP_LAYOUT.bosses e screens[i].boss; celular deitado e em pé usam MAP_LAYOUT.profiles.<perfil> (tamanho, espaço e posição próprios)
+const bossProfile = () => MAP_LAYOUT.profiles?.[currentProfile()] ?? null;
+function applyBossStyle(el, B = MAP_LAYOUT.bosses ?? {}) {
+    const prof = bossProfile();
+    el.style.setProperty('--mb-size', prof?.size ?? B.size ?? 3.8);
+    el.style.setProperty('--mb-gap', prof?.gap ?? B.gap ?? 0.6);
+    el.style.setProperty('--mb-dark', B.darkness ?? 1);
+    el.style.setProperty('--mb-border', B.border ?? '#f87171');
+    el.style.setProperty('--mb-border-won', B.beatenBorder ?? '#fbbf24');
+}
+function buildBossFaces(node, screenIndex, walking) {
+    const box = document.createElement('div');
+    box.className = 'map-bosses';
+    [box.style.left, box.style.top] = pct(bossProfile()?.boss?.[screenIndex] ?? CAMPAIGN.screens[screenIndex].boss ?? [node[0], node[1] + 117]);       // o centro do grupo (editor do mapa); sem posição, embaixo do ponto
+    applyBossStyle(box);
+    const model = HEROES[save.hero]?.model ?? 'hunter';
+    for (let j = 1; j <= CAMP.wavesPerScreen; j++) {
+        const wave = screenIndex * CAMP.wavesPerScreen + j;
+        const type = chooseBossType(wave, model);
+        if (!type || !BOSS_MODELS[type]) continue;
+        const beaten = wave < state.turn;
+        const face = document.createElement('span');
+        face.className = 'mb-face' + (beaten ? ' is-beaten' : '') + (beaten && walking && wave === state.turn - 1 ? ' is-reveal' : '');
+        face.title = beaten ? BOSS_MODELS[type].name : `Boss on wave ${wave}: unknown`;
+        const img = document.createElement('img');
+        img.src = bossPortrait(type);
+        img.alt = '';
+        img.draggable = false;
+        face.appendChild(img);
+        box.appendChild(face);
+    }
+    return box;
 }
 
 // A moldura de jogo em volta do mapa: herói, estrelas e ouro no alto; a trilha das 6 telas, a legenda e o chefe que espera, embaixo
@@ -149,7 +210,7 @@ function fillHud(here, target) {
     next.textContent = '';
     if (boss && BOSS_MODELS[boss]) {
         const beaten = bossWave < state.turn;
-        next.textContent = beaten ? `✔ ${BOSS_MODELS[boss].name} defeated` : `☠ Boss on wave ${bossWave}: ${BOSS_MODELS[boss].name}`;
+        next.textContent = beaten ? `✔ ${BOSS_MODELS[boss].name} defeated` : `☠ Boss on wave ${bossWave}: ???`;
         next.classList.toggle('is-beaten', beaten);
     }
 }
@@ -165,7 +226,7 @@ function confirmReplay(wave) {
     const screenName = CAMPAIGN.screens[screenIndexOf(wave)].name;
     replayBox().innerHTML = `<div class="mr-card">
         <h3>PLAY WAVE ${wave} AGAIN?</h3>
-        <p class="mr-where">${screenName}${boss && BOSS_MODELS[boss] ? ` · 💀 ${BOSS_MODELS[boss].name} at the end` : ''} · your best: <b class="mr-best">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</b></p>
+        <p class="mr-where">${screenName}${boss && BOSS_MODELS[boss] ? ` · boss: ${BOSS_MODELS[boss].name}` : ''} · your best: <b class="mr-best">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</b></p>
         <div class="mr-rules">
             <div class="mr-rule is-no"><i>🚫</i><span><b>No gold and no XP</b> from this wave. Nothing you earn here is kept.</span></div>
             <div class="mr-rule is-yes"><i>★</i><span><b>Beat your best stars</b> and you win the extra gold and, with ★★★, a skill point.</span></div>
@@ -182,7 +243,7 @@ function chooseReplay(screenIndex) {
     const waves = Array.from({ length: CAMP.wavesPerScreen }, (_, j) => screenIndex * CAMP.wavesPerScreen + j + 1).filter(w => w < state.turn);
     const buttons = waves.map((w) => {
         const stars = Math.min(3, save.waveBests?.[w]?.stars ?? 0);
-        return `<button class="mr-wave${chooseBossType(w, hm) ? ' is-boss' : ''}${stars === 3 ? ' is-perfect' : ''}" type="button" data-wave="${w}">${chooseBossType(w, hm) ? '💀 ' : ''}Wave ${w}<span class="mr-stars">${[0, 1, 2].map(k => `<i class="${k < stars ? 'is-on' : ''}">★</i>`).join('')}</span></button>`;
+        return `<button class="mr-wave${chooseBossType(w, hm) ? ' is-boss' : ''}${stars === 3 ? ' is-perfect' : ''}" type="button" data-wave="${w}">Wave ${w}<span class="mr-stars">${[0, 1, 2].map(k => `<i class="${k < stars ? 'is-on' : ''}">★</i>`).join('')}</span></button>`;
     }).join('');
     replayBox().innerHTML = `<div class="mr-card"><h3>${CAMPAIGN.screens[screenIndex].name}</h3><p>Pick a wave to play again (practice)</p><div class="mr-waves">${buttons}</div><button class="start-btn start-btn-dark mr-back" type="button">CANCEL</button></div>`;
     replayBox().classList.remove('hidden');
@@ -246,10 +307,10 @@ export function showMapTransition(from, to, callback) {
     buildLabels();
     fillHud(from, to);
     const marker = document.getElementById('mapMarker');
-    marker.style.width = `${MAP_LAYOUT.marker.size}%`;
+    markerPlace(marker);
     marker.style.setProperty('--border', MAP_LAYOUT.marker.border);
     marker.style.setProperty('--border-w', `${MAP_LAYOUT.marker.borderWidth}px`);
-    const place = (p) => { [marker.style.left, marker.style.top] = pct(p); };
+    const place = (p) => { [marker.style.left, marker.style.top] = pct(withMarkerOffset(p)); };
     place(leg[0]);
     root.classList.remove('hidden');
     markMap(true);
@@ -298,10 +359,10 @@ export function showMapHere(index, subtitle, callback, { canReplay = false, duri
     buildLabels();
     fillHud(index, -1);
     const marker = document.getElementById('mapMarker');
-    marker.style.width = `${MAP_LAYOUT.marker.size}%`;
+    markerPlace(marker);
     marker.style.setProperty('--border', MAP_LAYOUT.marker.border);
     marker.style.setProperty('--border-w', `${MAP_LAYOUT.marker.borderWidth}px`);
-    [marker.style.left, marker.style.top] = pct(CAMPAIGN.screens[index].node);
+    [marker.style.left, marker.style.top] = pct(withMarkerOffset(CAMPAIGN.screens[index].node));
     marker.classList.add('is-arrived');
     arriveNow = () => {};
     root.classList.remove('hidden');

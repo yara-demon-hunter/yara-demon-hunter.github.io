@@ -260,16 +260,17 @@ export function renderCrescents() {
     ctx.globalCompositeOperation = 'lighter';
     for (const w of state.crescents) {
         const r = (w.radius ?? C.radius) * Math.min(1, 0.5 + w.age * 7);
-        drawGlow(ctx, C.glow, w.x + Math.cos(w.angle) * r * 0.5, w.y + Math.sin(w.angle) * r * 0.5, r * 0.95, 0.3);
+        const K = w.fire ? V.fireCrescent : C;
+        drawGlow(ctx, K.glow, w.x + Math.cos(w.angle) * r * 0.5, w.y + Math.sin(w.angle) * r * 0.5, r * 0.95, 0.3);
         ctx.translate(w.x, w.y);
         ctx.rotate(w.angle);
-        ctx.fillStyle = C.color;
+        ctx.fillStyle = K.color;
         ctx.beginPath();
         ctx.arc(-r * 0.3, 0, r, -1.15, 1.15);
         ctx.arc(-r * 0.95, 0, r * 1.35, 0.8, -0.8, true);
         ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = C.core;
+        ctx.strokeStyle = K.core;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(-r * 0.3, 0, r, -1, 1);

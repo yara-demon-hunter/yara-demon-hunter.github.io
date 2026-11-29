@@ -1,8 +1,8 @@
-import { EXECUTIONER, FINAL_BLOW, PARRY, SHATTER_STRIKE, WAR_CRY } from '../../data_model/passives.js';
+import { EXECUTIONER, FINAL_BLOW, FLAME_BLADE, PARRY, SHATTER_STRIKE, WAR_CRY } from '../../data_model/passives.js';
 import { EVOLUTIONS, POWER_MODELS, getPowerLevel } from '../../data_model/powers.js';
 import { isFireCasting } from './knives.js';
 import { audio, passives, player, powers, state } from '../core/state.js';
-import { blast, dealDamage } from './damage.js';
+import { blast, dealDamage, ignite } from './damage.js';
 import { addGibs, addShockwave, createExplosion, hitStop, screenFlash, shakeScreen, spawnDust, zoomPunch } from './effects.js';
 import { addGroundFire } from './powers.js';
 import { startMove } from './moves.js';
@@ -41,12 +41,14 @@ export function launchCrescent(angle) {
     if (state.bloodlust.stacks < C.minStacks) return;
     // Executioner: a meia-lua vira TRÊS em leque (mesmo dano em cada uma) em vez de uma
     const fan = passives.executioner.lvl > 0 ? EXECUTIONER.crescents : 1;
+    // Combinação com a Flaming Sword: a meia-lua da Crimson Tide sai em FOGO (e acende quem atravessa). O leque do Executioner herda, porque abre a mesma meia-lua
+    const fire = passives.flameBlade.lvl > 0;
     for (let i = 0; i < fan; i++) {
         const a = angle + (i - (fan - 1) / 2) * EXECUTIONER.spread;
         state.crescents.push({
             x: player.x, y: player.y, angle: a,
             vx: Math.cos(a) * C.speed, vy: Math.sin(a) * C.speed,
-            travelled: 0, age: 0,
+            travelled: 0, age: 0, fire,
             damage: getBladeDamage() * C.damage,
             struck: new Set()
         });
@@ -147,7 +149,11 @@ function updateCrescents(dt) {
             if (w.struck.has(e) || Math.hypot(e.x - w.x, e.y - w.y) > e.radius + (w.radius ?? C.radius)) continue;
             w.struck.add(e);
             dealDamage(e, w.damage, { kbX: Math.cos(w.angle) * 160, kbY: Math.sin(w.angle) * 160 });
-            createExplosion(e.x, e.y, '#ef4444', 4);
+            if (w.fire) {
+                const oath = state.oath === 'oathHearth' ? FLAME_BLADE.oathMultiplier : 1;
+                ignite(e, w.damage * FLAME_BLADE.burnRatio * oath, FLAME_BLADE.burnSeconds);
+            }
+            createExplosion(e.x, e.y, w.fire ? '#fb923c' : '#ef4444', 4);
         }
         if (w.travelled >= (w.range ?? C.range)) crescents.splice(i, 1);
     }

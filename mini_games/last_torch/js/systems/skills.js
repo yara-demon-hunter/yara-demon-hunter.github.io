@@ -67,6 +67,8 @@ export function resetSkills() {
     state.torchWard.timer = 0;
     state.torchWard.flash = 0;
     player.smokeX = 0;
+    player.smokeCd = 0;
+    player.smokeActive = false;
     player.smokeY = 0;
 }
 

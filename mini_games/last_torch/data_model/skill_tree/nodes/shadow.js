@@ -20,8 +20,8 @@ export const SHADOW_NODES = [
       mods: { knifeDamage: 0.15, knifeRange: 0.12, knifeSpeed: 0.05, knifeCooldown: 0.06 } },
     { id: 'fanOfKnives', cost: 6, needs: 'knives', branch: 'shadow', kind: 'passive', key: 'fanOfKnives', x: 4, y: 1, requires: [req('daggerMastery', 2)] },
     // Caminho das sombras: Move Speed -> Return Fire -> Shadow Clone -> Umbral Bond (5/5) -> Shadow Legion -> Juramento
-    { id: 'mirrorWard', cost: 1, branch: 'shadow', kind: 'passive', key: 'mirrorWard', x: 1, y: 2, requires: [req('moveSpeed')] },
-    { id: 'shadowClone', cost: 2, branch: 'shadow', kind: 'passive', key: 'shadowClone', x: 2, y: 2, requires: [req('mirrorWard')] },
+    { id: 'returnFire', cost: 1, branch: 'shadow', kind: 'passive', key: 'returnFire', x: 1, y: 2, requires: [req('moveSpeed')] },
+    { id: 'shadowClone', cost: 2, branch: 'shadow', kind: 'passive', key: 'shadowClone', x: 2, y: 2, requires: [req('returnFire')] },
     { id: 'shadowBond', cost: 2, branch: 'shadow', kind: 'power', key: 'shadowBond', x: 3, y: 2, requires: [req('shadowClone')] },
     { id: 'shadowCloneEvolve', cost: 3, branch: 'shadow', kind: 'evolve', key: 'shadowClone', x: 4, y: 2, requires: [req('shadowBond', 5)] },
     // Caminho da esquiva: Move Speed -> Phantom Rush -> Night Reaper -> Shadow Shackle -> Smoke Bomb -> Juramento

@@ -4,7 +4,10 @@
 // Como os números funcionam e como criar um personagem: data_model/characters/index.js.
 export const HUNTER = {
     id: 'hunter',
-    // Caminhos (árvore): nenhum bônus, mas é o único com TODOS os ramos abertos
+    // Caminhos (árvore): nenhum bônus de afinidade; só Blade, Flame e Shadow (29/11/2026). Curse, Light e Nature são proibidos
+    // Sem ramo principal: +3% de dano em CADA um dos três ramos dele (affinityBonuses), o generalista
+    affinityBonuses: { blade: 0.03, flame: 0.03, shadow: 0.03 },
+    sealedBranches: ['curse', 'light', 'nature'],
     order: 1,                       // posição na tela de escolha
 
     // --- QUEM É ---
@@ -62,7 +65,7 @@ export const HUNTER = {
         magicKnife: false,          // o arremesso usa o dano de MAGIA (número azul) em vez do dano de lâmina: a rosa e a adaga benta são magia
 
         // ===== MAGIC: o dano da magia (feitiços, tocha, fênix, bolas de fogo, luz...); 0 = não usa magia =====
-        magicDamage: 20             // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
+        magicDamage: 30             // dano base da MAGIA (feitiços, tocha, fênix, bolas de fogo, luz...): independente do dano da lâmina. 0 = não usa magia
     },
 
     // ===== FURY: a FÚRIA (o especial que dispara sozinho quando a barra enche; cada personagem tem a sua) =====

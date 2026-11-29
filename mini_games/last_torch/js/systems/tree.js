@@ -396,6 +396,7 @@ export function getRestrictionText(node) {
     if (node?.notFor?.includes(getHero().id)) return `${getHero().name} cannot use this skill: his roses do not burn.`;
     const hero = getHero();
     if (hero.sealedBranches?.includes(node.branch) && node.branch !== 'blade' && node.id !== 'furySkill') return `${hero.name} cannot walk the ${TREE_BRANCHES[node.branch].path.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())}.`;
+    if (hero.sealedSkillReasons?.[node.id]) return `${hero.name} cannot use this skill: ${hero.sealedSkillReasons[node.id]}`;
     if (isSealedForHero(node)) return node.branch === 'blade' ? `${hero.name} carries no blade: the Blade Path is not for him.` : `${hero.name} cannot use this skill: his weapon does not cut.`;
     if (isMagicNode(node) && characterMagic() <= 0) return `${hero.name} has no magic: this skill is not for him.`;
     return (hero.mods?.noKnives ?? 0) > 0

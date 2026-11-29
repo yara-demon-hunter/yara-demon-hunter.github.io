@@ -23,6 +23,7 @@ import { mountBossMoves } from '/_sandbox/bossmoves.js';
 import { mountDialogues } from '/_sandbox/dialogues.js';
 import { mountBalance } from '/_sandbox/balance.js';
 import { mountLevels } from '/_sandbox/levels.js';
+import { mountSkillBalance } from '/_sandbox/skillbalance.js';
 
 CAMPAIGN_RUNTIME.enabled = false;           // o sandbox escolhe o cenário à mão: a troca automática por tela da campanha fica desligada
 const choice = { hero: ACTIVE_HEROES[0], boss: 'AZAEL' };
@@ -36,7 +37,7 @@ const BUDDIES = [
     { key: 'shadowRaven', label: '🐦‍⬛ Shadow Raven', sub: 'raven', on: () => { passives.shadowRaven.lvl = 1; } },
     { key: 'graveWisp', label: '💀 Grave Wisp', sub: 'flying skull', on: () => { powers.graveWisp.lvl = powers.graveWisp.maxLvl ?? 5; } },
     { key: 'shadowWolf', label: '🐺 Shadow Wolf', sub: 'Rowan\'s wolf', on: () => { powers.spiritWolves.lvl = 5; } },
-    { key: 'whiteWolf', label: '🌕 The White Wolf', sub: 'evolved wolf', on: () => { powers.spiritWolves.lvl = 5; powers.spiritWolves.evolved = true; } }
+    { key: 'whiteWolf', label: '🌕 The White Wolf', sub: 'second wolf', on: () => { powers.whiteWolf.lvl = 5; } }
 ];
 const OAK_STAGES = [
     { key: '', label: 'No tree' },
@@ -65,7 +66,7 @@ panel.innerHTML = `
     <p class="note">Test arena: nothing here touches the game or its save.</p>
     <div class="sb-format"><label>Screen format (all tabs): <select id="sbFormat"><option value="desktop">Desktop (full window)</option><option value="landscape">Phone · landscape 844×390</option><option value="portrait">Phone · portrait 390×844</option></select></label>
     <button id="sbWipeSave" class="sb-opt" title="Wipes the game save of this sandbox (embers, Altar upgrades, trophies, unlocked heroes, saved hunts) and reloads. Your sandbox settings (Arena, Fast run, format) stay.">🗑️ Reset game save</button></div>
-    <div class="sb-tabs"><button data-tab="arena" class="on">⚔️ Arena</button><button data-tab="tuner">📐 HUD tuner</button><button data-tab="fast">⏩ Fast run</button><button data-tab="screens">🖼️ Screens</button><button data-tab="moves">🗡️ Boss moves</button><button data-tab="dialogues">💬 Dialogues</button><button data-tab="balance">⚖️ Boss balance</button><button data-tab="levels">📈 Levels</button></div>
+    <div class="sb-tabs"><button data-tab="arena" class="on">⚔️ Arena</button><button data-tab="tuner">📐 HUD tuner</button><button data-tab="fast">⏩ Fast run</button><button data-tab="screens">🖼️ Screens</button><button data-tab="moves">🗡️ Boss moves</button><button data-tab="dialogues">💬 Dialogues</button><button data-tab="balance">⚖️ Boss balance</button><button data-tab="levels">📈 Levels</button><button data-tab="skills">🎯 Skill balance</button></div>
     <div id="sbArena">
     <button id="sbReset" class="sb-opt" title="Put every Arena setting back to how it starts (hero, boss, monsters, buddies, numbers, boxes and scenery)">↺ Reset Arena to defaults</button>
     <h3>Scenery <small>(applies right away, even mid-fight)</small></h3><div class="sb-row" id="sbScenery"></div>
@@ -97,6 +98,7 @@ panel.innerHTML = `
     <div id="sbDialogues" class="hidden"></div>
     <div id="sbBalance" class="hidden"></div>
     <div id="sbLevels" class="hidden"></div>
+    <div id="sbSkills" class="hidden"></div>
   </div>`;
 document.body.appendChild(panel);
 
@@ -366,6 +368,7 @@ let moves = null;
 let dialogues = null;
 let balance = null;
 let levels = null;
+let skillBal = null;
 // Demonstração de golpes: só o boss escolhido, sem monstros, com todos os modos deus ligados (o painel esconde na hora)
 function startBossDemo(key) {
     ['#sbAlone', '#sbGod', '#sbGodBoss', '#sbGodTorch', '#sbGodMonsters'].forEach(id => { value(id).checked = true; });
@@ -396,6 +399,15 @@ function restoreBalanceFight(saved) {
     picked.clear();
     saved.picked.forEach(k => picked.add(k));
 }
+// A Fast run (e o teste de build da aba Skill balance, que roda por cima dela) é montada uma vez
+function mountFast() {
+    return fast ??= mountFastRun(panel.querySelector('#sbFast'), {
+        hidePanel: () => panel.classList.add('hidden'),
+        showPanel: () => panel.classList.remove('hidden'),
+        onStart: () => { arenaOn = false; CAMPAIGN_RUNTIME.enabled = true;       // a partida acelerada é uma partida normal: segue a campanha (troca de tela e mapa)
+            heroMods.forEach((mods, key) => { HEROES[key].mods = mods; }); heroMods.clear(); }
+    });
+}
 panel.querySelectorAll('.sb-tabs button').forEach(button => {
     button.onclick = () => {
         const tab = button.dataset.tab;
@@ -408,6 +420,8 @@ panel.querySelectorAll('.sb-tabs button').forEach(button => {
         panel.querySelector('#sbDialogues').classList.toggle('hidden', tab !== 'dialogues');
         panel.querySelector('#sbBalance').classList.toggle('hidden', tab !== 'balance');
         panel.querySelector('#sbLevels').classList.toggle('hidden', tab !== 'levels');
+        panel.querySelector('#sbSkills').classList.toggle('hidden', tab !== 'skills');
+        if (tab === 'skills') skillBal ??= mountSkillBalance(panel.querySelector('#sbSkills'), { start: (options) => mountFast().startBuild(options) });
         if (tab === 'levels') levels ??= mountLevels(panel.querySelector('#sbLevels'));
         if (tab === 'balance') balance ??= mountBalance(panel.querySelector('#sbBalance'), {
             bosses, startFight: (o) => { const r = startBalanceFight(o); panel.classList.add('hidden'); return r; },
@@ -418,13 +432,8 @@ panel.querySelectorAll('.sb-tabs button').forEach(button => {
             bosses, startDemo: startBossDemo, showPanel: () => panel.classList.remove('hidden')
         });
         if (tab === 'screens') screens ??= mountScreens(panel.querySelector('#sbScreens'), { hidePanel: () => panel.classList.add('hidden'), showPanel: () => panel.classList.remove('hidden') });
-        panel.querySelector('.card').classList.toggle('is-wide', tab === 'tuner' || tab === 'levels');
-        if (tab === 'fast') fast ??= mountFastRun(panel.querySelector('#sbFast'), {
-            hidePanel: () => panel.classList.add('hidden'),
-            showPanel: () => panel.classList.remove('hidden'),
-            onStart: () => { arenaOn = false; CAMPAIGN_RUNTIME.enabled = true;       // a partida acelerada é uma partida normal: segue a campanha (troca de tela e mapa)
-             heroMods.forEach((mods, key) => { HEROES[key].mods = mods; }); heroMods.clear(); }
-        });
+        panel.querySelector('.card').classList.toggle('is-wide', tab === 'tuner' || tab === 'levels' || tab === 'skills');
+        if (tab === 'fast') mountFast();
         if (tab === 'tuner') { tuner ??= mountTuner(panel.querySelector('#sbTuner')); tuner.show(); } else tuner?.hide();
     };
 });

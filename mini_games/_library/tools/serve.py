@@ -226,6 +226,10 @@ def validate_map(data):
             return f"nome inválido na tela {i + 1}"
         if not _pt(s.get("node")):
             return f"posição inválida na tela {i + 1}"
+        if "stars" in s and not _pt(s["stars"]):
+            return f"posição das estrelas inválida na tela {i + 1}"
+        if "boss" in s and not _pt(s["boss"]):
+            return f"posição dos chefes inválida na tela {i + 1}"
         leg = s.get("leg")
         last = i == len(SCENERY_IDS) - 1
         if last and leg is not None:
@@ -251,10 +255,25 @@ def validate_map(data):
             if k in l and not isinstance(l[k], bool):
                 return f"{k} inválido"
     m, n, w, t = data.get("marker"), data.get("nodes"), data.get("walk"), data.get("texts")
-    if not (isinstance(m, dict) and _num(m.get("size"), 1, 30) and _num(m.get("borderWidth"), 0, 12) and isinstance(m.get("border"), str) and COLOR_RE.match(m["border"])):
+    if not (isinstance(m, dict) and _num(m.get("size"), 0.5, 30) and _num(m.get("borderWidth"), 0, 12) and isinstance(m.get("border"), str) and COLOR_RE.match(m["border"])):
         return "marcador inválido"
+    if "offset" in m and not (isinstance(m["offset"], list) and len(m["offset"]) == 2 and all(_num(v, -400, 400) for v in m["offset"])):
+        return "deslocamento do marcador inválido"
     if not (isinstance(n, dict) and _num(n.get("size"), 0.2, 8) and all(isinstance(n.get(k), str) and COLOR_RE.match(n[k]) for k in ("done", "idle", "next"))):
         return "bolinhas inválidas"
+    b = data.get("bosses")
+    if not (isinstance(b, dict) and _num(b.get("size"), 0.5, 12) and _num(b.get("gap"), 0, 4) and _num(b.get("darkness"), 0, 1)
+            and all(isinstance(b.get(k), str) and COLOR_RE.match(b[k]) for k in ("border", "beatenBorder"))):
+        return "chefes inválidos"
+    profiles = data.get("profiles", {})
+    if not isinstance(profiles, dict) or set(profiles) - {"landscape", "portrait"}:
+        return "perfis inválidos"
+    for prof in profiles.values():
+        if not (isinstance(prof, dict) and _num(prof.get("size"), 0.5, 16) and _num(prof.get("gap"), 0, 4) and (prof.get("marker") is None or _num(prof["marker"], 0.5, 30))
+                and (prof.get("markerOffset") is None or (isinstance(prof["markerOffset"], list) and len(prof["markerOffset"]) == 2 and all(_num(v, -400, 400) for v in prof["markerOffset"])))
+                and (prof.get("stars") is None or (isinstance(prof["stars"], list) and len(prof["stars"]) == len(SCENERY_IDS) and all(_pt(p) for p in prof["stars"])))
+                and isinstance(prof.get("boss"), list) and len(prof["boss"]) == len(SCENERY_IDS) and all(_pt(p) for p in prof["boss"])):
+            return "perfil de celular inválido"
     if not (isinstance(w, dict) and _num(w.get("seconds"), 0.5, 12)):
         return "duração inválida"
     if not (isinstance(t, dict) and all(isinstance(t.get(k), str) and len(t[k]) <= 80 for k in ("title", "sub", "button"))):
@@ -269,7 +288,13 @@ MAP_HEADER = """// --- O MAPA ENTRE AS TELAS: LAYOUT ---
 //            último ponto são os nós das duas telas; null na última)
 //   labels   textos por cima do mapa: text, x, y (centro), size (altura da letra em pixels do mapa), color, font ('cinzel' ou 'inter'), weight, italic,
 //            rot (graus), shadow (true/false), opacity (0 a 1)
-//   marker   o retrato do herói que anda: size (% da largura do mapa), border (cor), borderWidth (px)
+//   stars    (dentro de cada tela) o CENTRO das estrelas das ondas dessa tela no desktop, em pixels do mapa; em profiles.<perfil>.stars (lista das 6) nos celulares
+//   boss     (dentro de cada tela) onde ficam as caras dos chefes dessa tela: o CENTRO do grupo, em pixels do mapa
+//   bosses   as caras dos chefes em silhueta, no desktop: size (% da largura do mapa), gap (% entre elas), darkness (0 = colorida, 1 = silhueta preta;
+//            só vale para quem ainda não foi vencido), border e beatenBorder (cores da borda)
+//   profiles celular deitado (landscape) e em pé (portrait): size, gap e boss (o centro do grupo de cada uma das 6 telas, em pixels do mapa) das caras dos chefes e marker (tamanho do retrato do herói, em %) próprios
+//   marker   o retrato do herói que anda: size (% da largura do mapa), border (cor), borderWidth (px), offset ([x, y] em pixels do mapa: desloca só o retrato em
+//            relação ao ponto da tela; nos celulares, profiles.<perfil>.markerOffset)
 //   nodes    as bolinhas das telas: size (% da largura), done (já passou), idle (ainda não), next (a próxima)
 //   walk     seconds: quanto dura a caminhada
 //   texts    title / sub / button: {to} e {from} viram o nome das telas
@@ -277,7 +302,7 @@ MAP_HEADER = """// --- O MAPA ENTRE AS TELAS: LAYOUT ---
 
 
 def write_map(data):
-    keep = {k: data[k] for k in ("screens", "labels", "marker", "nodes", "walk", "texts")}
+    keep = {k: data[k] for k in ("screens", "labels", "bosses", "profiles", "marker", "nodes", "walk", "texts")}
     text = json.dumps(keep, indent=4, ensure_ascii=False)
     text = re.sub(r"\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]", r"[\1, \2]", text)             # os pontos [x, y] numa linha só
     text = re.sub(r'"(\w+)":', r"\1:", text)                                                   # chaves sem aspas, como no resto do projeto
@@ -320,7 +345,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.split("?")[0] == "/__layout_api":
-            return self.send_json(200, {"ok": True, "features": ["colliders", "profiles", "tuner", "map"]})
+            return self.send_json(200, {"ok": True, "features": ["colliders", "profiles", "tuner", "map", "map_bosses", "map_stars", "map_offset"]})
         return super().do_GET()
 
     def do_POST(self):

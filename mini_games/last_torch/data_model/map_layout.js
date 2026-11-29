@@ -5,6 +5,10 @@
 //            último ponto são os nós das duas telas; null na última)
 //   labels   textos por cima do mapa: text, x, y (centro), size (altura da letra em pixels do mapa), color, font ('cinzel' ou 'inter'), weight, italic,
 //            rot (graus), shadow (true/false), opacity (0 a 1)
+//   boss     (dentro de cada tela) onde ficam as caras dos chefes dessa tela: o CENTRO do grupo, em pixels do mapa
+//   bosses   as caras dos chefes em silhueta, no desktop: size (% da largura do mapa), gap (% entre elas), darkness (0 = colorida, 1 = silhueta preta;
+//            só vale para quem ainda não foi vencido), border e beatenBorder (cores da borda)
+//   profiles celular deitado (landscape) e em pé (portrait): size, gap e boss (o centro do grupo de cada uma das 6 telas, em pixels do mapa) próprios
 //   marker   o retrato do herói que anda: size (% da largura do mapa), border (cor), borderWidth (px)
 //   nodes    as bolinhas das telas: size (% da largura), done (já passou), idle (ainda não), next (a próxima)
 //   walk     seconds: quanto dura a caminhada
@@ -14,16 +18,18 @@ export const MAP_LAYOUT = {
         {
             id: "dark_forest_2",
             name: "Dark Forest",
-            node: [173, 476],
+            node: [173, 459],
             leg: [
-                [173, 476],
+                [173, 459],
                 [232, 486],
                 [273, 490],
                 [315, 463],
                 [337, 419],
                 [364, 390],
                 [434, 383]
-            ]
+            ],
+            boss: [248, 568],
+            stars: [177, 505]
         },
         {
             id: "river_crossing_2",
@@ -37,7 +43,9 @@ export const MAP_LAYOUT = {
                 [616, 308],
                 [661, 316],
                 [700, 354]
-            ]
+            ],
+            boss: [501, 482],
+            stars: [434, 425]
         },
         {
             id: "swamp",
@@ -51,7 +59,9 @@ export const MAP_LAYOUT = {
                 [773, 544],
                 [839, 545],
                 [907, 537]
-            ]
+            ],
+            boss: [768, 449],
+            stars: [700, 396]
         },
         {
             id: "graveyard_2",
@@ -65,7 +75,9 @@ export const MAP_LAYOUT = {
                 [1103, 516],
                 [1148, 494],
                 [1163, 448]
-            ]
+            ],
+            boss: [970, 630],
+            stars: [907, 579]
         },
         {
             id: "village_gate_3",
@@ -79,20 +91,24 @@ export const MAP_LAYOUT = {
                 [1080, 255],
                 [1151, 248],
                 [1192, 217]
-            ]
+            ],
+            boss: [1232, 548],
+            stars: [1163, 490]
         },
         {
             id: "castle_gate_2",
             name: "Castle",
             node: [1192, 217],
-            leg: null
+            leg: null,
+            boss: [1053, 276],
+            stars: [1043, 215]
         }
     ],
     labels: [
         {
             text: "Dark Forest",
-            x: 187,
-            y: 618,
+            x: 191,
+            y: 639,
             size: 34,
             color: "#3b2a14",
             font: "cinzel",
@@ -104,8 +120,8 @@ export const MAP_LAYOUT = {
         },
         {
             text: "River Crossing",
-            x: 434,
-            y: 266,
+            x: 440,
+            y: 208,
             size: 34,
             color: "#3b2a14",
             font: "cinzel",
@@ -117,8 +133,8 @@ export const MAP_LAYOUT = {
         },
         {
             text: "Swamp",
-            x: 734,
-            y: 197,
+            x: 724,
+            y: 164,
             size: 34,
             color: "#3b2a14",
             font: "cinzel",
@@ -130,8 +146,8 @@ export const MAP_LAYOUT = {
         },
         {
             text: "Graveyard",
-            x: 910,
-            y: 420,
+            x: 913,
+            y: 373,
             size: 34,
             color: "#3b2a14",
             font: "cinzel",
@@ -143,8 +159,8 @@ export const MAP_LAYOUT = {
         },
         {
             text: "Village",
-            x: 1187,
-            y: 566,
+            x: 1137,
+            y: 613,
             size: 34,
             color: "#3b2a14",
             font: "cinzel",
@@ -168,14 +184,68 @@ export const MAP_LAYOUT = {
             opacity: 1
         }
     ],
+    bosses: {
+        size: 6.2,
+        gap: 0.6,
+        darkness: 0.5,
+        border: "#f87171",
+        beatenBorder: "#4e9f23"
+    },
+    profiles: {
+        landscape: {
+            marker: 7,
+            size: 6,
+            gap: 0.6,
+            boss: [
+                [171, 594],
+                [436, 499],
+                [706, 473],
+                [910, 650],
+                [1161, 555],
+                [1097, 294]
+            ],
+            stars: [
+                [178, 507],
+                [434, 425],
+                [700, 396],
+                [907, 579],
+                [1163, 490],
+                [1104, 228]
+            ],
+            markerOffset: [2, 7]
+        },
+        portrait: {
+            marker: 8,
+            size: 6,
+            gap: 0.6,
+            boss: [
+                [174, 582],
+                [438, 501],
+                [698, 476],
+                [896, 653],
+                [1168, 557],
+                [1060, 259]
+            ],
+            stars: [
+                [173, 501],
+                [434, 425],
+                [700, 396],
+                [907, 579],
+                [1163, 490],
+                [1056, 195]
+            ],
+            markerOffset: [4, -7]
+        }
+    },
     marker: {
-        size: 6,
-        border: "#50dc04",
-        borderWidth: 3
+        size: 7,
+        border: "#0050dc",
+        borderWidth: 1,
+        offset: [1, -67]
     },
     nodes: {
-        size: 2.1,
-        done: "#22c55e",
+        size: 2.8,
+        done: "#4f9c26",
         idle: "rgba(92, 64, 36, 0.55)",
         next: "#b91c1c"
     },

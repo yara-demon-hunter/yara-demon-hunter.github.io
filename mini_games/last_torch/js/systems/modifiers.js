@@ -1,5 +1,5 @@
 import { HEROES } from '../../data_model/heroes.js';
-import { AFFINITY_BONUS, TREE_BY_ID, TREE_NODES } from '../../data_model/skill_tree/index.js';
+import { AFFINITY_BONUS, TREE_BY_ID, TREE_NODES, heroAffinityBonus } from '../../data_model/skill_tree/index.js';
 import { DARKNESS } from '../../data_model/night.js';
 import { EVOLUTIONS, ICE_POWERS, POWER_BOOST, getPowerLevel } from '../../data_model/powers.js';
 import { altarMods } from '../../data_model/embers.js';
@@ -58,13 +58,19 @@ export function refreshModifiers() {
     const affinity = getHero().affinity;
     if (affinity && getHero().affinityMods) addAll(getHero().affinityMods);
     else if (affinity) {
-        TREE_NODES.forEach(n => { if (n.branch === affinity && (n.kind === 'power' || n.kind === 'evolve')) POWER_BOOST[n.key] = AFFINITY_BONUS; });
-        if (affinity === 'blade') addAll({ bladeDamage: AFFINITY_BONUS });
+        const bonus = heroAffinityBonus(getHero());          // +5% para quase todos; o Brutos tem +10% no Blade Path (affinityBonus no arquivo dele)
+        TREE_NODES.forEach(n => { if (n.branch === affinity && (n.kind === 'power' || n.kind === 'evolve')) POWER_BOOST[n.key] = bonus; });
+        if (affinity === 'blade') addAll({ bladeDamage: bonus });
     }
     // Ramos extras com o mesmo +5% (extraAffinities no arquivo do herói; o Kuro: Shadow e Blade)
     for (const branch of getHero().extraAffinities ?? []) {
         TREE_NODES.forEach(n => { if (n.branch === branch && (n.kind === 'power' || n.kind === 'evolve')) POWER_BOOST[n.key] = AFFINITY_BONUS; });
         if (branch === 'blade') addAll({ bladeDamage: AFFINITY_BONUS });
+    }
+    // Bônus por ramo com valor próprio (affinityBonuses no arquivo do herói, ex.: o Demon Hunter, +3% em cada um dos três ramos dele)
+    for (const [branch, bonus] of Object.entries(getHero().affinityBonuses ?? {})) {
+        TREE_NODES.forEach(n => { if (n.branch === branch && (n.kind === 'power' || n.kind === 'evolve')) POWER_BOOST[n.key] = Math.max(POWER_BOOST[n.key] ?? 0, bonus); });
+        if (branch === 'blade') addAll({ bladeDamage: bonus });
     }
     Object.values(passives).forEach(p => { if (p.lvl > 0) addAll(p.mods); });
     Object.entries(state.tree).forEach(([id, lvl]) => addAll(TREE_BY_ID[id]?.mods, lvl));

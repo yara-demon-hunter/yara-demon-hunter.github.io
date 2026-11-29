@@ -7,8 +7,12 @@ import { ACTIVE_HEROES, HEROES } from '/data_model/heroes.js';
 import { save } from '/js/core/save.js';
 import { audio, joystick, player, state } from '/js/core/state.js';
 import { update } from '/js/game.js';
-import { buyNode, getBuyableNodes, getSpentSkillPoints } from '/js/systems/tree.js';
+import { buyNode, getBuyableNodes, getNodeLevel, getSpentSkillPoints } from '/js/systems/tree.js';
+import { TREE_BY_ID } from '/data_model/skill_tree/index.js';
+import { resetFieldForNewTurn } from '/js/systems/spawner.js';
+import { startHour } from '/js/systems/night.js';
 import { leaveCamp } from '/js/ui/camp.js';
+import { tryDash } from '/js/systems/dash.js';
 import { continueRun, startGame } from '/js/ui/screens.js';
 import { loadRun, runPlace } from '/js/core/run_save.js';
 import { refreshModifiers } from '/js/systems/modifiers.js';
@@ -20,7 +24,7 @@ const waves = [];                       // tempo de jogo de cada onda terminada 
 const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
 let prevState = null;
 const FAST_KEY = 'sbFastRun';           // a última configuração da aba (herói, imortal, velocidade, piloto): fica no localStorage do sandbox
-const run = { active: false, speed: 1, auto: true, autoCamp: false, mute: true, over: null, heroMods: null };
+const run = { active: false, speed: 1, auto: true, autoCamp: false, mute: true, over: null, heroMods: null, noSpend: false, endWave: 0, fromWave: 1, test: false };
 
 export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
     host.innerHTML = `
@@ -97,6 +101,10 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
         setDemoMode(q('#sbFastDemo').checked);
         run.over = null;
         waves.length = 0;
+        run.noSpend = false;
+        run.test = false;
+        run.endWave = 0;
+        run.fromWave = 1;
         run.autoCamp = false;
         bar.querySelector('#sbBarCamp').checked = false;
         if (!(continuing && continueRun(false))) startGame();           // Continue: volta ao ponto onde parou (o registro do herói escolhido); sem registro, começa do zero
@@ -119,7 +127,52 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
     refreshContinue();
     const poll = setInterval(() => { if (!host.isConnected) clearInterval(poll); else refreshContinue(); }, 1500);
     if (!run.onShow) run.onShow = showPanel;
-    return {};
+
+    // Teste de build (aba Skill balance): o herói começa na onda `from` com EXATAMENTE a build escolhida (build: { idDoNó: nível }), joga sozinho (piloto e acampamento
+    // automáticos, sem gastar pontos novos) e para ao terminar a onda `to`, ou ao morrer (mortal) / nunca morre (imortal). A barra mostra o resultado.
+    function startBuild({ hero, build, god, from = 1, to = 18, speed = 10 }) {
+        onStart?.();
+        if (!save.unlockedHeroes.includes(hero)) save.unlockedHeroes.push(hero);
+        save.hero = hero;
+        choice.hero = hero;
+        setGod(god, hero);
+        bar.querySelector('#sbBarGod').checked = run.god;
+        run.over = null;
+        waves.length = 0;
+        run.test = true;
+        run.noSpend = true;
+        run.auto = true;
+        run.autoCamp = true;
+        run.fromWave = from;
+        run.endWave = to;
+        bar.querySelector('#sbBarAuto').checked = true;
+        bar.querySelector('#sbBarCamp').checked = true;
+        startGame();
+        if (from > 1) {                           // pula direto para a onda inicial, como o CONTINUE faz
+            resetFieldForNewTurn();
+            state.turn = from;
+            startHour();
+        }
+        // A build inteira de uma vez: compra os nós em rodadas (um pede o outro) com pontos de sobra, e zera o que sobrar
+        state.skillPoints = 999999;
+        for (let pass = 0; pass < 60; pass++) {
+            let moved = false;
+            for (const [id, lvl] of Object.entries(build)) {
+                const node = TREE_BY_ID[id];
+                if (!node) continue;
+                while (getNodeLevel(node) < lvl && buyNode(id)) moved = true;
+            }
+            if (!moved) break;
+        }
+        state.skillPoints = 0;
+        refreshModifiers();
+        run.active = true;
+        run.startedAt = performance.now();
+        setSpeed(speed);
+        bar.classList.remove('hidden');
+        hidePanel();
+    }
+    return { startBuild };
 }
 
 // --- barra de velocidade (sempre à vista durante a partida) ---
@@ -179,10 +232,15 @@ let dialogueTimer = 0;
 function autopilot() {
     if (state.gameState === 'GAMEOVER') {
         if (!run.over) {
-            run.over = { wave: state.turn, kills: state.run?.kills ?? 0, seconds: Math.round((performance.now() - run.startedAt) / 1000), skillPoints: getSpentSkillPoints() + state.skillPoints };
+            run.over = { wave: state.turn, kills: state.run?.kills ?? 0, seconds: Math.round((performance.now() - run.startedAt) / 1000), skillPoints: getSpentSkillPoints() + state.skillPoints, victory: !!state.run?.victory };
             setSpeed(1);
         }
         return;
+    }
+    // Prêmio de herói liberado no meio da partida (aparece por cima de tudo): fecha sozinho, senão o piloto fica parado
+    if (run.test) {
+        const unlock = [...document.querySelectorAll('.hero-unlock button')].find((b) => /LATER|KEEP GOING/i.test(b.textContent));
+        if (unlock) unlock.click();
     }
     if (state.gameState === 'DIALOGUE') {
         if ((dialogueTimer += 1) > 20) {
@@ -212,6 +270,18 @@ function autopilot() {
         const d = Math.hypot(e.x - state.coreX, e.y - state.coreY);
         if (e.hp > 0 && d < bd) { bd = d; best = e; }
     }
+    // Dash: quando um monstro chega perto do herói, ele dá o dash NA DIREÇÃO dele (atravessa o monstro): assim as skills de dash (Phantom Rush, Smoke Bomb, Feather Dodge,
+    // Death Mark, Master Thief...) também entram no teste. Só gasta uma carga quando tem monstro por perto (o jogo cuida da recarga e das cargas).
+    let nearest = null, nd = 1e9;
+    for (const e of state.enemies) {
+        const d = Math.hypot(e.x - player.x, e.y - player.y);
+        if (e.hp > 0 && d < nd) { nd = d; nearest = e; }
+    }
+    if (nearest && nd < 150 && player.dashCharges > 0 && player.dashTimer <= 0) {
+        joystick.x = (nearest.x - player.x) / (nd || 1);
+        joystick.y = (nearest.y - player.y) / (nd || 1);
+        tryDash();
+    }
     if (best && bd < 240) {
         const dx = best.x - player.x, dy = best.y - player.y, d = Math.hypot(dx, dy) || 1;
         joystick.x = d > 70 ? dx / d : 0;
@@ -224,6 +294,7 @@ function autopilot() {
 }
 
 function spendPoints(max) {
+    if (run.noSpend) return;          // teste de build (aba Skill balance): só as skills escolhidas, nenhum ponto novo é gasto
     for (let i = 0; i < max && state.skillPoints > 0; i++) {
         const options = getBuyableNodes();
         if (!options.length) return;
@@ -238,6 +309,15 @@ function tick() {
     // Onda terminada: ao entrar no acampamento a onda que acabou é a anterior ao turno atual
     if (state.gameState === 'CAMP' && prevState !== 'CAMP') waves.push({ wave: state.turn - 1, seconds: state.waveTime });
     prevState = state.gameState;
+    if (run.noSpend && state.skillPoints > 0) state.skillPoints = 0;
+    // Teste de build com fim: acabou a última onda pedida (o turno passou dela, ou venceu o amanhecer): resultado e para
+    if (run.test && run.endWave && !run.over && state.turn > run.endWave && state.gameState !== 'GAMEOVER') {
+        run.over = { wave: run.endWave, kills: state.run?.kills ?? 0, seconds: Math.round((performance.now() - run.startedAt) / 1000), cleared: true };
+        setSpeed(1);
+        run.active = false;
+        updateInfo(true);
+        return;
+    }
     if (run.god && state.gameState === 'PLAYING' && player.hp > 0) player.hp = player.maxHp;
     if (run.godTorch && state.gameState === 'PLAYING' && state.coreHp > 0) state.coreHp = state.coreHpMax;
     if (run.auto) autopilot();
@@ -252,14 +332,20 @@ function tick() {
 }
 
 let lastInfo = 0;
-function updateInfo() {
+function updateInfo(force = false) {
     const now = performance.now();
-    if (now - lastInfo < 250) return;
+    if (!force && now - lastInfo < 250) return;
     lastInfo = now;
     const times = bar.querySelector('#sbBarTimes');
     times.textContent = waves.length ? waves.map((w) => `W${w.wave} ${mmss(w.seconds)}`).join(' · ') + `  (total ${mmss(waves.reduce((a, w) => a + w.seconds, 0))})` : 'Finished waves: (none yet)';
     const info = bar.querySelector('#sbBarInfo');
     if (run.over) {
+        if (run.test) {
+            info.textContent = run.over.cleared || run.over.victory
+                ? `✅ SURVIVED waves ${run.fromWave} to ${run.endWave || 18}: ${run.over.kills} kills, ${run.over.seconds}s real time`
+                : `☠ DIED on wave ${run.over.wave} (started on ${run.fromWave}, goal ${run.endWave || 18}): ${run.over.kills} kills, ${run.over.seconds}s real time`;
+            return;
+        }
         info.textContent = `☠ Run over: wave ${run.over.wave}, ${run.over.kills} kills, ${run.over.seconds}s real time · ⚡ ${run.over.skillPoints ?? 0} skill points`;
         return;
     }

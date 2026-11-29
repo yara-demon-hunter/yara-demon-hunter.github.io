@@ -10,8 +10,9 @@ const ICE_NAMES = ICE_POWERS.map(key => POWER_MODELS[key].name).join(' and ');
 export const CURSE_NODES = [
 
     { id: 'arcaneStudy', showTotal: true, cost: 1, branch: 'curse', kind: 'mod', x: 0, y: 1.5, requires: [],
-      name: 'Arcane Study', icon: '🧿', desc: 'Curse Path spells hit harder.',
-      levelText: (mods, lvl) => `+${stacked(lvl, mods.curseDamage)} damage on Curse Path spells`, mods: { curseDamage: 0.01 } },
+      name: 'Arcane Study', icon: '🧿', desc: 'All your magic hits harder, and Curse Path spells a little more.',
+      // 29/11/2026: além do bônus só do Curse Path (curseDamage), cada nível soma dano em TODA a magia do herói (spellDamage), como o Blade Damage faz com a lâmina
+      levelText: (mods, lvl) => `+${stacked(lvl, mods.spellDamage)} magic damage · +${stacked(lvl, mods.curseDamage)} more on Curse Path spells`, mods: { curseDamage: 0.01, spellDamage: 0.05 } },
     // Linha do gelo e da força
     { id: 'chillAura', cost: 2, branch: 'curse', kind: 'power', key: 'chillAura', x: 1, y: 0, requires: [req('arcaneStudy')] },
     // Soul Nova (e a evolução que congela) DESLIGADA em 19/11/2026. No lugar dela entra o Absolute Zero, skill própria que congela. Para voltar a Soul Nova, tire os //
