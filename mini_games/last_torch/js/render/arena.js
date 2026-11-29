@@ -5,6 +5,7 @@ import { getAtkRadius } from '../systems/stats.js';
 import { createTorch25D } from '../../library/objects/torch/torch25d.js';
 import { TORCH25D_VISUALS } from '../../library/objects/torch/torch25d_visual.js';
 import { drawHpBar } from './fx/hp_bar.js';
+import { torchDimK } from './atmosphere.js';
 import { getDashedRing } from './fx/rings.js';
 
 // --- ARENA: Núcleo e Raio de Alcance ---
@@ -52,7 +53,14 @@ export function prepareCore() {
 export function renderCore() {
     prepareCore();
     const t = performance.now() / 1000;
-    const flame = flameSizeFor(updateShownHpRatio(t));
+    let flame = flameSizeFor(updateShownHpRatio(t));
+    // Escuridão (chefe ou The light fails): o fogo encolhe e falha, como uma tocha com pouca vida. Só animação
+    const dim = torchDimK();
+    if (dim > 0) {
+        const weak = flameSizeFor(0.1);
+        const flutter = 0.5 + 0.5 * Math.sin(t * 21) * Math.sin(t * 8.1 + 0.7);
+        flame = flame + (weak - flame) * dim * (0.75 + 0.25 * flutter);
+    }
     torch.render(ctx, state.coreX, state.coreY, { flame, time: t });
 }
 

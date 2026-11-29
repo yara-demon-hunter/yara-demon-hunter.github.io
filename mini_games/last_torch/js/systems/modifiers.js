@@ -27,6 +27,8 @@ import { attributes, passives, powers, state } from '../core/state.js';
 //   natureDamage (dano extra de todas as skills do Nature Path, state.dmgSource === 'nature' em damage.js: Dark Roses, do Rowan)
 //   demonDamage (dano extra contra elites e chefes, SÓ das skills do Light Path: Judgment; state.dmgSource === 'light' em damage.js)
 //   monstros: enemyHp, enemyDamage, enemySpeed, spawnRate; itens: pickupRate
+//   presságios (29/11/2026): enemyFrenzy (monstro fica até +X mais rápido conforme perde vida), eliteChance (chance de cada nascimento vir como elite),
+//                            enemyUnstoppable (> 0: monstros não são atrasados, presos, congelados, atordoados nem empurrados)
 const totals = {};
 
 function addAll(mods, times = 1) {

@@ -82,6 +82,7 @@ export const state = {
     hourPlan: null,
     omen: null,
     nextOmen: null,
+    miniboss: null,           // o miniboss vivo da onda (barra de vida no topo, como a do chefe; nunca é state.currentBoss, que segura a onda)
     bossPending: 0,             // segundos até o boss surgir (0 = nenhum a caminho)
     bossSpawnAt: null,          // onde o boss vai surgir (o círculo de invocação já está lá)
     dawn: 0,                    // 0 a 1: a noite clareando

@@ -9,7 +9,7 @@ export const ICON_IMAGES = Object.fromEntries([
     'beast_BONE_COLOSSUS', 'beast_GOLEM', 'beast_TREANT', 'beast_NECROMANCER', 'firstNight', 'hour2',
     'hour3', 'hour4', 'kills300', 'kills1000', 'evolve',
     'chests10', 'hour6', 'elites10', 'stars5x3', 'stars5all', 'kills2000',
-    'dawn', 'brutos', 'darkness3', 'sworn1', 'sworn2',
+    'dawn', 'bloodMoon', 'brutos', 'darkness3', 'sworn1', 'sworn2',
     'sworn3', 'sworn4', 'sworn5', 'darkness8', 'multi3',
     'dodge5', 'multi4', 'flawless1', 'streak30', 'multi6', 'streak40',
     'dodge25', 'flawless5', 'multi10', 'altar_vitality', 'altar_swiftness',

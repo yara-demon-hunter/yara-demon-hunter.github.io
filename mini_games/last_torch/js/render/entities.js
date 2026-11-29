@@ -510,6 +510,22 @@ function renderEliteMark(e) {
     ctx.translate(e.x, e.y);
     ctx.stroke(getDashedRing(r, 8));
     ctx.translate(-e.x, -e.y);
+    // Segundo afixo: um anel mais fino por fora, na cor dele
+    if (e.elite.colors?.[1]) {
+        ctx.strokeStyle = e.elite.colors[1];
+        ctx.lineWidth = E.ringWidth * 0.7;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, r + 5, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+    // Escudo ativo (Shielded)
+    if (e.shieldHp > 0) {
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius * 1.15, 0, Math.PI * 2);
+        ctx.stroke();
+    }
 }
 
 // Bruxa e necromante carregando: a mão brilha antes do tiro
@@ -750,14 +766,19 @@ function renderEnemyOverlays(t) {
             }
         }
 
-        // Barra de vida simples acima do inimigo (o boss tem a dele no HUD)
-        if (e.hp < e.maxHp && !e.isBoss && !(e.blinkAlpha < 1)) {
-            const bw = e.radius * 2;
-            const barY = e.shadowOwner ? 50 : e.radius + (HEALTH_BAR_OFFSETS[e.type] ?? 8);
+        // Barra de vida simples acima do inimigo (o boss e o miniboss têm a deles no topo, no HUD). A cópia do Slizork mostra a barra sempre
+        if ((e.hp < e.maxHp || e.cloneBar) && !e.isBoss && !e.miniboss && !(e.blinkAlpha < 1)) {
+            const bw = e.cloneBar ? Math.max(44, e.radius * 2.4) : e.radius * 2;
+            const bh = e.cloneBar ? 6 : 4;
+            const barY = e.shadowOwner ? (e.cloneBar ? e.radius * 2.1 + 16 : 50) : e.radius + (HEALTH_BAR_OFFSETS[e.type] ?? 8);
             ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
-            ctx.fillRect(e.x - bw / 2, e.y - barY, bw, 4);
+            ctx.fillRect(e.x - bw / 2, e.y - barY, bw, bh);
             ctx.fillStyle = e.elite ? e.elite.color : e.color;
-            ctx.fillRect(e.x - bw / 2, e.y - barY, bw * Math.max(0, e.hp / e.maxHp), 4);
+            ctx.fillRect(e.x - bw / 2, e.y - barY, bw * Math.max(0, e.hp / e.maxHp), bh);
+            if (e.shieldHp > 0) {                                  // escudo do Shielded: faixa clara por cima da barra
+                ctx.fillStyle = 'rgba(147, 197, 253, 0.9)';
+                ctx.fillRect(e.x - bw / 2, e.y - barY - 3, bw * Math.max(0, e.shieldHp / e.shieldMax), 2.5);
+            }
         }
     }
 }

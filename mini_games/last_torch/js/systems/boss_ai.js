@@ -1,4 +1,4 @@
-import { BOSS_MODELS, BOSS_TARGETING } from '../../data_model/bosses.js';
+import { BOSS_FRENZY, BOSS_MODELS, BOSS_TARGETING } from '../../data_model/bosses.js';
 import { CORE_MODEL } from '../../data_model/core.js';
 import { createEnemy } from '../../data_model/monsters.js';
 import { audio, player, shadowClones, state } from '../core/state.js';
@@ -102,7 +102,7 @@ export function addSlam(x, y, radius, delay, damage, color = null, torchDamage =
 const TELL_SECONDS = 0.55;
 const LUNGE_WINDUP_SCALE = 1.5;     // aviso da investida 50% mais longo
 const LUNGE_TIME_SCALE = 1.5;       // e a corrida em si 50% mais lenta
-const TELLED = new Set(['crescent', 'skulls', 'frenzy', 'claws', 'bubbles', 'goo', 'volley', 'ring', 'spiral', 'shackle', 'fireshield', 'bloodfog', 'darkness', 'holyground', 'mirror']);
+const TELLED = new Set(['crescent', 'skulls', 'frenzy', 'claws', 'bubbles', 'goo', 'volley', 'ring', 'spiral', 'shackle', 'fireshield', 'bloodfog', 'darkness', 'holyground', 'mirror', 'clone']);
 // Correntes do Demon Hunter (a skill Shadow Shackle virada contra o herói): voam a 700 px/s e prendem por 1,5 s.
 // Quem estiver em dash (ou invulnerável) na hora em que a ponta chega escapa: a corrente erra e se desfaz.
 export const BOSS_SHACKLE = { speed: 700, holdSeconds: 1.5 };
@@ -368,6 +368,32 @@ const ACTIONS = {
         }
         createExplosion(e.x, e.y, '#86efac', 14);
         audio.playBossAttack();
+    },
+    // Slizork, clone: uma cópia menor e mais fraca dele sai correndo atrás do herói (BOSS_MODELS.SLIZORK_CLONE). Só tantas vivas quanto cloneCount; senão o golpe passa a vez
+    clone(e, model) {
+        const def = BOSS_MODELS.SLIZORK_CLONE;
+        const have = state.enemies.filter(o => o.cloneOf === e && o.hp > 0).length;
+        const want = model.cloneCount ?? 1;
+        for (let i = have; i < want; i++) {
+            const a = aimAngle(e) + (i % 2 ? -1 : 1) * (1.1 + i * 0.4);
+            const dist = e.radius + def.radius + 6;
+            const x = Math.max(40, Math.min(state.width - 40, e.x + Math.cos(a) * dist));
+            const y = Math.max(90, Math.min(state.height - 40, e.y + Math.sin(a) * dist));
+            const c = createEnemy(def, 'SLIZORK_CLONE', state.turn, x, y);
+            c.hp = c.maxHp = Math.max(1, Math.round(e.maxHp * model.cloneHpRatio));
+            c.damage = e.damage * model.cloneDamageRatio;
+            c.speed = model.cloneSpeed;
+            c.shadowOwner = e;               // desenhado com a arte de chefe, leva a barra em cima e some quando o Slizork cai (js/systems/enemies.js)
+            c.cloneOf = e;
+            c.huntsHero = true;              // vai atrás do herói, não da tocha
+            c.cloneBar = true;
+            c.angle = a;
+            state.enemies.push(c);
+            createExplosion(x, y, '#84cc16', 14);
+            addShockwave(x, y, { radius: def.radius * 2.6, color: '#84cc16', width: 5, seconds: 0.4 });
+        }
+        addShockwave(e.x, e.y, { radius: e.radius * 3, color: '#4a9a2e', width: 6, seconds: 0.45 });
+        audio.playSummon();
     },
     // Slizork, fúria: ele ruge, fica enfurecido e CORRE atrás do herói bem mais depressa por alguns segundos (e não solta outro golpe até acabar)
     frenzy(e, model, ai) {
@@ -769,6 +795,9 @@ function updateBossMelee(e, model, dt) {
 
 export function updateBossAI(e, model, dt) {
     const ai = e.ai ?? (e.ai = { step: 0, shots: 0, interval: 0, wait: 0, fire: null });
+    // Frenesi: enfurecido, quanto menos vida mais depressa ele anda (de 1x ao entrar na fúria até o teto com a vida zerada). Multiplicador à parte: js/systems/enemies.js
+    const rageFrom = e.maxHp * (model.enrageRatio ?? 0.4);
+    e.rageSpeed = e.hp < rageFrom ? 1 + ((model.frenzyMaxSpeed ?? BOSS_FRENZY.maxSpeedMultiplier) - 1) * Math.min(1, 1 - Math.max(0, e.hp) / rageFrom) : 1;
     if (e.frenzyLeft > 0) {
         e.frenzyLeft -= dt;
         if (e.frenzyLeft <= 0) {

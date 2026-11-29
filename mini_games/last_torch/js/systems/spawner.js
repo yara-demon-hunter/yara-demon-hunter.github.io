@@ -1,6 +1,6 @@
 import { TURN_DIFFICULTY, getTurnDifficulty } from '../../data_model/difficulty.js';
 import { screenOf } from '../../data_model/screens/index.js';
-import { ELITE_WAVE_SCALE, rollElite } from '../../data_model/elites.js';
+import { ELITE_WAVE_SCALE, MINIBOSS, affixCountFor, rollElite } from '../../data_model/elites.js';
 import { DARKNESS, HOUR_EVENTS, NIGHT, rollHourHordes } from '../../data_model/night.js';
 import { save } from '../core/save.js';
 import { BOSS_MODELS, BOSS_SPAWNING, chooseBossType, createBoss, hasDuel, isBossTurn } from '../../data_model/bosses.js';
@@ -10,7 +10,7 @@ import { audio, player, state } from '../core/state.js';
 import { showBanner, showToast } from '../ui/banner.js';
 import { playDuelDialogue, whenHunting } from '../ui/dialogue.js';
 import { updateHUD } from '../ui/hud.js';
-import { addShockwave, screenFlash, shakeScreen, slowMotion } from './effects.js';
+import { addShockwave, createExplosion, screenFlash, shakeScreen, slowMotion } from './effects.js';
 import { getHero, mod } from './modifiers.js';
 import { clearSkillEffects } from './skills.js';
 import { getSceneryId } from '../render/scenery.js';
@@ -19,6 +19,7 @@ import { spawnDefOf } from '../../library/monsters/25d/spawn.js';
 import { pickBossSpawnPoint, pickSpawnPoint, zoneMonsterTypes } from './spawn_zones.js';
 
 const MIN_HORDE = 3;
+const ELITE_INVASION_CAP = 5;
 
 // --- SPAWNER DE INIMIGOS ---
 // Monstros nascem SOMENTE nas zonas verdes do cenário (spawn_zones.js); não existe mais nascimento pela borda do mundo
@@ -38,6 +39,11 @@ function applyEnemyMods(e) {
     e.hp = e.maxHp = Math.max(1, Math.round(e.hp * (1 + mod('enemyHp'))));
     e.damage *= 1 + mod('enemyDamage');
     e.speed *= 1 + mod('enemySpeed');
+    // Presságio Unstoppable: o monstro não é atrasado, preso, congelado, atordoado nem empurrado (js/systems/enemies.js limpa os efeitos a cada quadro)
+    if (mod('enemyUnstoppable') > 0) {
+        e.unstoppable = true;
+        e.knockbackResist = Math.max(e.knockbackResist ?? 0, 0.95);
+    }
     return e;
 }
 
@@ -86,25 +92,95 @@ function spawnRegular() {
 }
 
 // Elite: maior, mais duro, solta um baú ao morrer
-export function spawnElite() {
-    const screen = screenOf(getSceneryId());
-    const here = zoneMonsterTypes();
-    const fit = screen.elites.filter(t => !here.length || here.includes(t));
-    const types = fit.length ? fit : screen.elites;
-    const type = types[Math.floor(Math.random() * types.length)];
-    const spot = spawnSpot(type);
-    if (!spot) return;
-    const { x, y, emerge } = spot;
-    const e = addMonster(type, x, y, { emerge });
-    const elite = rollElite();
+// Transforma um monstro em elite: afixos (1 a 3, data_model/elites.js), vida, velocidade, tamanho e dano. keys: afixos pedidos (o sandbox); sem eles, sorteia
+export function makeElite(e, keys = null) {
+    const elite = rollElite(Math.random, affixCountFor(state.turn), keys);
     e.elite = elite;
     e.hp = e.maxHp = Math.round(e.maxHp * elite.hp * (1 + ELITE_WAVE_SCALE * (state.turn - 1)));
     e.speed *= elite.speed;
     e.radius *= elite.radiusScale;
     e.damage *= elite.damage;
     e.knockbackResist = Math.max(e.knockbackResist ?? 0, elite.knockbackResist);   // nunca menos do que o monstro já tinha
-    showToast('💀', `${elite.label} monster in the fog`, 'It carries treasure');
-    audio.playElite();
+    if (elite.shield) { e.shieldMax = e.shieldHp = Math.round(e.maxHp * elite.shield); e.shieldIdle = 0; }
+    if (elite.summons) e.summonTimer = elite.summons.every * 0.6;
+    return e;
+}
+
+// quiet: sem faixa nem som (a Elite Invasion cria vários; o aviso seria constante)
+export function spawnElite(quiet = false, keys = null) {
+    const screen = screenOf(getSceneryId());
+    const here = zoneMonsterTypes();
+    const fit = screen.elites.filter(t => !here.length || here.includes(t));
+    const types = fit.length ? fit : screen.elites;
+    const type = types[Math.floor(Math.random() * types.length)];
+    const spot = spawnSpot(type);
+    if (!spot) return null;
+    const { x, y, emerge } = spot;
+    const e = makeElite(addMonster(type, x, y, { emerge }), keys);
+    if (!quiet) {
+        showToast('💀', `${e.elite.label} monster in the fog`, 'It carries treasure');
+        audio.playElite();
+    }
+    return e;
+}
+
+// Miniboss (data_model/elites.js > MINIBOSS): um monstro comum da tela, enorme, com 2 afixos e barra de vida grande. Não segura a onda
+export function spawnMiniboss(type = null, keys = null) {
+    const screen = screenOf(getSceneryId());
+    const here = zoneMonsterTypes();
+    const pool = (screen.minibosses ?? screen.elites).filter(t => !here.length || here.includes(t));
+    type ??= (pool.length ? pool : screen.minibosses ?? screen.elites)[Math.floor(Math.random() * (pool.length || 1))];
+    const spot = spawnSpot(type);
+    if (!spot) return null;
+    const M = MINIBOSS;
+    const e = addMonster(type, spot.x, spot.y, { emerge: spot.emerge });
+    const elite = rollElite(Math.random, M.affixes, keys);
+    const model = MONSTER_MODELS[type];
+    e.elite = elite;
+    e.miniboss = true;
+    e.minibossName = `${elite.label} ${(model.name ?? type.replace(/_/g, ' ').toLowerCase()).replace(/(^|\s)\S/g, c => c.toUpperCase())}`;
+    e.hp = e.maxHp = Math.round(Math.max(e.maxHp * M.hpMultiplier, M.minHp) * (1 + ELITE_WAVE_SCALE * (state.turn - 1)));
+    e.speed *= M.speed * Math.min(1.15, elite.speed);
+    e.radius *= model.radius >= M.bigRadius ? M.bigRadiusScale : M.radiusScale;
+    e.damage *= M.damage * Math.min(1.3, elite.damage);
+    e.knockbackResist = Math.max(e.knockbackResist ?? 0, 0.9);
+    if (elite.shield) { e.shieldMax = e.shieldHp = Math.round(e.maxHp * elite.shield); e.shieldIdle = 0; }
+    if (elite.summons) e.summonTimer = elite.summons.every * 0.6;
+    state.miniboss = e;
+    updateHUD();
+    showBanner('MINIBOSS', e.minibossName.toUpperCase(), 'It carries a chest', 'danger');
+    audio.playBossRoar?.();
+    shakeScreen(8);
+    return e;
+}
+
+// Monstros leves em volta de um elite Summoner (nunca os pesados) e as cópias pequenas do Splitter
+const HEAVY_TYPES = new Set(['TREANT', 'GOLEM', 'BONE_COLOSSUS', 'NECROMANCER', 'CHEST_GOBLIN', 'PLATE_KNIGHT', 'DEMON']);
+export function summonMinions(owner, count) {
+    for (let i = 0; i < count; i++) {
+        let type = 'SKELETON';
+        for (let t = 0; t < 6; t++) {
+            const c = chooseMonsterType(state.turn, Math.random, getSceneryId(), zoneMonsterTypes());
+            if (!HEAVY_TYPES.has(c)) { type = c; break; }
+        }
+        const a = Math.random() * Math.PI * 2;
+        const m = addMonster(type, owner.x + Math.cos(a) * (owner.radius + 22), owner.y + Math.sin(a) * (owner.radius + 22));
+        m.summonedBy = owner;
+        createExplosion(m.x, m.y, owner.elite?.color ?? '#c084fc', 6);
+    }
+    addShockwave(owner.x, owner.y, { radius: owner.radius * 2.4, color: owner.elite?.color ?? '#c084fc', width: 4, seconds: 0.35 });
+    audio.playSummon?.();
+}
+export function splitInto(e, count) {
+    const model = MONSTER_MODELS[e.type];
+    for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2 + Math.random();
+        const m = addMonster(e.type, e.x + Math.cos(a) * e.radius * 0.8, e.y + Math.sin(a) * e.radius * 0.8);
+        m.hp = m.maxHp = Math.max(1, Math.round(m.maxHp * 0.6));
+        m.radius = model.radius * 0.85;
+        m.vx = Math.cos(a) * 160; m.vy = Math.sin(a) * 160;
+        m.noSplit = true;
+    }
 }
 
 function spawnRing(h) {
@@ -250,6 +326,10 @@ export function updateSpawner(dt) {
             state.spawnTimer = Math.max(state.spawnTimer, TURN_DIFFICULTY.hordeLullSeconds);     // a horda é o pico; depois dela, um respiro
         }
     });
+    if (plan.miniboss && !plan.miniboss.fired && progress >= plan.miniboss.at) {
+        plan.miniboss.fired = true;
+        spawnMiniboss();
+    }
     plan.elites.forEach(moment => {
         if (!moment.fired && progress >= moment.at) {
             moment.fired = true;
@@ -259,7 +339,10 @@ export function updateSpawner(dt) {
 
     state.spawnTimer -= dt;
     if (state.spawnTimer <= 0) {
-        spawnRegular();
+        // Presságio Elite Invasion: parte dos monstros que nascem já vem como elite (no máximo ELITE_INVASION_CAP vivos de uma vez)
+        const chance = mod('eliteChance');
+        if (chance > 0 && Math.random() < chance && state.enemies.filter(o => o.elite && !o.miniboss).length < ELITE_INVASION_CAP) spawnElite(true);
+        else spawnRegular();
         const difficulty = getTurnDifficulty(state.turn);
         const interval = difficulty.spawnIntervalSeconds / (1 + mod('spawnRate')) / waveTension(progress);
         state.spawnTimer = state.currentBoss ? interval * TURN_DIFFICULTY.bossSpawnIntervalMultiplier : interval;
@@ -273,7 +356,8 @@ export function buildHourPlan(hour) {
     const curve = effectiveTurn(hour);          // hordas e elites seguem a curva de 12 ondas esticada para 30 (data_model/campaign.js)
     if (curve >= HOUR_EVENTS.firstEliteHour) elites.push({ at: HOUR_EVENTS.eliteMoment, fired: false });
     if (curve >= HOUR_EVENTS.secondEliteHour) elites.push({ at: HOUR_EVENTS.secondEliteMoment, fired: false });
-    return { boss, bossCalled: false, hordes: rollHourHordes(curve).map(fitHordeToScreen), elites };
+    const miniboss = !boss && MINIBOSS.waves.includes(hour) ? { at: MINIBOSS.at, fired: false } : null;
+    return { boss, bossCalled: false, hordes: rollHourHordes(curve).map(fitHordeToScreen), elites, miniboss };
 }
 
 // Monstros do início da hora, já perto: a ação começa na hora
@@ -327,6 +411,7 @@ export function resetFieldForNewTurn() {
     state.icePatches.length = 0;
     clearSkillEffects();
     state.currentBoss = null;
+    state.miniboss = null;
     state.spawnTimer = TURN_DIFFICULTY.turnStartGraceSeconds;
     state.waveTime = 0;             // o relógio da onda recomeça
     state.waveEta = -1;             // e a estimativa também (-1 = ainda sem ritmo para estimar)

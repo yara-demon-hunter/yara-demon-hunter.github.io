@@ -70,14 +70,22 @@ export const HOUR_EVENTS = {
 // --- PRESSÁGIOS ---
 // Mudam a hora seguinte (mostrados no acampamento): um risco com recompensa, para nenhuma noite ser igual.
 // mods: mesmas chaves de js/systems/modifiers.js
+// icon: chave de data_model/icon_images.js (a mesma biblioteca de ícones do Santuário e das relíquias), nunca emoji
 export const OMENS = {
-    bloodMoon: { name: 'Blood Moon', icon: '🌕', desc: 'Monsters move 15% faster. +40% gold.', mods: { enemySpeed: 0.15, gold: 0.4 } },
-    harvestMoon: { name: 'Harvest Moon', icon: '🌾', desc: 'Monsters have +20% health. +50% XP.', mods: { enemyHp: 0.2, xp: 0.5 } },
-    theSwarm: { name: 'The Swarm', icon: '🦇', desc: '+40% monsters, but with -25% health.', mods: { spawnRate: 0.4, enemyHp: -0.25 } },
-    fallingEmbers: { name: 'Falling Embers', icon: '🌠', desc: 'Pickups drop twice as often.', mods: { pickupRate: 1 } },
-    sharpNight: { name: 'Sharp Night', icon: '🗡️', desc: 'Everyone hits 25% harder.', mods: { damage: 0.25, enemyDamage: 0.25 } },
-    stillAir: { name: 'Still Air', icon: '🍃', desc: 'Monsters move 12% slower.', mods: { enemySpeed: -0.12 } }
+    bloodMoon: { name: 'Blood Moon', icon: 'bloodMoon', desc: 'Monsters move faster. More gold.', mods: { enemySpeed: 0.15, gold: 0.4 } },
+    harvestMoon: { name: 'Harvest Moon', icon: 'autumnCharm', desc: 'Tougher monsters. More XP.', mods: { enemyHp: 0.2, xp: 0.5 } },
+    theSwarm: { name: 'The Swarm', icon: 'beast_BAT', desc: 'More monsters, but frailer.', mods: { spawnRate: 0.4, enemyHp: -0.25 } },
+    fallingEmbers: { name: 'Falling Embers', icon: 'emberLantern', desc: 'Pickups drop more often.', mods: { pickupRate: 1 } },
+    sharpNight: { name: 'Sharp Night', icon: 'whetstone', desc: 'Everyone hits harder.', mods: { damage: 0.25, enemyDamage: 0.25 } },
+    stillAir: { name: 'Still Air', icon: 'dewVial', desc: 'Monsters move slower.', mods: { enemySpeed: -0.12 } },
+    // 29/11/2026: mais presságios
+    frenzy: { name: 'Frenzy', icon: 'berserkDraught', desc: 'Wounded monsters grow faster. More XP.', mods: { enemyFrenzy: 0.7, xp: 0.4 } },
+    eliteInvasion: { name: 'Elite Invasion', icon: 'elites10', desc: 'Many monsters arrive as elites.', mods: { eliteChance: 0.14 } },
+    unstoppable: { name: 'Unstoppable', icon: 'stoneHeart', desc: 'Monsters cannot be slowed, stunned or pushed back. More gold.', mods: { enemyUnstoppable: 1, gold: 0.5 } },
+    treasureNight: { name: 'Treasure Night', icon: 'greedyIdol', desc: 'More gold, but tougher monsters.', mods: { gold: 0.8, enemyHp: 0.15 } },
+    restlessDead: { name: 'Restless Dead', icon: 'kills300', desc: 'More monsters. More XP.', mods: { spawnRate: 0.25, xp: 0.35 } }
 };
+// firstHour: a partir de qual onda há presságio · chance: chance de haver um na onda
 export const OMEN_SPAWNING = { firstHour: 3, chance: 0.6 };
 
 // --- NÍVEIS DE ESCURIDÃO ---

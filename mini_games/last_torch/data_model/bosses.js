@@ -261,12 +261,15 @@ export const BOSS_MODELS = {
         patternGapSeconds: 2.4,
         // Cinco golpes: garras (3 riscos vermelhos), bolhas que perseguem e estouram, gosma que prende os pés, a fúria (corre mais depressa por uns segundos)
         // e a invocação: ele chama os Bog Slimes do pântano em volta de si
-        patterns: ['claws', 'bubbles', 'summon', 'goo', 'frenzy'],
+        patterns: ['claws', 'bubbles', 'summon', 'goo', 'frenzy', 'clone'],
         phases: [
-            { at: 1, patterns: ['claws', 'bubbles', 'summon', 'goo', 'frenzy'] },
-            { at: 0.6, label: 'OOZING RAGE', patterns: ['claws', 'bubbles', 'summon', 'goo', 'frenzy', 'claws'] },
-            { at: 0.3, label: 'THE BOG RISES', patterns: ['claws', 'summon', 'bubbles', 'frenzy', 'goo', 'summon', 'claws', 'frenzy'] }
+            { at: 1, patterns: ['claws', 'bubbles', 'summon', 'goo', 'frenzy', 'clone'] },
+            { at: 0.6, label: 'OOZING RAGE', patterns: ['claws', 'bubbles', 'clone', 'summon', 'goo', 'frenzy', 'claws'] },
+            { at: 0.3, label: 'THE BOG RISES', patterns: ['claws', 'clone', 'summon', 'bubbles', 'frenzy', 'goo', 'clone', 'summon', 'claws', 'frenzy'] }
         ],
+        // Clone (29/11/2026): ele se parte e uma cópia menor e mais fraca (SLIZORK_CLONE, abaixo) sai correndo atrás do herói, com barra de vida em cima. Só um por vez:
+        // enquanto a cópia estiver viva o golpe passa a vez. cloneHpRatio = vida da cópia / vida máxima dele; cloneDamageRatio = dano / o dele
+        cloneHpRatio: 0.06, cloneDamageRatio: 0.55, cloneSpeed: 78, cloneRadius: 21, cloneCount: 1,
         darknessStrength: 1,                                              // escuridão: 1 = a mais escura (opacidade 0.88, a mesma do The Long Night e do The light fails)
         summonType: 'BOG_SLIME', summonCount: 3,                          // invocação: o que chama e quantos de uma vez
         clawRange: 340, clawGap: 44, clawWidth: 26, clawDelay: 0.85,       // garras: comprimento e distância dos riscos, largura de cada um, aviso (s)
@@ -447,6 +450,28 @@ function shadowOf(key) {
 shadowOf('AZAEL');
 shadowOf('DEMON_HUNTER');
 
+// --- FRENESI DOS CHEFES (29/11/2026) ---
+// Enfurecido (abaixo de enrageRatio da vida), todo chefe fica mais rápido quanto menos vida tem: de 1x no começo da fúria até `maxSpeedMultiplier` com a vida em zero.
+// Um chefe pode trazer o próprio teto em `frenzyMaxSpeed`. É um multiplicador à parte (e.rageSpeed): não mexe nas outras trocas de velocidade (a fúria do Slizork, a de cada chefe).
+export const BOSS_FRENZY = { maxSpeedMultiplier: 1.6 };
+
+// --- CÓPIA DO SLIZORK ---
+// Forma menor e mais fraca dele (golpe 'clone'): não é chefe (sem barra no topo, não segura a onda), mas usa o desenho dele, tem barra de vida em cima e some
+// quando ele cai. Persegue o herói. Vida e dano vêm do Slizork na hora (cloneHpRatio, cloneDamageRatio).
+{
+    const base = BOSS_MODELS.SLIZORK;
+    BOSS_MODELS.SLIZORK_CLONE = {
+        ...base,
+        name: 'Slizork Spawn', hidden: true, isClone: true,
+        radius: base.cloneRadius,
+        speedMin: base.cloneSpeed, speedMax: base.cloneSpeed,
+        patterns: undefined, phases: undefined,
+        projectileSpeed: 0, burstCount: 0, summonType: undefined, summonCount: 0,
+        walkShakeIntensity: 0, knockbackResist: 0.3,
+        scoreReward: 40, goldBase: 6, goldVariance: 0, xpRewardBase: 30, xpRewardPerTurn: 0
+    };
+}
+
 // Os números finais de BOSS_STATS entram nos modelos (a revanche e as sombras já foram montadas acima)
 for (const [type, stats] of Object.entries(BOSS_STATS)) Object.assign(BOSS_MODELS[type], stats);
 
@@ -539,7 +564,7 @@ const VARIATION_MOVES = {
 // reativar a linha que o adiciona abaixo
 const NO_REST = new Set(Object.keys(BOSS_MODELS));
 for (const [type, model] of Object.entries(BOSS_MODELS)) {
-    if (model.isShadow) continue;
+    if (model.isShadow || model.isClone) continue;
     const special = VARIATION_MOVES[type] ?? [];
     const lists = model.phases
         ? model.phases.map(ph => ({ list: ph.patterns, first: ph.at >= 1 }))

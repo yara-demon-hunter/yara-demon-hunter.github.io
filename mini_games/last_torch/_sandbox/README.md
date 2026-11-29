@@ -98,3 +98,11 @@ O botão **💾 SAVE TO THE GAME FILE** grava os ajustes direto em `data_model/f
 - **Imortal ou mortal:** *Immortal* (herói e tocha nunca morrem) mostra até onde a build vai; *Mortal* mostra se ele aguenta as ondas de verdade.
 - **PLAY** esconde o painel e usa a mesma barra de velocidade da Fast run (×1 até ×50; padrão ×10). A barra mostra o andamento e o resultado: **✅ SURVIVED waves X to Y** (com abates e tempo) ou **☠ DIED on wave N**, e o tempo de cada onda.
 - Por baixo é a Fast run (`startBuild` em `fastrun.js`): piloto automático, acampamento automático (sem comprar nada) e prêmios de herói fechados sozinhos.
+
+## Aba Screens: presságios, elites, minibosses e frenesi (29/11/2026)
+
+Quatro blocos novos na aba Screens (o número da onda, o herói e a Escuridão do topo valem para todos; a caixa **God mode** mantém herói e tocha com vida cheia):
+- **Omens:** um botão por presságio (Frenzy, Elite Invasion, Unstoppable, Treasure Night, Restless Dead e os antigos): começa a onda escolhida com ele ligado.
+- **Elites:** um botão por afixo (Brute, Swift, Blazing, Vampiric, Shielded, Splitter, Thorned, Fortified, Summoner, Raging) e cinco combinações de 2 e 3 afixos. O elite nasce na hora, de um monstro da tela da onda escolhida.
+- **Minibosses:** um monstro comum enorme, com 2 afixos, nome e barra grande; solta baú com pontos de skill.
+- **Bosses:** um botão por chefe, já **enfurecido com 30% de vida** (veja o frenesi: quanto menos vida, mais rápido, até 1,6x). **🟢 Slizork clone now** faz o Slizork se partir na hora.

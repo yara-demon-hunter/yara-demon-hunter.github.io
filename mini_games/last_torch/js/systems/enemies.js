@@ -3,6 +3,7 @@ import { CHARACTER_MODEL } from '../../data_model/character.js';
 import { BOSS_MODELS } from '../../data_model/bosses.js';
 import { CORE_MODEL } from '../../data_model/core.js';
 import { MONSTER_MODELS, MONSTER_SPAWNING, createVampireBat, rollMonsterGold } from '../../data_model/monsters.js';
+import { MINIBOSS } from '../../data_model/elites.js';
 import { RETURN_FIRE, SHATTER_STRIKE } from '../../data_model/passives.js';
 import { POWER_MODELS } from '../../data_model/powers.js';
 import { audio, passives, player, shadowClones, state } from '../core/state.js';
@@ -32,6 +33,7 @@ import { lerpAngle } from '../../library/core/easing.js';
 import { knightHeadOf } from '../core/monster_art.js';
 import { getAtkDamage } from './stats.js';
 import { hurtTorch } from './torch.js';
+import { splitInto, summonMinions } from './spawner.js';
 import { hurtConvert, hurtSummonsCircle, provokingConvert, summonedHit } from './conversion.js';
 import { CONVERSION } from '../../data_model/passives.js';
 
@@ -445,6 +447,12 @@ function deathEffects(e, model) {
         createExplosion(e.x, e.y, '#7c3aed', 14);
         return;
     }
+    // Cópia do Slizork: estoura em bolhas verdes, menores que as dele
+    if (model.isClone) {
+        createExplosion(e.x, e.y, '#84cc16', 16);
+        addGibs('SLIZORK', e.x, e.y, 0.7);
+        return;
+    }
     if (e.isBoss) {
         const dt = model.deathType ?? 'BOSS';          // chefes com morte própria (Slizork explode em bolhas)
         addGibs(dt, e.x, e.y, dt === 'BOSS' ? 1 : 1.6);
@@ -459,6 +467,7 @@ function deathEffects(e, model) {
 
 function removeEnemy(i, e) {
     if (e === state.currentBoss) state.currentBoss = null;
+    if (e === state.miniboss) state.miniboss = null;
     // Golem morto no meio da pancada: o aviso no chão some junto (não estoura sozinho)
     if (e.slamTele) {
         const t = state.telegraphs.indexOf(e.slamTele);
@@ -503,18 +512,18 @@ function killEnemy(i, e, model) {
     spreadBurn(e);
     deathEffects(e, model);
     addStreakKill();
-    if (!model.isShadow) recordBeast(e.type);
+    if (!model.isShadow && !model.isClone) recordBeast(e.type);
     audio.playKill(state.streak);
 
-    const pts = model.scoreReward * (e.elite ? 4 : 1);
+    const pts = model.scoreReward * (e.miniboss ? 12 : e.elite ? 4 : 1);
     state.scoreTurn += pts;
     state.totalScore += Math.round(pts * getScoreMultiplier());
     state.run.kills++;
     if (state.oath === 'oathWhispers') state.whisperKills++;
 
     // XP é direto; o ouro cai em moedas no chão
-    gainXp((model.xpRewardBase + state.turn * model.xpRewardPerTurn) * (e.elite ? 5 : 1) * (1 + mod('xp')));
-    const gold = (rollMonsterGold(model) + mod('killGold')) * (e.elite ? 6 : 1) * (1 + mod('gold')) * (1 + getStreakGoldBonus()) * GOLD_ECONOMY.killGoldScale;
+    gainXp((model.xpRewardBase + state.turn * model.xpRewardPerTurn) * (e.miniboss ? MINIBOSS.xpMultiplier : e.elite ? 5 : 1) * (1 + mod('xp')));
+    const gold = (rollMonsterGold(model) + mod('killGold')) * (e.miniboss ? MINIBOSS.goldMultiplier : e.elite ? 6 : 1) * (1 + mod('gold')) * (1 + getStreakGoldBonus()) * GOLD_ECONOMY.killGoldScale;
     dropGold(e.x, e.y, Math.max(1, Math.round(gold)));
 
     if (model.explosion) burst(e, model);
@@ -529,7 +538,9 @@ function killEnemy(i, e, model) {
 
     if (e.elite) {
         state.run.elites++;
-        dropChest(e.x, e.y);
+        dropChest(e.x, e.y, e.miniboss ? MINIBOSS.skillPoints : null);
+        if (e.elite.splits && !e.noSplit) splitInto(e, e.elite.splits);
+        if (e.miniboss) showToast('💀', `${e.minibossName} is dead`, `A chest with ${MINIBOSS.skillPoints} skill points`);
         addShockwave(e.x, e.y, { radius: 130, color: e.elite.color, width: 7, seconds: 0.45 });
         hitStop(0.09);
         shakeScreen(9);
@@ -569,6 +580,43 @@ export function purgeEnemy(i) {
     removeEnemy(i, e);
 }
 
+// --- AFIXOS DO ELITE (data_model/elites.js) ---
+// Raging: abaixo de rage.below da vida, mais rápido e mais forte. field: 'speed' ou 'damage'
+function eliteRage(e, field) {
+    const R = e.elite?.rage;
+    return R && e.hp < e.maxHp * R.below ? R[field] : 1;
+}
+
+function updateEliteAffixes(e, dt) {
+    const E = e.elite;
+    // Shielded: o escudo volta depois de um tempo sem ser ferido
+    if (E.shield && e.shieldHp <= 0) {
+        e.shieldIdle = (e.shieldIdle ?? 0) + dt;
+        if (e.shieldIdle >= E.shieldRegenSeconds) {
+            e.shieldHp = e.shieldMax;
+            e.shieldIdle = 0;
+            addShockwave(e.x, e.y, { radius: e.radius * 2, color: E.colors?.[0] ?? E.color, width: 4, seconds: 0.35 });
+        }
+    }
+    // Summoner: chama monstros leves de tempos em tempos
+    if (E.summons && state.phase === 'HUNT' && !e.emerge) {
+        e.summonTimer = (e.summonTimer ?? E.summons.every) - dt;
+        if (e.summonTimer <= 0) {
+            e.summonTimer = E.summons.every;
+            const alive = state.enemies.filter(o => o.summonedBy === e).length;
+            if (alive < E.summons.max) summonMinions(e, Math.min(E.summons.count, E.summons.max - alive));
+        }
+    }
+    // Thorned: o que o herói causou de perto volta contra ele (no máximo a cada 0,5 s, e nunca mais que metade do golpe do monstro)
+    if (e.thornCd > 0) e.thornCd -= dt;
+    if (e.thornsPending > 0 && !(e.thornCd > 0) && state.phase === 'HUNT') {
+        const amount = Math.min(e.thornsPending, e.damage * 0.5);
+        e.thornsPending = 0;
+        e.thornCd = 0.5;
+        if (hurtPlayer(amount, e.x, e.y, 0.2, null)) addShockwave(player.x, player.y, { radius: 40, color: '#d946ef', width: 3, seconds: 0.25 });
+    }
+}
+
 // --- INIMIGOS ---
 export function updateEnemies(dt) {
     const { enemies } = state;
@@ -595,6 +643,8 @@ export function updateEnemies(dt) {
             else { e.vx = e.vy = 0; continue; }
         }
 
+        if (e.unstoppable && !e.isBoss) { e.stunned = 0; e.frozen = 0; e.rooted = 0; }      // Unstoppable (presságio): nada o prende
+        if (e.elite) updateEliteAffixes(e, dt);
         if (e.hitFlash > 0) e.hitFlash -= dt;
         if (e.orbitCd > 0) e.orbitCd -= dt;
         if (e.marked > 0) e.marked -= dt;
@@ -613,7 +663,7 @@ export function updateEnemies(dt) {
         // monstro por perto vai bater nele. Boss não se deixa enganar
         const lured = lure && !e.isBoss && !model.ignoresPlayer && Math.hypot(lure.x - e.x, lure.y - e.y) < lure.lures;
         // O chefe SEMPRE caça o herói (de qualquer distância): antes ele só vinha dentro do raio de provocação dos monstros comuns e, fora dele, ia para a tocha
-        const huntsPlayer = !model.ignoresPlayer && !e.torchOnly && (e.isBoss || distToPlayer < provoked);
+        const huntsPlayer = !model.ignoresPlayer && !e.torchOnly && (e.isBoss || e.huntsHero || distToPlayer < provoked);
         // Convertido do Avgustino por perto (Conversion): provoca o monstro comum, que vai bater nele. Boss não se deixa provocar
         const ally = !lured && !e.isBoss && !e.shadowOwner && !model.ignoresPlayer ? (provokingConvert(e) ?? provokingAngel(e)) : null;
         // Chefe: vira para a sombra que o provoca (perto dele e mais perto que o herói); senão, o herói
@@ -674,7 +724,8 @@ export function updateEnemies(dt) {
             // Provocado por um convertido: para encostado nele (sem isso todos entravam no meio dele e pareciam travados)
             const touchingAlly = ally && distToTarget < ally.radius + e.radius + 2;
             if (!lunging && !holdsDistance && !blockedByTorch && !slamming && !punching && !meleeing && !tonguing && !e.holdAim && !touchingAlly && !(e.rooted > 0)) {
-                const speed = e.speed * (1 - slow);
+                // Frenesi: o chefe enfurecido (e.rageSpeed), o presságio Frenzy (quanto menos vida, mais rápido) e o afixo Raging do elite
+                const speed = e.speed * (1 - slow) * (e.rageSpeed ?? 1) * (1 + mod('enemyFrenzy') * (1 - Math.max(0, e.hp) / e.maxHp)) * eliteRage(e, 'speed');
                 let mx = Math.cos(toTargetAngle), my = Math.sin(toTargetAngle);
                 if (slidesAroundTorch && distCore > 1) {
                     // tira a parte do passo que entraria na tocha; sobra o deslize ao redor dela
@@ -747,8 +798,13 @@ export function updateEnemies(dt) {
 
         // Colisão com Herói
         if (hunting && distToPlayer < e.radius + CHARACTER_MODEL.collisionRadius && player.iFrames <= 0) {
-            const hit = hurtPlayer(e.damage, e.x, e.y, CHARACTER_MODEL.invulnerabilitySeconds, e);
+            const hit = hurtPlayer(e.damage * eliteRage(e, 'damage'), e.x, e.y, CHARACTER_MODEL.invulnerabilitySeconds, e);
             if (state.phase !== 'HUNT') return;
+            if (hit && e.elite?.vampiric) {             // Vampiric: o golpe que acerta o herói cura o elite
+                const heal = e.maxHp * e.elite.vampiric;
+                e.hp = Math.min(e.maxHp, e.hp + heal);
+                addShockwave(e.x, e.y, { radius: e.radius * 1.6, color: '#e11d48', width: 3, seconds: 0.25 });
+            }
 
             const pushAngle = Math.atan2(e.y - player.y, e.x - player.x);
             const contactImpulse = MONSTER_SPAWNING.contactKnockback * (1 - (e.knockbackResist ?? 0));

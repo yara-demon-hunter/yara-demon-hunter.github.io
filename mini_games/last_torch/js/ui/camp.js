@@ -81,7 +81,7 @@ function renderNext() {
     if (isBossTurn(hour, getHero().model)) {
         threat.innerText = `☠️ ${BOSS_MODELS[chooseBossType(hour, getHero().model)].name} awaits`;
     } else if (state.nextOmen) {
-        threat.innerText = `${state.nextOmen.icon} ${state.nextOmen.name}: ${state.nextOmen.desc}`;
+        threat.innerText = `${state.nextOmen.name}: ${state.nextOmen.desc}`;
     } else {
         threat.innerText = 'The night is quiet. For now.';
     }

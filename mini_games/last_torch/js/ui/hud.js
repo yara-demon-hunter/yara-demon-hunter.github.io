@@ -225,11 +225,14 @@ function writeHud() {
     updateNightPips();
 
     // Boss HUD
-    setFlag(ui.bossBox, 'hidden', !currentBoss);
-    if (currentBoss) {
-        setText(ui.bossName, `☠️ ${currentBoss.name.toUpperCase()}`);
-        setText(ui.bossHp, `${Math.max(0, Math.ceil(currentBoss.hp))}`);
-        setBar(ui.bossBar, currentBoss.hp / currentBoss.maxHp);
+    // O miniboss usa a mesma barra do topo (só quando não há chefe: o chefe tem prioridade e os dois nunca aparecem juntos)
+    const mini = !currentBoss && state.miniboss && state.miniboss.hp > 0 ? state.miniboss : null;
+    const shown = currentBoss ?? mini;
+    setFlag(ui.bossBox, 'hidden', !shown);
+    if (shown) {
+        setText(ui.bossName, mini ? mini.minibossName.toUpperCase() : `☠️ ${currentBoss.name.toUpperCase()}`);
+        setText(ui.bossHp, `${Math.max(0, Math.ceil(shown.hp))}`);
+        setBar(ui.bossBar, shown.hp / shown.maxHp);
     }
 }
 

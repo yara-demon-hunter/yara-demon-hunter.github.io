@@ -242,6 +242,31 @@
     width: min(26rem, calc(100% - 10rem));
     pointer-events: none;
 }
+/* Presságio da onda: etiqueta fixa em cima da barra de ondas, enquanto ele vale */
+#omenChip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.35rem);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    padding: 0.28rem 0.8rem;
+    border: 1px solid rgba(251, 146, 60, 0.7);
+    border-radius: 999px;
+    background: rgba(40, 14, 6, 0.82);
+    box-shadow: 0 0 16px rgba(251, 146, 60, 0.35);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fed7aa;
+}
+#omenChip.hidden { display: none; }
+@media (max-width: 700px) { #omenChip { font-size: 0.68rem; padding: 0.2rem 0.65rem; } }
+#omenChip .omen-icon { width: 1.3em; height: 1.3em; }
 /* Vida do boss: canto direito do topo */
 #bossHpContainer { display: flex; align-items: center; gap: 0.45rem; margin-left: auto; flex: 0 0 auto; width: min(14.5rem, 36%); align-self: center; padding: 0.3rem 0.5rem; }
 #bossHpContainer.hidden { display: none; }

@@ -71,7 +71,10 @@ export function renderTorchLight() {
     sprites();
     const L = A.torchLight;
     const t = performance.now() / 1000;
-    const flick = 1 + L.flicker * (Math.sin(t * 11.3) * 0.5 + Math.sin(t * 17.9 + 1.7) * 0.3 + Math.sin(t * 5.1) * 0.2);
+    const dim = torchDimK();
+    // Escuridão: a luz da tocha murcha e falha (some por instantes), como uma chama quase apagada
+    const sputter = dim > 0 ? 1 - dim * (0.55 + 0.3 * Math.max(0, Math.sin(t * 19) * Math.sin(t * 7.3 + 1))) : 1;
+    const flick = (1 + L.flicker * (Math.sin(t * 11.3) * 0.5 + Math.sin(t * 17.9 + 1.7) * 0.3 + Math.sin(t * 5.1) * 0.2)) * sputter;
     const r = L.radius * (0.97 + 0.03 * flick);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -138,6 +141,13 @@ export function renderVignette() {
     ctx.restore();
 }
 
+
+// Quanto a tocha "apaga" (0 a 1) durante a escuridão (golpe dos chefes ou o evento The light fails): entra e sai devagar, como o véu. Só visual: a vida da tocha não muda
+export function torchDimK() {
+    const fx = state.bossFx;
+    if (!fx || fx.kind !== 'dark') return 0;
+    return Math.max(0, Math.min(1, fx.age / 0.6, (fx.seconds - fx.age) / 0.9));
+}
 
 // Névoa de Sangue e Escuridão (golpes de variação dos bosses, js/systems/boss_ai.js): um véu sobre o jogo, sem estado próprio
 export function renderBossFx() {

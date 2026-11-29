@@ -1,3 +1,4 @@
+import { ICON_IMAGES } from '../../data_model/icon_images.js';
 // --- AVISOS NA TELA ---
 // Faixa grande no meio (início de hora, boss, hordas), grito de sequência e notificações no canto.
 // São elementos do HTML animados por CSS (css/components/banner.css): a fonte fica nítida e o canvas não paga por isso.
@@ -10,10 +11,41 @@ export function showBanner(eyebrow, title, sub, style = 'hour') {
     document.getElementById('bannerTitle').innerText = title;
     document.getElementById('bannerSub').innerText = sub;
     banner.className = `banner-${style}`;
+    banner.style.animationDuration = '';
     void banner.offsetWidth;
     banner.classList.add('is-showing');
     clearTimeout(bannerTimer);
     bannerTimer = setTimeout(() => banner.classList.remove('is-showing'), 2300);
+}
+
+// Presságio da onda: faixa discreta no meio (ícone da biblioteca do Santuário, nome e o efeito em uma frase) e uma etiqueta fixa em cima da barra de ondas enquanto ele vale
+const omenIcon = (omen) => {
+    const src = ICON_IMAGES[omen.icon];
+    return src ? `<img class="omen-icon" src="${src}" alt="" draggable="false">` : '';
+};
+
+export function showOmenBanner(omen) {
+    const banner = document.getElementById('banner');
+    document.getElementById('bannerEyebrow').innerText = 'OMEN';
+    document.getElementById('bannerTitle').innerHTML = `${omenIcon(omen)}<span></span>`;
+    document.getElementById('bannerTitle').querySelector('span').textContent = omen.name.toUpperCase();
+    document.getElementById('bannerSub').innerText = omen.desc;
+    banner.className = 'banner-omen';
+    banner.style.animationDuration = '';
+    void banner.offsetWidth;
+    banner.classList.add('is-showing');
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => banner.classList.remove('is-showing'), 2300);
+}
+
+export function showOmenChip(omen) {
+    const chip = document.getElementById('omenChip');
+    if (!chip) return;
+    chip.classList.toggle('hidden', !omen);
+    if (!omen) return;
+    chip.innerHTML = `${omenIcon(omen)}<span></span>`;
+    chip.querySelector('span').textContent = omen.name;
+    chip.title = omen.desc;
 }
 
 export function showCallout(text, color) {

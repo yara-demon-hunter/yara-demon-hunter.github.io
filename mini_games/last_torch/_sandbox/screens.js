@@ -3,7 +3,11 @@
 // Usa as funções reais do jogo (triggerGameOver, openCamp...), então o que aparece é exatamente o que o jogador vê. Roda por cima
 // do jogo de verdade, sem alterar nenhum arquivo dele; o save do sandbox é separado do do jogo (outra porta = outro localStorage).
 import { ACTIVE_HEROES, HEROES } from '/data_model/heroes.js';
-import { WAVE_SPOILS } from '/data_model/night.js';
+import { OMENS, WAVE_SPOILS } from '/data_model/night.js';
+import { ELITE_AFFIXES } from '/data_model/elites.js';
+import { BOSS_MODELS } from '/data_model/bosses.js';
+import { spawnBoss, spawnElite, spawnMiniboss } from '/js/systems/spawner.js';
+import { forceBossAction } from '/js/systems/boss_ai.js';
 import { ACHIEVEMENTS } from '/data_model/sanctuary.js';
 import { save, persist } from '/js/core/save.js';
 import { player, state } from '/js/core/state.js';
@@ -41,6 +45,15 @@ export function mountScreens(host, { hidePanel, showPanel }) {
       <div class="sb-row" id="scSkills"></div>
       <h3>Wave events <small>(starts the wave at the chosen number and triggers the event right away; the hero starts under the torch)</small></h3>
       <div class="sb-row" id="scEvents"></div>
+      <h3>Omens <small>(starts the wave above with that omen on)</small></h3>
+      <label class="sb-field">God mode for the tests below (full hero and torch health) <input id="scGod" type="checkbox" checked></label>
+      <div class="sb-row" id="scOmens"></div>
+      <h3>Elites <small>(one elite with the chosen affixes appears at once, from a monster of the wave's screen; pick the wave above to change the screen)</small></h3>
+      <div class="sb-row" id="scElites"></div>
+      <h3>Minibosses <small>(a big normal monster with 2 affixes, a name and a large health bar; drops a chest)</small></h3>
+      <div class="sb-row" id="scMinis"></div>
+      <h3>Bosses <small>(frenzy: the boss starts enraged at 30% health, so you can see it speed up as it loses more)</small></h3>
+      <div class="sb-row" id="scBossFx"></div>
       <h3>World map (between screens)</h3>
       <div class="sb-row" id="scMap"></div>
       <h3>Menus</h3>
@@ -239,6 +252,35 @@ export function mountScreens(host, { hidePanel, showPanel }) {
             if (g) { g.invulnerable = false; g.untargetable = false; dealDamage(g, 1e9, {}); }
         }, 1600);
     }, 'the goblin treasure'));
+
+    // --- Presságios, elites, minibosses e frenesi dos chefes (29/11/2026) ---
+    setInterval(() => {
+        if (q('#scGod')?.checked && state.gameState === 'PLAYING' && state.phase === 'HUNT' && player.hp > 0) { player.hp = player.maxHp; state.coreHp = state.coreHpMax; }
+    }, 100);
+    const clearField = () => { state.enemies.length = 0; state.hourPlan.hordes = []; state.hourPlan.elites = []; state.hourPlan.miniboss = null; state.hourPlan.recurring = []; state.hourPlan.event = null; };
+    Object.values(OMENS).forEach(omen => add('#scOmens', omen.name, omen.desc, go(() => { state.nextOmen = omen; startHour(); }, `the omen ${omen.name}`)));
+    const eliteNow = (keys) => go(() => { startHour(); clearField(); spawnElite(false, keys); }, `an elite: ${keys.map(k => ELITE_AFFIXES[k].label).join(' + ')}`);
+    Object.entries(ELITE_AFFIXES).forEach(([k, a]) => add('#scElites', `💀 ${a.label}`, 'single affix', eliteNow([k])));
+    [['SWIFT', 'VAMPIRIC'], ['SHIELDED', 'RAGING'], ['FORTIFIED', 'SUMMONER'], ['SPLITTER', 'THORNED'], ['BLAZING', 'SWIFT', 'SHIELDED']]
+        .forEach(keys => add('#scElites', `💀 ${keys.map(k => ELITE_AFFIXES[k].label).join(' + ')}`, `${keys.length} affixes at once`, eliteNow(keys)));
+    add('#scMinis', '👹 Miniboss', 'random type of the screen, random affixes', go(() => { startHour(); clearField(); spawnMiniboss(); }, 'a miniboss'));
+    add('#scMinis', '👹 Miniboss: Swift + Shielded', 'fast and with a shield', go(() => { startHour(); clearField(); spawnMiniboss(null, ['SWIFT', 'SHIELDED']); }, 'a miniboss'));
+    Object.entries(BOSS_MODELS).filter(([, m]) => !m.isShadow && !m.isClone && !m.hidden).forEach(([key, m]) => {
+        add('#scBossFx', `😡 ${m.name}`, 'enraged, 30% health', go(() => {
+            startHour(); clearField();
+            state.hourPlan.boss = key; state.hourPlan.bossCalled = true; state.bossSpawnAt = null;
+            spawnBoss();
+            const b = state.enemies.find(e => e.isBoss);
+            if (b) b.hp = Math.round(b.maxHp * 0.3);
+        }, `${m.name}, enraged`));
+    });
+    add('#scBossFx', '🟢 Slizork clone now', 'Slizork splits right away', go(() => {
+        startHour(); clearField();
+        state.hourPlan.boss = 'SLIZORK'; state.hourPlan.bossCalled = true; state.bossSpawnAt = null;
+        spawnBoss();
+        const b = state.enemies.find(e => e.isBoss);
+        if (b) forceBossAction(b, BOSS_MODELS.SLIZORK, 'clone');
+    }, 'Slizork cloning himself'));
 
     // Mapa entre as telas: o retrato do herói escolhido anda pelo caminho até a tela seguinte (a mesma animação que toca depois de cada chefe)
     CAMPAIGN.screens.slice(0, -1).forEach((s, i) => {

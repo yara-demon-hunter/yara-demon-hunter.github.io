@@ -3,7 +3,7 @@ import { BOSS_MODELS, hasDuel } from '../../data_model/bosses.js';
 import { NIGHT, getHourName, rollOmen } from '../../data_model/night.js';
 import { save, persist } from '../core/save.js';
 import { audio, player, state } from '../core/state.js';
-import { showBanner } from '../ui/banner.js';
+import { showBanner, showOmenBanner, showOmenChip } from '../ui/banner.js';
 import { grantWaveSpoils, openCamp, practiceBonus } from '../ui/camp.js';
 import { isWaveResultsOpen } from '../ui/wave_results.js';
 import { updateHUD } from '../ui/hud.js';
@@ -79,7 +79,18 @@ export function startHour() {
     spawnOpening();
     // A primeira faixa da noite diz o objetivo; as outras, a hora e o presságio (ou o boss que espera no fim)
     if (hour === 1) showBanner(`WAVE 1 OF ${NIGHT.hours}`, 'PROTECT THE TORCH', bossNote || 'Survive until dawn', 'hour');
-    else showBanner(`WAVE ${hour} OF ${NIGHT.hours}`, getHourName(hour).toUpperCase(), bossNote || (state.omen ? `${state.omen.icon} ${state.omen.name}` : ''), 'hour');
+    else showBanner(`WAVE ${hour} OF ${NIGHT.hours}`, getHourName(hour).toUpperCase(), bossNote || (state.omen ? state.omen.name : ''), 'hour');
+    // Presságio: etiqueta fixa durante a onda e, logo depois da faixa da onda, uma faixa grande só dele (com som e clarão)
+    showOmenChip(state.omen);
+    if (state.omen) {
+        const omen = state.omen, turn = state.turn;
+        setTimeout(() => {
+            if (state.omen !== omen || state.turn !== turn || state.gameState !== 'PLAYING' || state.phase !== 'HUNT') return;
+            showOmenBanner(omen);
+            audio.playHorn?.();
+            screenFlash('#fb923c', 0.1);
+        }, 2400);
+    }
     audio.setMood('hunt');
     audio.setIntensity(Math.min(1, (hour - 1) / (NIGHT.hours - 1)));
     if (hour > 1) audio.playWaveStart((hour - 1) / (NIGHT.hours - 1));     // a primeira onda já tem o som de início de partida

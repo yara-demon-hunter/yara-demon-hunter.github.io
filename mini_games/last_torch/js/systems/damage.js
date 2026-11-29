@@ -59,7 +59,18 @@ export function dealDamage(e, amount, o = {}) {
 
     // Defesa do chefe (BOSS_STATS em data_model/bosses.js): magia (número azul e fogo da tocha) usa a defesa mágica; o resto (lâmina, adaga, sombras) a física
     const defense = e.isBoss ? ((o.style === 'spell' || o.torchFire) ? e.magicDefense : e.physicalDefense) ?? 0 : 0;
-    const dmg = dmgRaw * (1 - Math.min(0.9, defense));
+    let dmg = dmgRaw * (1 - Math.min(0.9, defense)) * (e.elite?.armor ? 1 - e.elite.armor : 1);       // Fortified: reduz o dano
+
+    // Shielded: o escudo gasta o dano primeiro; sobra passa para a vida
+    if (e.shieldHp > 0) {
+        e.shieldIdle = 0;
+        const absorbed = Math.min(e.shieldHp, dmg);
+        e.shieldHp -= absorbed;
+        dmg -= absorbed;
+        if (e.shieldHp <= 0) createExplosion(e.x, e.y, '#93c5fd', 10);
+    }
+    // Thorned: parte do golpe de perto volta contra o herói (js/systems/enemies.js aplica)
+    if (e.elite?.thorns && !o.quiet && Math.hypot(player.x - e.x, player.y - e.y) < 130) e.thornsPending = (e.thornsPending ?? 0) + dmgRaw * e.elite.thorns;
 
     e.hp -= dmg;
     e.lastHitNature = state.dmgSource === 'nature';           // o último golpe veio de uma skill do Nature Path? (Thorn Burst: quem morre assim vira Caquito)
@@ -86,7 +97,7 @@ export function dealDamage(e, amount, o = {}) {
         shakeScreen(boss ? 6 : 3);
         onCritical(e);
     }
-    if (e === state.currentBoss) syncBossBar();
+    if (e === state.currentBoss || e === state.miniboss) syncBossBar();
     return dmg;
 }
 

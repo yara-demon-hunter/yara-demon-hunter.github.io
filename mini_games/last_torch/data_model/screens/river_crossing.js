@@ -5,6 +5,7 @@
 //   monsters: { type, from, weight }  from = a partir de qual onda DA TELA (1 a 3) o monstro entra (padrão 1; Treant/Golem/Bone Colossus: 3);
 //             weight = chance (padrão: o spawnWeight do monstro). Esta lista é a das zonas verdes de hoje: serve de reserva (tela sem zonas com tipos) e para preparar os sprites da tela.
 //   elites:   tipos que podem virar elite aqui (só os que existem nas zonas)
+//   minibosses: tipos que podem virar miniboss aqui (a 1ª onda da tela; data_model/elites.js > MINIBOSS)
 //   hordes:   tipos das hordas quando a sorteada não pertence à tela
 export const SCREEN = {
     id: 'river_crossing_2',
@@ -18,6 +19,7 @@ export const SCREEN = {
         { type: 'WITCH', from: 1 },
         { type: 'WRAITH', from: 1 }
     ],
-    elites: ['DROWNED', 'RIVER_EEL'],
+    elites: ['DROWNED', 'RIVER_EEL', 'WITCH', 'WRAITH', 'VAMPIRE', 'SHADOW_WOLF'],
+    minibosses: ['VAMPIRE', 'WITCH', 'WRAITH', 'DROWNED'],
     hordes: ['DROWNED', 'BAT']
 };

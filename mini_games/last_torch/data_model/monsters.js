@@ -166,7 +166,7 @@ export const MONSTER_MODELS = {
         radius: 12,
         color: '#a5f3fc',
         damage: 22,
-        lunge: { cooldownSeconds: 2.6, aimSeconds: 0.3, seconds: 0.5, speed: 640, triggerDistance: 360 },
+        lunge: { cooldownSeconds: 2.6, aimSeconds: 0.3, seconds: 0.4, speed: 640, triggerDistance: 360 },      // 29/11/2026: dash 20% mais curto (0,5 s -> 0,4 s: 320 -> 256 de alcance)
         initialShootCooldownSeconds: 2,
         shootCooldownSeconds: 2,
         scoreReward: 35,
@@ -368,7 +368,7 @@ Object.assign(MONSTER_MODELS, {
         radius: 11,
         color: '#38bdf8',
         damage: 14,
-        lunge: { cooldownSeconds: 3, aimSeconds: 0.3, seconds: 0.45, speed: 520, triggerDistance: 280 },
+        lunge: { cooldownSeconds: 3, aimSeconds: 0.3, seconds: 0.36, speed: 520, triggerDistance: 280 },      // 29/11/2026: dash 20% mais curto (0,45 s -> 0,36 s: 234 -> 187 de alcance)
         initialShootCooldownSeconds: 2,
         shootCooldownSeconds: 2,
         scoreReward: 26,
