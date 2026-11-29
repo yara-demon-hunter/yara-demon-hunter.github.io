@@ -1,9 +1,9 @@
 // --- EVENTOS DE ONDA (valores em data_model/wave_events.js) ---
 // A 2ª onda de cada tela sorteia um evento que muda a regra da caçada (Goblin do Baú que dá blink, ataque pelo flanco, escuridão).
 // Nada aqui desenha por quadro: a escuridão reutiliza o que já existe (bossFx 'dark').
-import { effectiveTurn, screenIndexOf, waveInScreen } from '../../data_model/campaign.js';
+import { effectiveTurn, waveInScreen } from '../../data_model/campaign.js';
 import { getTurnDifficulty, waveProgress } from '../../data_model/difficulty.js';
-import { FIRST_SCREEN_EVENT, WAVE_EVENTS } from '../../data_model/wave_events.js';
+import { GOBLIN_WAVE_IN_SCREEN, RECURRING_EVENTS, WAVE_EVENTS } from '../../data_model/wave_events.js';
 import { screenOf } from '../../data_model/screens/index.js';
 import { audio, player, state } from '../core/state.js';
 import { showBanner, showToast } from '../ui/banner.js';
@@ -17,33 +17,38 @@ import { addMonster, spawnSpotFor } from './spawner.js';
 import { spawnDefOf } from '../../library/monsters/25d/spawn.js';
 import { zoneMonsterTypes } from './spawn_zones.js';
 
-const KEYS = Object.keys(WAVE_EVENTS);
-
-// Chamado ao começar cada hora (night.js, startHour): devolve o evento da onda ou null
+// Chamado ao começar cada hora (night.js, startHour): o evento principal da onda (o Goblin, na 2ª onda de cada tela) ou null
 export function rollWaveEvent(hour, random = Math.random) {
-    if (waveInScreen(hour) !== 2 || state.hourPlan?.boss) return null;       // só a onda do meio; onda com chefe (a 17, no Castle) não tem evento
-    let key;
-    if (screenIndexOf(hour) === 0) key = FIRST_SCREEN_EVENT;
-    else {
-        const pool = KEYS.filter(k => k !== state.lastWaveEvent);
-        key = pool[Math.floor(random() * pool.length)];
+    if (waveInScreen(hour) !== GOBLIN_WAVE_IN_SCREEN || state.hourPlan?.boss) return null;       // onda com chefe não tem o Goblin
+    state.lastWaveEvent = 'goblin';
+    return { key: 'goblin', started: false, timer: 0, goblin: null };
+}
+
+// Eventos que se repetem em TODA onda (Flank 1x, The light fails 2x), cada um num momento sorteado da onda
+export function rollRecurringEvents(random = Math.random) {
+    const list = [];
+    for (const [key, cfg] of Object.entries(RECURRING_EVENTS)) {
+        for (const [from, to] of cfg.windows) list.push({ key, at: from + random() * (to - from), started: false, timer: 0, goblin: null });
     }
-    state.lastWaveEvent = key;
-    return { key, started: false, timer: 0, goblin: null };
+    return list;
 }
 
 export function updateWaveEvents(dt) {
-    const ev = state.hourPlan?.event;
-    if (!ev || state.phase !== 'HUNT') return;
-    const def = WAVE_EVENTS[ev.key];
+    if (state.phase !== 'HUNT') return;
+    const plan = state.hourPlan;
     const progress = waveProgress(state.scoreTurn, state.targetScore, state.waveTime);
-    if (ev.goblin) updateGoblin(ev, def, dt);
-    if (state.lastStand || state.bossSlain || state.currentBoss || state.bossPending > 0) {
-        if (ev.goblin) endGoblin(ev, false);
-        return;
-    }
-    if (!ev.started) {
-        if (progress < def.at) return;
+    const closing = state.lastStand || state.bossSlain || state.currentBoss || state.bossPending > 0;
+    for (const ev of [plan?.event, ...(plan?.recurring ?? [])]) {
+        if (!ev) continue;
+        const def = WAVE_EVENTS[ev.key];
+        if (ev.goblin) updateGoblin(ev, def, dt);
+        if (closing) {
+            if (ev.goblin) endGoblin(ev, false);
+            continue;
+        }
+        if (ev.started) continue;
+        if (progress < (ev.at ?? def.at)) continue;
+        if (ev.key === 'dark' && state.bossFx) continue;        // espera a escuridão (ou outro efeito de chefe) em curso acabar
         ev.started = true;
         START[ev.key](ev, def);
     }

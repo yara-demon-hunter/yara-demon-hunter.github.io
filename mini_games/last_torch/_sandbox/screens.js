@@ -225,6 +225,7 @@ export function mountScreens(host, { hidePanel, showPanel }) {
     // Eventos de onda: começa a onda escolhida e dispara o evento na hora (o progresso da onda é posto no ponto em que ele começa)
     const startEvent = (key) => {
         startHour();
+        state.hourPlan.recurring = [];
         state.hourPlan.event = { key, started: false, timer: 0, goblin: null };
         state.waveTime = 70 * WAVE_EVENTS[key].at + 2;
         state.scoreTurn = state.targetScore * (WAVE_EVENTS[key].at + 0.03);

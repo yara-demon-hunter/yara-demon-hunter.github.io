@@ -267,6 +267,7 @@ export const BOSS_MODELS = {
             { at: 0.6, label: 'OOZING RAGE', patterns: ['claws', 'bubbles', 'summon', 'goo', 'frenzy', 'claws'] },
             { at: 0.3, label: 'THE BOG RISES', patterns: ['claws', 'summon', 'bubbles', 'frenzy', 'goo', 'summon', 'claws', 'frenzy'] }
         ],
+        darknessStrength: 1,                                              // escuridão: 1 = a mais escura (opacidade 0.88, a mesma do The Long Night e do The light fails)
         summonType: 'BOG_SLIME', summonCount: 3,                          // invocação: o que chama e quantos de uma vez
         clawRange: 340, clawGap: 44, clawWidth: 26, clawDelay: 0.85,       // garras: comprimento e distância dos riscos, largura de cada um, aviso (s)
         bubbleCount: 4, bubbleLife: 4.2, bubbleSpeed: 95, bubbleBurstRadius: 64,   // bolhas: quantas, vida (s), velocidade e raio do estouro
@@ -325,6 +326,7 @@ export const BOSS_MODELS = {
         slamDelaySeconds: 0.95,
         slamDamageMultiplier: 0.9,
         slamTorchDamage: 9,
+        darknessStrength: 1,                                              // escuridão: 1 = a mais escura (opacidade 0.88, a mesma do The Long Night e do The light fails)
         summonType: 'ZOMBIE',
         summonCount: 4,
         projectileSpeed: 175,
@@ -526,8 +528,8 @@ const VARIATION_MOVES = {
     BRUTOS: ['anchor'],
     BLOOD_COUNTESS: ['bloodfog', 'mirror'],
     RIVER_SPIRIT: [],
-    SLIZORK: [],
-    GRAVE_KING: [],
+    SLIZORK: ['darkness'],         // 29/11/2026: Slizork e Grave King também apagam a luz da tocha (força em darknessStrength, no modelo)
+    GRAVE_KING: ['darkness'],
     LONG_NIGHT: ['darkness'],
     DEMON_HUNTER: ['mirror'],               // 'holyground' (Chão Sagrado) saiu das listas; o código continua em boss_ai.js
     DEMON_HUNTER_FINAL: ['mirror'],

@@ -274,8 +274,8 @@ const ACTIONS = {
         audio.playBossAttack();
     },
     // Escuridão (Long Night): 4 s com a luz da tocha encolhida. Fique perto dela. Não causa dano
-    darkness(e) {
-        state.bossFx = { kind: 'dark', boss: e, age: 0, seconds: 4 };
+    darkness(e, model) {
+        state.bossFx = { kind: 'dark', boss: e, age: 0, seconds: 4, strength: model?.darknessStrength };
         audio.playBossAttack();
     },
     // Chão Sagrado (Demon Hunter): um círculo verde no chão por 5 s. Cura o boss se ele ficar dentro e fere o herói que entra

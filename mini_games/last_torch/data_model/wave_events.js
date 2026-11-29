@@ -25,9 +25,16 @@ export const WAVE_EVENTS = {
     },
     dark: {
         name: 'THE LIGHT FAILS', sub: 'Stay in the torchlight', at: 0.4,
-        seconds: 14, strength: 0.8, innerRadius: 90, outerRadius: 260
+        seconds: 14, strength: 1,   /* 1 = opacidade 0.88 (a mesma dos chefes) */ innerRadius: 90, outerRadius: 260
     }
 };
 
-// Primeira tela: sempre o Goblin do Baú
-export const FIRST_SCREEN_EVENT = 'goblin';
+// QUANDO CADA EVENTO ACONTECE (js/systems/wave_events.js)
+//   O Goblin do Baú: sempre na 2ª onda de TODA tela (ondas 2, 5, 8, 11, 14...), no `at` dele.
+//   Os outros dois valem para TODA onda e sorteiam o momento: `windows` = faixas da onda (fração 0 a 1) e uma ocorrência cai em cada faixa.
+//   Flank: 1 por onda. The light fails: 2 por onda (uma em cada metade, para nunca se sobreporem: ela dura `seconds`).
+export const GOBLIN_WAVE_IN_SCREEN = 2;
+export const RECURRING_EVENTS = {
+    flank: { windows: [[0.15, 0.85]] },
+    dark: { windows: [[0.1, 0.45], [0.55, 0.9]] }
+};
