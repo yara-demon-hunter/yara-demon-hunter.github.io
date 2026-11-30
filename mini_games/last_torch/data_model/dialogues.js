@@ -232,6 +232,54 @@ export const DUEL_DIALOGUES = {
     }
 };
 
+// --- ABERTURA DA NOITE (29/11/2026) ---
+// Uma troca rápida, só de duas falas, quando uma noite NOVA começa (não ao continuar nem no treino): o rival solta os monstros e o herói responde; depois a caçada começa.
+// Chave: o rival de quem joga (RIVAL_OF em bosses.js); byHero: a abertura própria de cada herói, sem ela vale a default. Qualquer toque, clique, Espaço ou Enter passa as falas.
+export const OPENING_DIALOGUES = {
+    AZAEL: {
+        default: [
+            { who: 'rival', text: 'The last torch of the forest... Go, my children. Snuff it out.' },
+            { who: 'hero', text: 'Stop hiding behind your monsters, Azael.' }
+        ],
+        // Cada herói chega com a própria voz (chave = model de data_model/heroes.js). Curtas: o rival muda um pouco e o herói responde à altura dele
+        byHero: {
+            ninja: [
+                { who: 'rival', text: 'A shadow guards the torch? Go, my children. Snuff them both.' },
+                { who: 'hero', text: 'The dark is my home, Azael. Send more.' }
+            ],
+            rowan: [
+                { who: 'rival', text: 'A druid and his little forest. Go, my children. Burn it down.' },
+                { who: 'hero', text: 'The forest does not burn so easily.' }
+            ],
+            avgustino: [
+                { who: 'rival', text: 'A priest and a candle. Go, my children. Silence his prayer.' },
+                { who: 'hero', text: 'Send them. I will pray for each one.' }
+            ],
+            gudran: [
+                { who: 'rival', text: 'An old king and his little fire. Go, my children. Bury him.' },
+                { who: 'hero', text: 'I have buried bigger armies, boy.' }
+            ],
+            brutos: [
+                { who: 'rival', text: 'A captain and a torch. Go, my children. Break them both.' },
+                { who: 'hero', text: 'Walls do not break easy, Azael.' }
+            ]
+        }
+    },
+    // Jogando de Azael, o rival é o Demon Hunter
+    DEMON_HUNTER: {
+        default: [
+            { who: 'rival', text: 'The dark is waking, demon. Whatever you are, it hunts you too.' },
+            { who: 'hero', text: 'Let it come.' }
+        ]
+    }
+};
+
+// A abertura de quem joga com o herói `model` (a dele, ou a padrão do rival)
+export function openingScript(rival, model) {
+    const set = OPENING_DIALOGUES[rival];
+    return set?.byHero?.[model] ?? set?.default;
+}
+
 // Segundos por letra no efeito de máquina de escrever
 export const DIALOGUE_TYPE_SECONDS = 0.01;
 

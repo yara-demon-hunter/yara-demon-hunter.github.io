@@ -10,7 +10,7 @@ import { ALTAR, ALTAR_KEYS, affordableCount, altarCost, altarLevel, altarStartPo
 import { save, persist } from '../core/save.js';
 import { clearRun, loadRun, runPlace, saveRun, syncRunAccounting } from '../core/run_save.js';
 import { HEROES } from '../../data_model/heroes.js';
-import { OMENS } from '../../data_model/night.js';
+import { NIGHT, OMENS } from '../../data_model/night.js';
 import { openCamp } from './camp.js';
 import { resetFieldForNewTurn } from '../systems/spawner.js';
 import { preparePhoenix } from '../render/phoenix.js';
@@ -29,7 +29,9 @@ import { resetDruid } from '../systems/druid.js';
 import { resetConversion } from '../systems/conversion.js';
 import { resetArcane } from '../systems/arcane.js';
 import { getHero, mod, refreshModifiers } from '../systems/modifiers.js';
-import { enterScreenForTurn, startHour } from '../systems/night.js';
+import { enterScreenForTurn, openingHold, showFirstWaveBanner, startHour } from '../systems/night.js';
+import { spawnOpening } from '../systems/spawner.js';
+import { render } from '../render/renderer.js';
 import { mountDemoBadge } from '../platform/demo.js';
 import { platform } from '../platform/platform.js';
 import { getMaxPlayerHp } from '../systems/stats.js';
@@ -37,7 +39,8 @@ import { resetTorch } from '../systems/torch.js';
 import { prepareCore } from '../render/arena.js';
 import { getSceneryId, prepareScenery } from '../render/scenery.js';
 import { ensureMonsterSprites, scheduleMonsterSprites, warmSceneryMonsters } from '../render/monster_sprites.js';
-import { showToast } from './banner.js';
+import { showBanner, showToast } from './banner.js';
+import { playOpening } from './dialogue.js';
 import { resetSkills } from '../systems/skills.js';
 import { hideTreeHand, startHints } from './hints.js';
 import { heroOffer, isOwned, renderHeroPicker } from './heroes.js';
@@ -60,6 +63,7 @@ export function paintHeroPortrait(node, hero) {
 
 // --- INÍCIO DE PARTIDA ---
 export function startGame(keepSavedRun = false) {
+    if (keepSavedRun) openingHold.on = false;      // continuar uma noite nunca passa pela abertura
     platform.gameplayStart();
     if (!keepSavedRun) clearRun();          // outra partida com este herói: o registro de CONTINUAR dele não vale mais (o CONTINUE passa true)
     audio.init();
@@ -191,7 +195,23 @@ export function startGame(keepSavedRun = false) {
     // A partida já nasce guardada (onda 1): sair no meio da primeira onda também deixa um CONTINUE
     if (!keepSavedRun) saveRun('hunt');
     updateHUD();
-    startHints();
+    if (!openingHold.on) startHints();           // na abertura da noite, as dicas começam quando a conversa acaba (startNight)
+}
+
+// Noite NOVA (botão PLAY, HUNT AGAIN, primeira visita): a partida nasce e, antes da caçada, o rival e o herói trocam duas falas (data_model/dialogues.js > OPENING_DIALOGUES).
+// Os monstros da abertura ficam parados nascendo até a conversa acabar; aí a faixa da onda 1 aparece e a caçada começa. Continuar uma noite e o sandbox chamam startGame direto
+export function startNight() {
+    openingHold.on = true;
+    startGame();
+    render();                                     // o cenário, a tocha e o herói já desenhados atrás da conversa (com o jogo parado nada redesenha)
+    playOpening(() => {
+        openingHold.on = false;
+        if (state.gameState !== 'PLAYING') return;
+        spawnOpening();                           // agora os monstros começam a nascer
+        showFirstWaveBanner();
+        startHints();                             // e entra a dica do mouse
+        updateHUD();                              // o HUD só se redesenha quando algo muda: sem isto a mãozinha das skills esperava o primeiro abate para aparecer
+    });
 }
 
 // --- CONTINUAR ---
@@ -690,7 +710,7 @@ export function setupScreens() {
 // Primeira visita: a caçada começa sozinha. O navegador só libera o som depois de um toque, clique ou tecla,
 // então o som liga no primeiro gesto do jogador.
 function startFirstVisit() {
-    startGame();
+    startNight();
     const unlockAudio = () => {
         audio.init();
         ['pointerdown', 'keydown'].forEach(type => window.removeEventListener(type, unlockAudio, true));

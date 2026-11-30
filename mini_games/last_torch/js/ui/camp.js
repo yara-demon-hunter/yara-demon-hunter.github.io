@@ -1,4 +1,5 @@
 import { hideTreeHand } from './hints.js';
+import { openMapView } from './map_screen.js';
 import { clearBattleEffects } from '../systems/spawner.js';
 import { CAMP } from '../../data_model/passives.js';
 import { BOSS_MODELS, chooseBossType, isBossTurn } from '../../data_model/bosses.js';
@@ -162,6 +163,20 @@ export function openCamp(resumed = false, doneStars = null) {
     audio.setMood('camp');
     reportProgress();
     saveRun('camp');
+    // Primeiro acampamento de quem nunca viu o mapa (fim da onda 1): o jogo o abre sozinho, "você está aqui", para mostrar o caminho até o castelo. Fecha com um toque
+    if (!resumed && state.turn === 2 && !save.seenMapIntro) openMapWhenFree(900, 20000);
+}
+
+// Abre o mapa quando nada mais está na frente (o prêmio de herói liberado, a árvore de skills): espera em passos curtos, até `giveUp` ms, e desiste se o jogador já saiu do acampamento
+function openMapWhenFree(delay, giveUp) {
+    const started = performance.now();
+    const tryOpen = () => {
+        if (state.gameState !== 'CAMP' || save.seenMapIntro || performance.now() - started > giveUp) return;
+        const busy = document.querySelector('.hero-unlock') || !document.getElementById('shopScreen').classList.contains('hidden');
+        if (busy) { setTimeout(tryOpen, 500); return; }
+        openMapView();
+    };
+    setTimeout(tryOpen, delay);
 }
 
 export function buyFuel() {

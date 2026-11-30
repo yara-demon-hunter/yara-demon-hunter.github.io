@@ -7,7 +7,7 @@ import { inPortal, enterFullscreen, showIosHint } from './orientation.js';
 import { choosePick, isPicking, setupQuickPick } from './quick_pick.js';
 import { closeSanctuary, openRanks, openSanctuary, setSanctuaryTab } from './sanctuary.js';
 import { closeAltar, openAltar, setupAltar } from './altar.js';
-import { changeDarkness, quitToMenu, returnToMenu, shareResult, startGame, continueRun } from './screens.js';
+import { changeDarkness, quitToMenu, returnToMenu, shareResult, startNight, continueRun } from './screens.js';
 import { openSettings, toggleSetting } from './settings.js';
 import { setupTouchLayout } from './touch_layout.js';
 import { openStatus, resumeGame, setStatusTab, showBuildNote } from './status.js';
@@ -33,13 +33,13 @@ export function setupButtons() {
     // Também ao voltar da pausa, caso o jogador tenha saído da tela cheia.
     const start = () => {
         enterFullscreen();
-        startGame();
+        startNight();
     };
     // HUNT AGAIN (depois de uma noite): o anúncio do portal entra aqui, por ação do jogador e respeitando o intervalo mínimo
     const startAfterNight = async () => {
         enterFullscreen();
         if (state.gameState === 'GAMEOVER') await platform.showInterstitial();
-        startGame();
+        startNight();
     };
     const resume = () => {
         enterFullscreen();

@@ -166,6 +166,12 @@
 .dlg-intro.is-open .dlg-rival { transform: scale(0.94); opacity: 0.9; transition-duration: 0.5s; }
 .dlg-intro.is-open[data-who='rival'] .dlg-rival { transform: scale(1); opacity: 1; }
 
+/* Abertura da noite: o herói e a tocha aparecem atrás da conversa (só escurece embaixo, onde ficam os retratos e a fala) */
+.dlg-opening {
+    background: linear-gradient(to top, rgba(2, 4, 8, 0.82) 0%, rgba(2, 4, 8, 0.4) 32%, rgba(2, 4, 8, 0) 62%);
+}
+.dlg-opening::before { box-shadow: inset 0 0 70px rgba(220, 38, 38, 0.3); }
+
 @media (prefers-reduced-motion: reduce) {
     .dlg-bar, .dlg-intro .dlg-rival { transition: none; }
     .dlg-intro::before { animation: none; }

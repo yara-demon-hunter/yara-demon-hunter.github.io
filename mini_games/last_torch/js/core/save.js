@@ -26,6 +26,7 @@ function createSave() {
         // quickPickChosen: o jogador já ligou ou desligou a escolha ao subir de nível em Settings; sem isso vale o padrão (data_model/start.js)
         settings: { muted: false, music: true, sfx: true, shake: true, numbers: true, moveKeys: false, autoShoot: true, quickPick: START.quickPickDefault, quickPickChosen: false, touch: { scale: 1, positions: {} } },
         seenTutorial: false,
+        seenMapIntro: false,        // o jogador já viu o mapa (abriu por conta própria ou o jogo o abriu no 1º acampamento)
         seenTreeHint: false,
         embers: 0,                  // Brasas: a moeda que fica entre as noites (data_model/embers.js)
         altar: {},                  // melhorias permanentes compradas no Altar: chave -> nível

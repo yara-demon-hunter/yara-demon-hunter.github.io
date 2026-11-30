@@ -83,13 +83,37 @@ function showMouseHint() {
     };
 }
 
+// --- ÍCONE DO MAPA (primeira vez) ---
+// Quem entra direto no jogo não sabe que há um mapa (6 terras, um guardião em cada). Nos primeiros segundos da PRIMEIRA noite do jogador o ícone do mapa pulsa e
+// uma dica diz o que ele é; some quando o jogador abre o mapa ou depois de alguns segundos. Não bloqueia nada. O jogo também abre o mapa sozinho no 1º acampamento (js/ui/camp.js)
+const MAP_NUDGE = { at: 4, seconds: 14 };
+export function clearMapNudge() {
+    document.getElementById('btnMap')?.classList.remove('is-nudge');
+}
+
+export function markMapSeen() {
+    clearMapNudge();
+    if (save.seenMapIntro) return;
+    save.seenMapIntro = true;
+    persist();
+}
+
 export function startHints() {
+    clearMapNudge();
     showMouseHint();
     timers.forEach(clearTimeout);
     timers = [];
     warmthShownThisRun = false;
     treeOpenedThisRun = false;
     timers.push(setTimeout(warmthHint, 25000));
+    if (!save.seenMapIntro) {
+        timers.push(setTimeout(() => {
+            if (state.gameState !== 'PLAYING' || state.turn !== 1) return;
+            document.getElementById('btnMap')?.classList.add('is-nudge');
+            showToast('', 'The road to the castle', 'Tap the map: six lands, one guardian in each');
+        }, MAP_NUDGE.at * 1000));
+        timers.push(setTimeout(clearMapNudge, MAP_NUDGE.seconds * 1000));
+    }
     if (save.seenTutorial) return;
     HINTS.filter(hint => touch() || !hint.touchOnly).forEach(hint => {
         timers.push(setTimeout(() => {

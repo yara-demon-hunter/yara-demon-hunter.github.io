@@ -1,5 +1,5 @@
 import { getTurnDifficulty, waveProgress } from '../../data_model/difficulty.js';
-import { BOSS_MODELS, hasDuel } from '../../data_model/bosses.js';
+import { BOSS_MODELS, RIVAL_OF, hasDuel } from '../../data_model/bosses.js';
 import { NIGHT, getHourName, rollOmen } from '../../data_model/night.js';
 import { save, persist } from '../core/save.js';
 import { audio, player, state } from '../core/state.js';
@@ -10,7 +10,7 @@ import { updateHUD } from '../ui/hud.js';
 import { triggerGameOver } from '../ui/screens.js';
 import { addGibs, addShockwave, createExplosion, hitStop, screenFlash, shakeScreen, slowMotion, zoomPunch } from './effects.js';
 import { purgeEnemy } from './enemies.js';
-import { refreshModifiers } from './modifiers.js';
+import { getHero, refreshModifiers } from './modifiers.js';
 import { collectAllPickups } from './pickups.js';
 import { collectAllGold } from './gold.js';
 import { bumpStat } from './sanctuary.js';
@@ -19,7 +19,7 @@ import { resetFury } from './fury.js';
 import { clearSkillEffects } from './skills.js';
 import { clearNatureSkills } from './skills_nature.js';
 import { hasBossDeath, hasBossIntro, playBossDeath, playBossIntro, playDuelDialogue, whenHunting } from '../ui/dialogue.js';
-import { CAMPAIGN_RUNTIME, screenIndexOf, screenOfTurn, startsNewScreen } from '../../data_model/campaign.js';
+import { CAMPAIGN, CAMPAIGN_RUNTIME, screenIndexOf, screenOfTurn, startsNewScreen } from '../../data_model/campaign.js';
 import { showMapTransition } from '../ui/map_screen.js';
 import { getSceneryId, prepareScenery, setScenery } from '../render/scenery.js';
 import { warmSceneryMonsters } from '../render/monster_sprites.js';
@@ -46,6 +46,17 @@ export function enterScreenForTurn(turn) {
     setScenery(screen.id);
     prepareScenery();
     warmSceneryMonsters(screen.id);                // os monstros dessa tela já ficam prontos (sem travar quando o primeiro nascer)
+}
+
+// Abertura da noite (js/ui/screens.js > startNight): enquanto a conversa roda, a onda 1 já está montada mas SEM monstros nem faixa; quando ela acaba, startNight solta os monstros e mostra a faixa
+export const openingHold = { on: false };
+
+// Faixa da onda 1: o objetivo, o capítulo (a tela do mapa) e quem espera no fim dela, para o jogador saber desde o começo que há um caminho e um guardião
+export function showFirstWaveBanner() {
+    const screens = CAMPAIGN.screens;
+    const rival = BOSS_MODELS[RIVAL_OF[getHero().model] ?? RIVAL_OF.hunter]?.name;
+    const sub = `Chapter 1 of ${screens.length} · ${screens[0].name}${rival ? ` · ${rival} awaits at the end` : ''}`;
+    showBanner(`WAVE 1 OF ${NIGHT.hours}`, 'PROTECT THE TORCH', sub, 'hour');
 }
 
 export function startHour() {
@@ -76,9 +87,9 @@ export function startHour() {
     // Hora de boss também começa com a onda normal: o boss só chega quando a cota fecha (callBoss)
     const plan = state.hourPlan;
     const bossNote = plan.boss ? `☠️ ${BOSS_MODELS[plan.boss].name} awaits at the end` : '';
-    spawnOpening();
+    if (!openingHold.on) spawnOpening();
     // A primeira faixa da noite diz o objetivo; as outras, a hora e o presságio (ou o boss que espera no fim)
-    if (hour === 1) showBanner(`WAVE 1 OF ${NIGHT.hours}`, 'PROTECT THE TORCH', bossNote || 'Survive until dawn', 'hour');
+    if (hour === 1) { if (!openingHold.on) showFirstWaveBanner(); }
     else showBanner(`WAVE ${hour} OF ${NIGHT.hours}`, getHourName(hour).toUpperCase(), bossNote || (state.omen ? state.omen.name : ''), 'hour');
     // Presságio: etiqueta fixa durante a onda e, logo depois da faixa da onda, uma faixa grande só dele (com som e clarão)
     showOmenChip(state.omen);

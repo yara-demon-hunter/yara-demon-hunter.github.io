@@ -1,3 +1,4 @@
+import { markMapSeen } from './hints.js';
 import { CAMPAIGN } from '../../data_model/campaign.js';
 import { MAP_LAYOUT } from '../../data_model/map_layout.js';
 import { HEROES } from '../../data_model/heroes.js';
@@ -375,6 +376,7 @@ export function openMapView() {
     const from = state.gameState;
     if (from !== 'PLAYING' && from !== 'CAMP') return;
     if (!screen().classList.contains('hidden')) return;
+    markMapSeen();                  // o jogador conhece o mapa: o ícone para de pulsar e o jogo não o abre sozinho no acampamento
     // No acampamento, o herói está na tela da onda que acabou; mas se essa foi a última da tela, ele já chegou na tela nova (o mapa andou até lá antes do acampamento)
     const wave = from === 'CAMP' ? (startsNewScreen(state.turn) ? state.turn : Math.max(1, state.turn - 1)) : state.turn;
     if (from === 'PLAYING') {

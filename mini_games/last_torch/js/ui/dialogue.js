@@ -1,4 +1,4 @@
-import { BOSS_DEATHS, BOSS_INTROS, DIALOGUE_TYPE_SECONDS, DUEL_DIALOGUES } from '../../data_model/dialogues.js';
+import { BOSS_DEATHS, BOSS_INTROS, DIALOGUE_TYPE_SECONDS, DUEL_DIALOGUES, openingScript } from '../../data_model/dialogues.js';
 import { BOSS_MODELS, BOSS_SPAWNING, RIVAL_OF, chooseBossType } from '../../data_model/bosses.js';
 import { HEROES } from '../../data_model/heroes.js';
 import { releaseTouchControls } from '../core/input.js';
@@ -144,6 +144,13 @@ export function playDuelDialogue(bossType, moment, onDone) {
     play(script, key, false, onDone);
 }
 
+// Abertura da noite: o rival solta os monstros, o herói responde (OPENING_DIALOGUES). Sem falas, segue direto.
+export function playOpening(onDone) {
+    const rival = RIVAL_OF[getHero().model] ?? RIVAL_OF.hunter;
+    play(openingScript(rival, getHero().model), rival, true, onDone);
+    document.getElementById('dialogue')?.classList.add('dlg-opening');          // fundo mais leve: o herói e a tocha ficam visíveis atrás da conversa
+}
+
 // Apresentação de um boss que não é o rival: o próprio chefe fala (data_model/boss_dialogues.js); na onda 17 o rival solta The Long Night. Sem falas, segue direto.
 // As falas de cada herói (byHero) valem primeiro; sem elas, as do rival para todos
 function introScript(rival, bossType, heroModel = getHero().model, table = BOSS_INTROS) {
@@ -204,6 +211,7 @@ export function listDialogueScenes(heroKey) {
     const duel = duelSet?.byHero?.[model] ?? duelSet;
     const scenes = [];
     const add = (label, script, intro, boss) => script && scenes.push({ label, script, rivalType, intro, arriving: boss ? { name: BOSS_MODELS[boss].name, portraitImage: BOSS_MODELS[boss].portraitImage } : null });
+    add('Wave 1 · The night opens (monsters sent)', openingScript(rivalType, model), true);       // a abertura da noite (playOpening)
     add(`Wave 3 · ${BOSS_MODELS[rivalType].name} appears`, duel?.first?.before, false);
     add(`Wave 3 · ${BOSS_MODELS[rivalType].name} falls`, duel?.first?.after, false);
     // Provocações antes dos outros chefes, na ordem das ondas
