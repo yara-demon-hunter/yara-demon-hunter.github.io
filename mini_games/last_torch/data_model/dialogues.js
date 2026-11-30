@@ -1,5 +1,6 @@
 // --- DIÁLOGOS DOS DUELOS E DAS PROVOCAÇÕES ---
-// Curtos e diretos: cada cena tem 3 falas, e a última deixa no ar que a PRÓXIMA tela será impossível (para o jogador querer ir ver).
+// 29/11/2026: mais ricos e emocionais (tom de Cavaleiros do Zodíaco): o Azael tem um motivo, o herói responde com o credo dele, e o fim do duelo aponta para o próximo guardião.
+// Cada cena tem de 3 a 7 falas; a última do 1º duelo deixa no ar que a PRÓXIMA tela será impossível (para o jogador querer ir ver).
 // A história: o Demon Hunter quer parar o Azael. Azael, que não mede as palavras, foge para o castelo e faz de tudo para atrapalhar o caminho.
 // DUEL_DIALOGUES (js/ui/dialogue.js): o duelo com o rival, quando ele surge (before) e quando ele cai (after). first: onda 3; final: revanche, onda 18.
 // Chave: o rival. byHero: falas próprias de um herói (chave = model de data_model/heroes.js); sem ele, valem as de cima.
@@ -12,25 +13,34 @@ export const DUEL_DIALOGUES = {
             before: [
                 { who: 'rival', text: 'A hunter. Come to die in my forest?' },
                 { who: 'hero', text: 'Your days of evil are over, Azael.' },
-                { who: 'rival', text: 'Over? I am only beginning!' }
+                { who: 'rival', text: 'Evil is only a word the winners chose.' },
+                { who: 'hero', text: 'Injustice never becomes justice, Azael. Not by any name.' },
+                { who: 'rival', text: 'Over? I am only beginning! Every road to my castle has a guardian who will not let you through!' }
             ],
             after: [
-                { who: 'rival', text: 'Curse you! Come to my castle... if you can reach it.' },
-                { who: 'hero', text: 'Run. I will find you.' },
+                { who: 'rival', text: 'Curse you... You fight like someone who has lost everything.' },
+                { who: 'hero', text: 'No. Like someone who still has something to protect.' },
+                { who: 'rival', text: 'Then protect it from the river! Come to my castle... if you can reach it.' },
+                { who: 'hero', text: 'Run, Azael. I will find you.' },
                 { who: 'rival', text: 'You will never cross that river alive!' }
             ]
         },
         final: {
             before: [
                 { who: 'rival', text: "The Long Night, undone... Useless beast." },
+                { who: 'rival', text: "My guardians, one by one, fallen. Not a single one held you." },
                 { who: 'rival', text: "A job well done is a job you do yourself." },
-                { who: 'hero', text: "No more running, Azael." },
+                { who: 'hero', text: "No more running, Azael. Every guardian you sent asked me why I fight. Now I ask you." },
+                { who: 'rival', text: "Because the dark never asks anything of me. It simply gives." },
+                { who: 'hero', text: "And in the end it takes everything." },
                 { who: 'rival', text: "Then come. Let me finish you myself!" }
             ],
             after: [
                 { who: 'rival', text: 'How... can a mere human beat me?' },
-                { who: 'hero', text: 'I fought for the light.' },
-                { who: 'rival', text: '...Then take your dawn.' }
+                { who: 'hero', text: 'I am not alone. Every light your guardians tried to put out is burning in me.' },
+                { who: 'rival', text: 'Even if my body is cut to pieces... I never saw the dawn, hunter. What does it look like?' },
+                { who: 'hero', text: 'Like this. Look.' },
+                { who: 'rival', text: '...Then take your dawn. Protect it for both of us.' }
             ]
         },
         byHero: {
@@ -39,6 +49,8 @@ export const DUEL_DIALOGUES = {
                     before: [
                         { who: 'rival', text: 'An old man with a stick? The dark will eat you!' },
                         { who: 'hero', text: 'I buried better demons than you, boy.' },
+                        { who: 'rival', text: 'Old kings die forgotten, old man. Who even remembers your name?' },
+                        { who: 'hero', text: 'The torch remembers. That is enough.' },
                         { who: 'rival', text: 'Then bleed like a king!' }
                     ],
                     after: [
@@ -57,6 +69,7 @@ export const DUEL_DIALOGUES = {
                     after: [
                         { who: 'rival', text: 'A king without a crown... and I cannot break you.' },
                         { who: 'hero', text: 'A crown is only metal.' },
+                        { who: 'hero', text: 'A flame is a promise, boy. Keep yours.' },
                         { who: 'rival', text: '...The night is yours, my lord.' }
                     ]
                 }
@@ -66,6 +79,8 @@ export const DUEL_DIALOGUES = {
                     before: [
                         { who: 'rival', text: 'A captain with an axe? Brave... or stupid.' },
                         { who: 'hero', text: 'Azael. Come closer.' },
+                        { who: 'rival', text: 'Walls fall, Captain. All of them.' },
+                        { who: 'hero', text: 'Not the ones I stand behind.' },
                         { who: 'rival', text: 'Gladly. I will carve you!' }
                     ],
                     after: [
@@ -84,6 +99,7 @@ export const DUEL_DIALOGUES = {
                     after: [
                         { who: 'rival', text: 'A wall that walks... How do I break you?' },
                         { who: 'hero', text: 'You do not.' },
+                        { who: 'hero', text: 'Rest. Even walls tire.' },
                         { who: 'rival', text: '...The night is yours, Captain.' }
                     ]
                 }
@@ -94,6 +110,8 @@ export const DUEL_DIALOGUES = {
                     before: [
                         { who: 'rival', text: 'A shadow with a sword. Who sent you?' },
                         { who: 'hero', text: 'No one. I came for the demon.' },
+                        { who: 'rival', text: 'You hide behind silence because you have nothing to say.' },
+                        { who: 'hero', text: 'Silence is what remains when everything has been said.' },
                         { who: 'rival', text: 'Then come and find me, little shadow!' }
                     ],
                     after: [
@@ -112,6 +130,7 @@ export const DUEL_DIALOGUES = {
                     after: [
                         { who: 'rival', text: 'Even the dark... fears you.' },
                         { who: 'hero', text: 'Silence is enough. Rest.' },
+                        { who: 'hero', text: 'Remember me. Quietly.' },
                         { who: 'rival', text: '...The night is yours, ninja.' }
                     ]
                 }
@@ -121,6 +140,8 @@ export const DUEL_DIALOGUES = {
                     before: [
                         { who: 'rival', text: 'A druid? Go home and water your flowers!' },
                         { who: 'hero', text: 'Azael. Leave the forest in peace.' },
+                        { who: 'rival', text: 'Roots rot, druid. Everything in this forest answers to me now.' },
+                        { who: 'hero', text: 'The forest is older than you. It will outlast you.' },
                         { who: 'rival', text: 'Peace is for the dead!' }
                     ],
                     after: [
@@ -139,6 +160,7 @@ export const DUEL_DIALOGUES = {
                     after: [
                         { who: 'rival', text: 'How does something so gentle keep winning?' },
                         { who: 'hero', text: 'Patience. Rest now.' },
+                        { who: 'hero', text: 'Even you will grow back, if you let the sun in.' },
                         { who: 'rival', text: '...The night is yours, druid.' }
                     ]
                 }
@@ -148,6 +170,8 @@ export const DUEL_DIALOGUES = {
                     before: [
                         { who: 'rival', text: 'A priest? Save your sermon for the grave!' },
                         { who: 'hero', text: 'I know what you are, Azael.' },
+                        { who: 'rival', text: 'Your God abandoned this forest long before I arrived.' },
+                        { who: 'hero', text: 'Then I will carry Him here myself.' },
                         { who: 'rival', text: 'Then pray, father!' }
                     ],
                     after: [
@@ -166,6 +190,7 @@ export const DUEL_DIALOGUES = {
                     after: [
                         { who: 'rival', text: 'I laughed at you... I was wrong.' },
                         { who: 'hero', text: 'I already paid the price.' },
+                        { who: 'hero', text: 'God forgives. It is only left for you to ask.' },
                         { who: 'rival', text: '...Keep your flame, priest.' }
                     ]
                 }
@@ -178,12 +203,15 @@ export const DUEL_DIALOGUES = {
             before: [
                 { who: 'rival', text: 'A demon with a torch? Lies!' },
                 { who: 'hero', text: 'I hunt my own kind. Move.' },
+                { who: 'rival', text: 'Demons do not hunt demons. Demons feast on hunters.' },
+                { who: 'hero', text: 'Then I am a poor demon. What you should fear is in the castle ahead. Move.' },
                 { who: 'rival', text: 'My blade will decide.' }
             ],
             after: [
-                { who: 'rival', text: 'Curse you, demon...' },
-                { who: 'hero', text: 'You hunt the wrong enemy.' },
-                { who: 'rival', text: 'A demon is a demon. We are not done!' }
+                { who: 'rival', text: 'Curse you, demon... Why do I feel no hatred?' },
+                { who: 'hero', text: 'Because you hunt the wrong enemy.' },
+                { who: 'rival', text: 'A demon is a demon. We are not done!' },
+                { who: 'hero', text: 'Then follow me. See it with your own eyes.' }
             ]
         },
         final: {
@@ -196,6 +224,8 @@ export const DUEL_DIALOGUES = {
             after: [
                 { who: 'rival', text: 'A demon... guarding the flame?' },
                 { who: 'hero', text: 'We hunt the same darkness.' },
+                { who: 'rival', text: 'The flames of our lives will fade soon... what remains of us may protect the torch together.' },
+                { who: 'hero', text: 'Then let it be together.' },
                 { who: 'rival', text: '...Go. I will be watching.' }
             ]
         }

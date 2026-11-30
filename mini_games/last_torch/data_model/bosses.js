@@ -22,14 +22,14 @@ export const BOSS_STATS = {
     //                    vida    dano  velocidade  physicalDef  magicDef      (onda em que aparece)
     AZAEL:               { hp: 3500,   damage: 4.7,  speed: 100, physicalDef: 0.25, magicDef: 0.10 },   // 3  · Dark Forest   (o rival de quem joga de Demon Hunter, Rowan, Brutos...)
     DEMON_HUNTER:        { hp: 3500,   damage: 4.7,  speed: 70,  physicalDef: 0.20, magicDef: 0.15 },   // 3  · quando você joga de Azael, o rival é o Demon Hunter
-    RIVER_SPIRIT:        { hp: 10000,  damage: 4.0,  speed: 50,  physicalDef: 0.15, magicDef: 0.15 },   // 6  · River Crossing
-    SLIZORK:             { hp: 17000,  damage: 10.0, speed: 23,  physicalDef: 0.30, magicDef: 0.00 },   // 9  · Swamp
+    RIVER_SPIRIT:        { hp: 10000,  damage: 8.0,  speed: 50,  physicalDef: 0.15, magicDef: 0.15 },   // 6  · River Crossing
+    SLIZORK:             { hp: 17000,  damage: 25.0, speed: 50,  physicalDef: 0.30, magicDef: 0.10 },   // 9  · Swamp
     GRAVE_KING:          { hp: 35000,  damage: 45.0, speed: 60,  physicalDef: 0.25, magicDef: 0.10 },   // 12 · Graveyard
-    BRUTOS:              { hp: 60000,  damage: 53.4, speed: 37,  physicalDef: 0.30, magicDef: 0.00 },   // 15 · Village
-    DEMON_LORD:          { hp: 60000,  damage: 44.5, speed: 27,  physicalDef: 0.10, magicDef: 0.10 },   // 15 · Village, só para quem joga de Brutos (no lugar dele)
-    BLOOD_COUNTESS:      { hp: 80000,  damage: 40.3, speed: 75,  physicalDef: 0.10, magicDef: 0.10 },   // 16 · Castle
+    BRUTOS:              { hp: 60000,  damage: 53.4, speed: 50,  physicalDef: 0.30, magicDef: 0.00 },   // 15 · Village
+    DEMON_LORD:          { hp: 60000,  damage: 44.5, speed: 50,  physicalDef: 0.10, magicDef: 0.10 },   // 15 · Village, só para quem joga de Brutos (no lugar dele)
+    BLOOD_COUNTESS:      { hp: 80000,  damage: 40.3, speed: 80,  physicalDef: 0.10, magicDef: 0.10 },   // 16 · Castle
     LONG_NIGHT:          { hp: 100000, damage: 55.0, speed: 60,  physicalDef: 0.20, magicDef: 0.20 },   // 17 · Castle
-    AZAEL_FINAL:         { hp: 130000, damage: 35.0, speed: 166, physicalDef: 0.20, magicDef: 0.20 },   // 18 · Castle (a revanche do Azael)
+    AZAEL_FINAL:         { hp: 130000, damage: 35.0, speed: 150, physicalDef: 0.20, magicDef: 0.20 },   // 18 · Castle (a revanche do Azael)
     DEMON_HUNTER_FINAL:  { hp: 130000, damage: 35.0, speed: 120, physicalDef: 0.20, magicDef: 0.20 }    // 18 · Castle (a revanche, quando você joga de Azael)
 };
 // Escuridão: por nível acima de 1 (Escuridão 1 = valores de BOSS_STATS). Ex.: hpPerLevel 0.3 = +30% de vida a cada nível (nível 8 = +210%).
@@ -274,7 +274,9 @@ export const BOSS_MODELS = {
         summonType: 'BOG_SLIME', summonCount: 3,                          // invocação: o que chama e quantos de uma vez
         clawRange: 340, clawGap: 44, clawWidth: 26, clawDelay: 0.85,       // garras: comprimento e distância dos riscos, largura de cada um, aviso (s)
         bubbleCount: 4, bubbleLife: 4.2, bubbleSpeed: 95, bubbleBurstRadius: 64,   // bolhas: quantas, vida (s), velocidade e raio do estouro
-        gooRadius: 80, gooDelay: 1, gooRootSeconds: 2.6,                  // gosma: raio da poça, aviso (s) e tempo preso (s)
+        // gosma (29/11/2026: bem mais difícil de escapar): poça grande, mira à frente de onde o herói anda, e uma poça a mais por fase (até 3); preso por bastante tempo
+        gooRadius: 135, gooDelay: 0.9, gooRootSeconds: 4.5, gooLead: 0.55, gooExtraPerPhase: 1,
+        frenzyMaxSpeed: 1.8,                                              // frenesi ao enfurecer: teto da velocidade extra (padrão dos chefes em BOSS_FRENZY); o Slizork é lento, então o dele é maior
         frenzySeconds: 3.5, frenzySpeedMultiplier: 2.4,                   // fúria: quanto tempo corre e quantas vezes mais rápido
         projectileSpeed: 150,
         projectileRadius: 8,

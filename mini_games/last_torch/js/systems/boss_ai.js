@@ -1,9 +1,9 @@
 import { BOSS_FRENZY, BOSS_MODELS, BOSS_TARGETING } from '../../data_model/bosses.js';
 import { CORE_MODEL } from '../../data_model/core.js';
 import { createEnemy } from '../../data_model/monsters.js';
-import { audio, player, shadowClones, state } from '../core/state.js';
+import { audio, joystick, player, shadowClones, state } from '../core/state.js';
 import { showBanner } from '../ui/banner.js';
-import { addShockwave, createExplosion, hitStop, screenFlash, shakeScreen } from './effects.js';
+import { addShockwave, addStain, createExplosion, hitStop, screenFlash, shakeScreen } from './effects.js';
 import { hurtPlayer } from './player.js';
 import { addMonster } from './spawner.js';
 import { clipSegment } from './colliders.js';
@@ -484,12 +484,28 @@ const ACTIONS = {
         createExplosion(e.x, e.y, '#a8a29e', 14);
         audio.playBossAttack();
     },
-    // Slizork, gosma: uma poça de gosma verde é marcada no chão onde o herói está; se ele ainda estiver nela quando estoura, os pés ficam presos por alguns segundos
+    // Slizork, gosma: poças de gosma verde são marcadas no chão, uma à frente de onde o herói está indo (mira antecipada) e, nas fases seguintes, mais poças em volta; quem ainda
+    // estiver numa delas quando estoura fica com os pés presos por bastante tempo (não anda nem dá dash; ainda ataca)
     goo(e, model) {
-        state.telegraphs.push({
-            kind: 'circle', goo: true, x: player.x, y: player.y, radius: model.gooRadius ?? 80, age: 0, seconds: model.gooDelay ?? 1.0,
-            damage: e.damage * 0.35, color: null, torchDamage: 0, shockColor: '#4ade80', root: model.gooRootSeconds ?? 2.6
-        });
+        const phase = e.bossPhase ?? 0;
+        const count = 1 + phase * (model.gooExtraPerPhase ?? 0);
+        const R = model.gooRadius ?? 80;
+        // para onde o herói vai: o analógico, ou o destino do mouse
+        let dx = joystick.x, dy = joystick.y;
+        if (!dx && !dy) { dx = player.targetX - player.x; dy = player.targetY - player.y; }
+        const len = Math.hypot(dx, dy);
+        const lead = len > 8 ? (model.gooLead ?? 0) * (model.gooDelay ?? 1) * 130 : 0;
+        const baseX = player.x + (len > 8 ? (dx / len) * lead : 0), baseY = player.y + (len > 8 ? (dy / len) * lead : 0);
+        for (let i = 0; i < count; i++) {
+            const a = (i / Math.max(1, count - 1)) * TAU + Math.random() * 0.8;
+            const spread = i === 0 ? 0 : R * 1.15;
+            const x = Math.max(R * 0.4, Math.min(state.width - R * 0.4, baseX + Math.cos(a) * spread));
+            const y = Math.max(110, Math.min(state.height - R * 0.4, baseY + Math.sin(a) * spread));
+            state.telegraphs.push({
+                kind: 'circle', goo: true, x, y, radius: R, age: -i * 0.12, seconds: model.gooDelay ?? 1.0,
+                damage: e.damage * 0.35, color: null, torchDamage: 0, shockColor: '#4ade80', root: model.gooRootSeconds ?? 2.6
+            });
+        }
         createExplosion(e.x, e.y, '#4ade80', 12);
         audio.playBossAttack();
     },
@@ -1003,6 +1019,7 @@ export function updateTelegraphs(dt) {
             for (const L of t.lines) { hurtSummonsSegment(L.x1, L.y1, L.x2, L.y2, t.width, t.damage, true); hurtOaksOnSegment(L.x1, L.y1, L.x2, L.y2, t.width, t.damage); hurtClonesSegment(L.x1, L.y1, L.x2, L.y2, t.width, t.damage); }
         } else if (t.kind === 'circle') {
             addShockwave(t.x, t.y, { radius: t.radius, color: t.shockColor ?? '#f87171', width: 7, seconds: 0.3 });
+            if (t.goo) addStain('SLIZORK', t.x, t.y, t.radius * 0.85);        // a poça fica no chão, verde, depois do estouro
             createExplosion(t.x, t.y, t.goo ? '#4ade80' : t.bone ? '#e7e0cf' : t.drop ? '#7dd3fc' : t.shockColor ? '#a8a29e' : '#f97316', 16);
             shakeScreen(5);
             audio.playBlast();

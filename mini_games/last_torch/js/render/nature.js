@@ -387,18 +387,42 @@ export function renderRoots() {
         ctx.restore();
     }
     if (player.rootedTimer > 0 && player.rootGoo) {
-        // Gosma do Slizork: uma poça verde brilhante presa aos pés, com bolhas
+        // Gosma do Slizork: uma poça verde grossa presa aos pés, com tentáculos de gosma subindo pelas pernas, bolhas e respingos. Treme quando o herói tenta se soltar; no fim, escorre
         const max = player.rootedMax ?? player.rootedTimer;
-        const grow = Math.min(1, (max - player.rootedTimer) / 0.15 + 0.35) * Math.min(1, player.rootedTimer / 0.3);
+        const grow = Math.min(1, (max - player.rootedTimer) / 0.2 + 0.3) * Math.min(1, player.rootedTimer / 0.5);
+        const t = state.runTime;
+        const px = player.x, py = player.y + 12;
         ctx.save();
-        ctx.fillStyle = `rgba(74, 222, 128, ${0.55 * grow})`;
-        ctx.strokeStyle = `rgba(220, 255, 230, ${0.8 * grow})`;
+        // poça larga com borda mais escura e brilho
+        ctx.fillStyle = `rgba(34, 120, 52, ${0.7 * grow})`;
+        ctx.beginPath(); ctx.ellipse(px, py + 2, 40 * grow, 17 * grow, 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = `rgba(74, 222, 128, ${0.62 * grow})`;
+        ctx.strokeStyle = `rgba(220, 255, 230, ${0.85 * grow})`;
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse(player.x, player.y + 12, 26 * grow, 11 * grow, 0, 0, TAU); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = `rgba(190, 255, 170, ${0.7 * grow})`;
-        for (let b = 0; b < 4; b++) {
-            const a = state.runTime * 2 + b * 1.6;
-            ctx.beginPath(); ctx.arc(player.x + Math.cos(a) * 14 * grow, player.y + 11 + Math.sin(a) * 5 * grow - ((state.runTime * 10 + b * 4) % 9), 2.4 * grow, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px, py, 32 * grow, 13 * grow, 0, 0, TAU); ctx.fill(); ctx.stroke();
+        // tentáculos de gosma: sobem da poça até o tornozelo, ondulando
+        ctx.lineCap = 'round';
+        for (let s = 0; s < 6; s++) {
+            const a = s * (TAU / 6) + 0.4, wob = Math.sin(t * 6 + s * 1.7);
+            const bx = px + Math.cos(a) * 30 * grow, by = py + Math.sin(a) * 11 * grow;
+            const tx = px + Math.cos(a) * 7 + wob * 2, ty = py - 7 - (s % 2) * 5;
+            ctx.strokeStyle = `rgba(52, 190, 96, ${0.85 * grow})`;
+            ctx.lineWidth = 6 * grow;
+            ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo((bx + tx) / 2 + wob * 4, Math.min(by, ty) - 9 * grow, tx, ty); ctx.stroke();
+            ctx.strokeStyle = `rgba(190, 255, 205, ${0.55 * grow})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx, by - 1); ctx.quadraticCurveTo((bx + tx) / 2 + wob * 4, Math.min(by, ty) - 10 * grow, tx, ty - 1); ctx.stroke();
+        }
+        // bolhas que sobem e estouram
+        ctx.fillStyle = `rgba(200, 255, 180, ${0.75 * grow})`;
+        for (let b = 0; b < 6; b++) {
+            const a = t * 2 + b * 1.1, rise = (t * 12 + b * 5) % 14;
+            ctx.beginPath(); ctx.arc(px + Math.cos(a) * 20 * grow, py + Math.sin(a) * 7 * grow - rise, (3 - rise * 0.12) * grow, 0, TAU); ctx.fill();
+        }
+        // gotas escorrendo no fim (o último segundo)
+        if (player.rootedTimer < 0.8) {
+            ctx.fillStyle = `rgba(74, 222, 128, ${player.rootedTimer})`;
+            for (let d = 0; d < 4; d++) { ctx.beginPath(); ctx.arc(px - 14 + d * 9, py - 4 + (0.8 - player.rootedTimer) * 22, 2.2, 0, TAU); ctx.fill(); }
         }
         ctx.restore();
     } else if (player.rootedTimer > 0) {
