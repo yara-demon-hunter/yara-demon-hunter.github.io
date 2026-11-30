@@ -14,7 +14,7 @@ import { addShockwave, createExplosion, screenFlash, shakeScreen, slowMotion } f
 import { getHero, mod } from './modifiers.js';
 import { clearSkillEffects } from './skills.js';
 import { getSceneryId } from '../render/scenery.js';
-import { effectiveTurn } from '../../data_model/campaign.js';
+import { TOTAL_WAVES, effectiveTurn } from '../../data_model/campaign.js';
 import { spawnDefOf } from '../../library/monsters/25d/spawn.js';
 import { pickBossSpawnPoint, pickSpawnPoint, zoneMonsterTypes } from './spawn_zones.js';
 
@@ -124,6 +124,16 @@ export function spawnElite(quiet = false, keys = null) {
     return e;
 }
 
+// Vida do próximo chefe da campanha (a partir desta onda), ou 0 se não há mais nenhum: a base da vida do miniboss
+function nextBossHealth(turn) {
+    for (let wave = turn; wave <= TOTAL_WAVES; wave++) {
+        const type = chooseBossType(wave, getHero().model);
+        const hp = type ? BOSS_MODELS[type]?.hp : 0;
+        if (hp) return hp;
+    }
+    return 0;
+}
+
 // Miniboss (data_model/elites.js > MINIBOSS): um monstro comum da tela, enorme, com 2 afixos e barra de vida grande. Não segura a onda
 export function spawnMiniboss(type = null, keys = null) {
     const screen = screenOf(getSceneryId());
@@ -139,7 +149,11 @@ export function spawnMiniboss(type = null, keys = null) {
     e.elite = elite;
     e.miniboss = true;
     e.minibossName = `${elite.label} ${(model.name ?? type.replace(/_/g, ' ').toLowerCase()).replace(/(^|\s)\S/g, c => c.toUpperCase())}`;
-    e.hp = e.maxHp = Math.round(Math.max(e.maxHp * M.hpMultiplier, M.minHp) * (1 + ELITE_WAVE_SCALE * (state.turn - 1)));
+    const nextBossHp = nextBossHealth(state.turn);
+    const darkness = 1 + DARKNESS.enemyHpPerLevel * Math.max(0, save.darkness - 1);
+    e.hp = e.maxHp = Math.round(nextBossHp
+        ? Math.max(M.minHp, nextBossHp * M.hpOfNextBoss) * darkness
+        : Math.max(e.maxHp * M.hpMultiplier, M.minHp) * (1 + ELITE_WAVE_SCALE * (state.turn - 1)));
     e.speed *= M.speed * Math.min(1.15, elite.speed);
     e.radius *= model.radius >= M.bigRadius ? M.bigRadiusScale : M.radiusScale;
     e.damage *= M.damage * Math.min(1.3, elite.damage);

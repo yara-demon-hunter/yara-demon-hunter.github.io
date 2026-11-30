@@ -275,6 +275,10 @@ const ACTIONS = {
     },
     // Escuridão (Long Night): 4 s com a luz da tocha encolhida. Fique perto dela. Não causa dano
     darkness(e, model) {
+        // No máximo 2 escuridões por onda, contando as do evento The light fails (js/systems/wave_events.js): cansa se passar disso
+        const plan = state.hourPlan;
+        if (plan && (plan.darkCount ?? 0) >= 2) return;
+        if (plan) plan.darkCount = (plan.darkCount ?? 0) + 1;
         state.bossFx = { kind: 'dark', boss: e, age: 0, seconds: 4, strength: model?.darknessStrength };
         audio.playBossAttack();
     },

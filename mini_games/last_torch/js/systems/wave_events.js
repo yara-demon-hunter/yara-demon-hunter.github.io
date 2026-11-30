@@ -25,10 +25,13 @@ export function rollWaveEvent(hour, random = Math.random) {
 }
 
 // Eventos que se repetem em TODA onda (Flank 1x, The light fails 2x), cada um num momento sorteado da onda
-export function rollRecurringEvents(random = Math.random) {
+// bossDarkens: o chefe desta onda tem o golpe de escuridão (Slizork, Grave King, Long Night): a escuridão dele conta como uma das 2 da onda, então o evento fica com 1 só.
+// Assim nenhuma onda passa de 2 escuridões
+export function rollRecurringEvents(random = Math.random, bossDarkens = false) {
     const list = [];
     for (const [key, cfg] of Object.entries(RECURRING_EVENTS)) {
-        for (const [from, to] of cfg.windows) list.push({ key, at: from + random() * (to - from), started: false, timer: 0, goblin: null });
+        const windows = key === 'dark' && bossDarkens ? cfg.windows.slice(0, 1) : cfg.windows;
+        for (const [from, to] of windows) list.push({ key, at: from + random() * (to - from), started: false, timer: 0, goblin: null });
     }
     return list;
 }
@@ -92,6 +95,9 @@ const START = {
         announce(def, 'danger', def.sub.replace('{side}', side));
     },
     dark(ev, def) {
+        const plan = state.hourPlan;
+        if ((plan.darkCount ?? 0) >= 2) return;                // a onda já teve as 2 escuridões (o chefe também as usa)
+        plan.darkCount = (plan.darkCount ?? 0) + 1;
         state.bossFx = { kind: 'dark', boss: { hp: 1 }, age: 0, seconds: def.seconds, strength: def.strength, r0: def.innerRadius, r1: def.outerRadius };
         announce(def);
     }

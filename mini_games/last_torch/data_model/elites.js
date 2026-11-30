@@ -74,12 +74,13 @@ export function rollElite(random = Math.random, count = 1, keys = null) {
 // --- MINIBOSSES ---
 // Um monstro comum da tela, bem maior, com 2 afixos e uma barra de vida grande em cima dele. Não é chefe (sem barra no topo e nada de golpes de chefe); como qualquer monstro, precisa cair para a onda fechar. Morto, solta um baú com pontos de skill e uma chuva de ouro. Quem pode ser: lista `minibosses` de data_model/screens/<tela>.js
 //   waves: a 1ª onda de cada tela depois da primeira (4, 7, 10, 13); onda de chefe e a onda do Goblin ficam de fora · at: fração da onda em que ele chega
-//   hpMultiplier: vida do monstro x isto (e no mínimo minHp, antes da escala por onda) · radiusScale: tamanho (monstro já grande cresce menos: bigRadius)
+//   hpOfNextBoss: a vida dele é essa fração da vida do PRÓXIMO chefe da campanha (29/11/2026: antes era 30x a do monstro e passava de 35 mil, mais que o Slizork; os heróis fracos não o matavam em 400 s; com 0,15 ficam em 1,5 mil, 2,6 mil, 5,3 mil e 9 mil nas ondas 4, 7, 10 e 13);
+//   sem chefe pela frente, vale hpMultiplier x a do monstro (mínimo minHp) · radiusScale: tamanho (monstro já grande cresce menos: bigRadius)
 //   affixes: quantos afixos ele traz · skillPoints: pontos de skill no baú · goldMultiplier e xpMultiplier: recompensa em cima da do monstro
 export const MINIBOSS = {
     waves: [4, 7, 10, 13],
     at: 0.5,
-    hpMultiplier: 30, minHp: 1100,
+    hpOfNextBoss: 0.15, hpMultiplier: 10, minHp: 1500,
     radiusScale: 1.5, bigRadius: 30, bigRadiusScale: 1.2,
     damage: 1.6, speed: 0.95,
     affixes: 2,

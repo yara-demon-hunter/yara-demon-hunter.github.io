@@ -23,6 +23,6 @@ export const SCREEN = {
         { type: 'ZOMBIE_WOLF', from: 1 }
     ],
     elites: ['SKELETON_WARRIOR', 'WRAITH', 'ARMORED_ZOMBIE', 'NECROMANCER', 'SKELETON_ARCHER', 'ZOMBIE_WOLF'],
-    minibosses: ['BONE_COLOSSUS', 'NECROMANCER', 'ARMORED_ZOMBIE', 'SKELETON_WARRIOR'],
+    minibosses: ['ARMORED_ZOMBIE', 'SKELETON_WARRIOR'],      // sem o Bone Colossus (sobrou intocado em 8 de 8 lutas no teste do bot) e sem o Necromancer (atirador que foge, e com Summoner/Shielded quase não morria)
     hordes: ['SKELETON', 'ZOMBIE']
 };

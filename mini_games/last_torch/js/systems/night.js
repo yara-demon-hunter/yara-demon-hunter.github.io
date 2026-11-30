@@ -71,7 +71,9 @@ export function startHour() {
     state.nextOmen = null;
     refreshModifiers();
     state.hourPlan = buildHourPlan(hour);
-    state.hourPlan.recurring = rollRecurringEvents();     // Flank 1x e The light fails 2x em TODA onda, em momentos sorteados
+    const bossModel = state.hourPlan.boss ? BOSS_MODELS[state.hourPlan.boss] : null;
+    const bossDarkens = !!bossModel && [bossModel.patterns, ...(bossModel.phases ?? []).map(ph => ph.patterns)].some(list => list?.includes('darkness'));
+    state.hourPlan.recurring = rollRecurringEvents(Math.random, bossDarkens);     // Flank 1x e The light fails 2x em TODA onda, em momentos sorteados
     state.hourPlan.event = rollWaveEvent(hour);       // 2ª onda de cada tela: um evento que muda a regra (data_model/wave_events.js)
     state.goldVacuum = false;
     state.lastStand = false;
