@@ -2,7 +2,9 @@
 // --- MÚSICA PROCEDURAL (genérica) ---
 // Um sequenciador simples em cima da Web Audio: agenda notas um pouco à frente do relógio do áudio
 // e troca de clima conforme o momento do jogo. A trilha sobe com a intensidade (0 a 1).
-// As músicas (moods) vêm do jogo: { bpm, bars: [{ bass, chord: [4 notas MIDI] }], pad, bass, kick, snare, hat, arp, arpEvery, bell, boss? }.
+// As músicas (moods) vêm do jogo: { bpm, bars: [{ bass, chord: [4 notas MIDI], melody? }], pad, bass, kick, snare, hat, arp, arpEvery, bell, boss?, melodyGain?, cello? }.
+// melody (opcional, por compasso): lista de [semicolcheia em que começa (0 a 15), nota MIDI, duração em semicolcheias]: uma voz solo de cordas, com vibrato, que sustenta a nota.
+// cello (opcional, no clima): ganho de uma nota grave sustentada no início de cada compasso (a nota baixa do compasso, bass).
 // Ficam no jogo porque cada jogo tem o próprio tom; o motor é o mesmo.
 const LOOKAHEAD_SECONDS = 0.18;
 const TICK_MS = 50;
@@ -88,6 +90,38 @@ export class MusicEngine {
         osc.stop(time + attack + decay + 0.03);
     }
 
+    // Voz solo de cordas: duas ondas levemente desafinadas, filtro suave, ataque lento e vibrato que entra devagar. Sustenta a nota por `length` segundos
+    lead({ freq, time, length, gain, out = null }) {
+        const amp = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 2400;
+        amp.gain.setValueAtTime(0.0001, time);
+        amp.gain.exponentialRampToValueAtTime(gain, time + Math.min(0.14, length * 0.4));
+        amp.gain.setValueAtTime(gain, time + Math.max(0.15, length * 0.8));
+        amp.gain.exponentialRampToValueAtTime(0.0001, time + length + 0.45);
+        filter.connect(amp);
+        amp.connect(out ?? this.filter);
+        const lfo = this.ctx.createOscillator();
+        const depth = this.ctx.createGain();
+        lfo.frequency.value = 5.2;
+        depth.gain.setValueAtTime(0, time);
+        depth.gain.linearRampToValueAtTime(7, time + Math.min(0.5, length * 0.6));       // vibrato em cents, entra aos poucos
+        lfo.connect(depth);
+        [['sawtooth', -6], ['triangle', 6]].forEach(([type, cents]) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = type;
+            osc.frequency.value = freq;
+            osc.detune.value = cents;
+            depth.connect(osc.detune);
+            osc.connect(filter);
+            osc.start(time);
+            osc.stop(time + length + 0.5);
+        });
+        lfo.start(time);
+        lfo.stop(time + length + 0.5);
+    }
+
     drum({ freq, to, time, decay, gain }) {
         const osc = this.ctx.createOscillator();
         const amp = this.ctx.createGain();
@@ -130,6 +164,19 @@ export class MusicEngine {
             bar.chord.slice(0, 3).forEach((n, i) => {
                 this.note({ type: 'sawtooth', freq: midi(n - 12) * (1 + i * 0.0015), time, attack: beat * 1.2, decay: beat * 3.2, gain: M.pad, cutoff: 500 + I * 900 });
             });
+        }
+
+        // Violoncelo: a nota grave do compasso, sustentada
+        if (M.cello && sixteenth === 0) {
+            this.note({ type: 'triangle', freq: midi(bar.bass), time, attack: beat * 0.35, decay: beat * 3.4, gain: M.cello, cutoff: 700 });
+            this.note({ type: 'sawtooth', freq: midi(bar.bass + 12), time, attack: beat * 0.5, decay: beat * 3, gain: M.cello * 0.35, cutoff: 600 });
+        }
+        // Melodia solo
+        if (M.melodyGain && bar.melody) {
+            const sixteenthSeconds = beat / 4;
+            for (const [start, note, length] of bar.melody) {
+                if (start === sixteenth) this.lead({ freq: midi(note), time, length: length * sixteenthSeconds, gain: M.melodyGain, out: this.delay });
+            }
         }
 
         // Baixo: ostinato que fica mais denso com a intensidade

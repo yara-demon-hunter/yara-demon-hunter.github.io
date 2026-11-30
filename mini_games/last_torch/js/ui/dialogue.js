@@ -210,10 +210,11 @@ export function listDialogueScenes(heroKey) {
     const duelSet = DUEL_DIALOGUES[rivalType];
     const duel = duelSet?.byHero?.[model] ?? duelSet;
     const scenes = [];
-    const add = (label, script, intro, boss) => script && scenes.push({ label, script, rivalType, intro, arriving: boss ? { name: BOSS_MODELS[boss].name, portraitImage: BOSS_MODELS[boss].portraitImage } : null });
-    add('Wave 1 · The night opens (monsters sent)', openingScript(rivalType, model), true);       // a abertura da noite (playOpening)
+    // mood: a música que toca no jogo real durante a cena (o sandbox a liga): a abertura é na caçada, a chegada do chefe é em silêncio e a queda dele é a elegia
+    const add = (label, script, intro, boss, mood = 'silent') => script && scenes.push({ label, script, rivalType, intro, mood, arriving: boss ? { name: BOSS_MODELS[boss].name, portraitImage: BOSS_MODELS[boss].portraitImage } : null });
+    add('Wave 1 · The night opens (monsters sent)', openingScript(rivalType, model), true, undefined, 'hunt');       // a abertura da noite (playOpening)
     add(`Wave 3 · ${BOSS_MODELS[rivalType].name} appears`, duel?.first?.before, false);
-    add(`Wave 3 · ${BOSS_MODELS[rivalType].name} falls`, duel?.first?.after, false);
+    add(`Wave 3 · ${BOSS_MODELS[rivalType].name} falls`, duel?.first?.after, false, undefined, 'boss');       // ele foge, não morre: segue a música da luta, sem a elegia
     // Provocações antes dos outros chefes, na ordem das ondas
     const order = Object.entries(BOSS_SPAWNING.schedule).sort((a, b) => a[0] - b[0]);
     order.forEach(([wave, slot]) => {
@@ -221,10 +222,10 @@ export function listDialogueScenes(heroKey) {
         const boss = chooseBossType(+wave, model);
         if (!boss || boss === rivalType) return;
         add(`Wave ${wave} · ${BOSS_MODELS[boss].name} appears`, introScript(rivalType, boss, model), true, boss);
-        add(`Wave ${wave} · ${BOSS_MODELS[boss].name} falls`, introScript(rivalType, boss, model, BOSS_DEATHS), false, boss);
+        add(`Wave ${wave} · ${BOSS_MODELS[boss].name} falls`, introScript(rivalType, boss, model, BOSS_DEATHS), false, boss, 'elegy');
     });
     add(`Wave 18 · ${BOSS_MODELS[`${rivalType}_FINAL`].name}, the rematch, appears`, duel?.final?.before, false);
-    add(`Wave 18 · ${BOSS_MODELS[`${rivalType}_FINAL`].name} falls`, duel?.final?.after, false);
+    add(`Wave 18 · ${BOSS_MODELS[`${rivalType}_FINAL`].name} falls`, duel?.final?.after, false, undefined, 'elegy');
     return scenes;
 }
 

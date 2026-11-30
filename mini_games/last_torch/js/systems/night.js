@@ -300,6 +300,11 @@ export function onBossKilled(e, model) {
     addShockwave(e.x, e.y, { radius: 240, color: '#fde68a', width: 7, seconds: 0.55 });
     createExplosion(e.x, e.y, model.color, 40);
     audio.playBossDeath();
+    // O chefe caiu: a luta acaba num lamento (cordas e uma voz solo) que dura até o mapa ou o acampamento trocarem a música. Menos no 1º duelo (onda 3): o rival ainda não morreu, ele foge
+    if (!(hasDuel(model) && !String(e.type).endsWith('_FINAL'))) {
+        audio.setMood('elegy');
+        audio.setIntensity(0.2);
+    }
 
     if (!state.replay) {                       // treino: o boss de novo não conta de novo
         const key = `boss_${e.type}`;

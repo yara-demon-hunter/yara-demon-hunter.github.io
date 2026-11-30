@@ -16,6 +16,7 @@ import { tryDash } from '/js/systems/dash.js';
 import { continueRun, startGame } from '/js/ui/screens.js';
 import { loadRun, runPlace } from '/js/core/run_save.js';
 import { refreshModifiers } from '/js/systems/modifiers.js';
+import { updateHUD } from '/js/ui/hud.js';
 
 const SPEEDS = [1, 2, 4, 10, 20, 50];           // trocáveis a qualquer momento, pela barra sobre o jogo
 const STEP = 1 / 60;
@@ -33,9 +34,11 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
       <h3>Hero</h3><div class="sb-row" id="sbFastHeroes"></div>
       <label class="sb-field">Never die (hero and torch) <input id="sbFastGod" type="checkbox" checked></label>
       <label class="sb-field" title="Plays the itch.io demo: DEMO badge, and after the first boss + map walk the end-of-demo notice appears (wave 3)">Demo version (ends after wave 3) <input id="sbFastDemo" type="checkbox"></label>
+      <label class="sb-field" title="The run starts at this wave of the campaign (1 to 18), already in its scenery. Wave 1 = from the beginning">Start at wave <input id="sbFastWave" type="number" min="1" max="18" value="1"></label>
+      <label class="sb-field" title="Only when starting after wave 1: the hero begins with the level and the skill points a player would have by then (the autopilot spends them), so the fight is fair">Catch up: level and skill points for that wave <input id="sbFastCatch" type="checkbox" checked></label>
       <h3>Speed</h3><div class="sb-row" id="sbFastSpeeds"></div>
       <div class="sb-fast-actions">
-        <button id="sbFastGo">⏩ START RUN<small>from wave 1</small></button>
+        <button id="sbFastGo">⏩ START RUN<small id="sbFastGoNote">from wave 1</small></button>
         <button id="sbFastContinue" disabled>▶ CONTINUE<small>nothing saved</small></button>
       </div>
       `;
@@ -43,8 +46,11 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
     const q = (s) => host.querySelector(s);
 
     // Guarda a configuração a cada mudança (só o que o jogador escolhe: a velocidade que o fim da partida força de volta a ×1 não conta)
+    const startWave = () => Math.max(1, Math.min(18, Math.round(+q('#sbFastWave').value) || 1));
+    function showWave() { q('#sbFastGoNote').textContent = startWave() > 1 ? `from wave ${startWave()}` : 'from wave 1'; }
     function saveFast() {
-        try { localStorage.setItem(FAST_KEY, JSON.stringify({ hero: choice.hero, god: q('#sbFastGod').checked, speed: run.speed, auto: run.auto })); } catch { /* sem armazenamento: só não lembra */ }
+        showWave();
+        try { localStorage.setItem(FAST_KEY, JSON.stringify({ hero: choice.hero, god: q('#sbFastGod').checked, speed: run.speed, auto: run.auto, wave: startWave(), catchUp: q('#sbFastCatch').checked })); } catch { /* sem armazenamento: só não lembra */ }
     }
     run.saveFast = saveFast;
     run.onGod = (on) => { q('#sbFastGod').checked = on; saveFast(); };        // a caixa da barra também muda a do painel (e fica lembrada)
@@ -54,8 +60,14 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
         run.speed = SPEEDS.includes(d.speed) ? d.speed : 1;
         run.auto = d.auto !== false;
         bar.querySelector('#sbBarAuto').checked = run.auto;
+        q('#sbFastWave').value = Math.max(1, Math.min(18, d.wave || 1));
+        q('#sbFastCatch').checked = d.catchUp !== false;
+        showWave();
     }
     q('#sbFastGod').onchange = saveFast;
+    q('#sbFastWave').onchange = saveFast;
+    q('#sbFastWave').oninput = showWave;
+    q('#sbFastCatch').onchange = saveFast;
 
     const heroHost = q('#sbFastHeroes');
     function fillHeroes() {
@@ -107,7 +119,23 @@ export function mountFastRun(host, { hidePanel, showPanel, onStart }) {
         run.fromWave = 1;
         run.autoCamp = false;
         bar.querySelector('#sbBarCamp').checked = false;
-        if (!(continuing && continueRun(false))) startGame();           // Continue: volta ao ponto onde parou (o registro do herói escolhido); sem registro, começa do zero
+        if (!(continuing && continueRun(false))) {                       // Continue: volta ao ponto onde parou (o registro do herói escolhido); sem registro, começa do zero
+            startGame();
+            // Começar numa onda: pula direto para ela (o cenário da tela dela e tudo), como o CONTINUE faz. Com "Catch up" o herói já tem o nível e os pontos de skill de quem chegou até ali
+            const wave = startWave();
+            if (!continuing && wave > 1) {
+                resetFieldForNewTurn();
+                state.turn = wave;
+                startHour();
+                run.fromWave = wave;
+                if (q('#sbFastCatch').checked) {
+                    state.playerLevel = 1 + (wave - 1) * 2;
+                    state.skillPoints += (wave - 1) * 4;
+                    refreshModifiers();
+                    updateHUD();
+                }
+            }
+        }
         setSpeed(run.speed);             // a velocidade escolhida (ou lembrada da última vez) vale desde o começo
         run.active = true;
         run.startedAt = performance.now();

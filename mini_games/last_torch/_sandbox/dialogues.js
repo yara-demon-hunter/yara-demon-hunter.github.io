@@ -3,6 +3,7 @@
 // "Play all" toca tudo em sequência; cada cena também abre sozinha. Usa as funções reais (js/ui/dialogue.js), então o que aparece é o que o jogador vê.
 import { ACTIVE_HEROES, HEROES } from '/data_model/heroes.js';
 import { save, persist } from '/js/core/save.js';
+import { audio } from '/js/core/state.js';
 import { listDialogueScenes, playScene, stopScene } from '/js/ui/dialogue.js';
 
 export function mountDialogues(host, { hidePanel, showPanel }) {
@@ -57,6 +58,14 @@ export function mountDialogues(host, { hidePanel, showPanel }) {
             s.appendChild(b);
         });
     }
+    // A música que tocaria no jogo real durante a cena (scene.mood: abertura = caçada, chegada do chefe = silêncio, queda do chefe = elegia).
+    // Fica tocando depois da cena, como no jogo (a elegia dura até o mapa ou o acampamento); 🔇 Stop music (ou outra cena) troca ou apaga
+    function playMusic(scene) {
+        try { audio.init(); audio.setMood(scene.mood ?? 'silent'); audio.setIntensity(scene.mood === 'hunt' ? 0.3 : 0.2); } catch { /* sem áudio: segue sem música */ }
+    }
+    function stopMusic() {
+        try { audio.setMood('silent'); } catch { /* sem áudio */ }
+    }
     function begin() {
         running++;
         hidePanel();
@@ -72,7 +81,8 @@ export function mountDialogues(host, { hidePanel, showPanel }) {
     function playOne(i) {
         const id = begin();
         v.at = i;
-        note(`Playing: ${v.scenes[i].label}`);
+        note(`Playing: ${v.scenes[i].label}${v.scenes[i].mood === 'elegy' ? ' (with the boss-fall music)' : ''}`);
+        playMusic(v.scenes[i]);
         playScene(v.scenes[i], () => { if (id === running) end(); });
     }
     // Todas em sequência, a partir da cena i, com uma pausa curta entre elas
@@ -83,14 +93,15 @@ export function mountDialogues(host, { hidePanel, showPanel }) {
             if (k >= v.scenes.length) { note('That was the last conversation.'); end(); return; }
             v.at = k;
             note(`Playing ${k + 1} of ${v.scenes.length}: ${v.scenes[k].label}`);
+            playMusic(v.scenes[k]);
             playScene(v.scenes[k], () => setTimeout(() => next(k + 1), 200));
         };
         next(i);
     }
-    stop.onclick = () => { running++; stopScene(); end(); note('Stopped.'); };
+    stop.onclick = () => { running++; stopScene(); stopMusic(); end(); note('Stopped.'); };
 
     const ctl = q('#dlControls');
-    [['▶ Play all', () => playFrom(0)], ['⏭ Continue from the last one', () => playFrom(Math.max(0, v.at + 1))]].forEach(([label, fn]) => {
+    [['▶ Play all', () => playFrom(0)], ['⏭ Continue from the last one', () => playFrom(Math.max(0, v.at + 1))], ['🔇 Stop music', () => { stopMusic(); note('Music stopped.'); }]].forEach(([label, fn]) => {
         const b = document.createElement('button');
         b.className = 'sb-opt';
         b.textContent = label;

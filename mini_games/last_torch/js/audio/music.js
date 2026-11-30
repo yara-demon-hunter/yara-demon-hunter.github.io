@@ -1,6 +1,6 @@
 // --- AS MÚSICAS DO LAST TORCH ---
 // O motor (sequenciador) fica na biblioteca: library/sounds/core/music.js. Aqui só o tom do jogo: compassos e climas.
-// Climas: menu, hunt, boss, camp, adventure (o mapa entre as telas), dawn, silent. Tudo em ré menor, tirando o boss (mi frígio).
+// Climas: menu, hunt, boss, camp, adventure (o mapa entre as telas), elegy (o chefe caiu), dawn, silent. Tudo em ré menor, tirando o boss (mi frígio).
 // Baixo por compasso e notas do arpejo: Dm - Bb - Gm - A
 const HUNT_BARS = [
     { bass: 38, chord: [62, 65, 69, 74] },
@@ -36,6 +36,19 @@ const ADVENTURE_BARS = [
     { bass: 31, chord: [62, 67, 71, 74] }
 ];
 
+// Elegia (o chefe caiu): lenta, em ré menor, com uma voz solo de cordas que desce em lamento e sobe até o fim (melodia original, no clima de despedida de um herói que se sacrificou).
+// Tapete de cordas e violoncelo sustentado; só um arpejo suave e nenhuma percussão. Dm - Bb - Gm - A, duas vezes (8 compassos)
+const ELEGY_BARS = [
+    { bass: 38, chord: [62, 65, 69, 74], melody: [[0, 81, 8], [8, 79, 4], [12, 77, 4]] },
+    { bass: 34, chord: [58, 62, 65, 70], melody: [[0, 82, 6], [6, 81, 2], [8, 79, 8]] },
+    { bass: 31, chord: [55, 58, 62, 67], melody: [[0, 79, 4], [4, 77, 4], [8, 74, 4], [12, 77, 4]] },
+    { bass: 33, chord: [57, 61, 64, 69], melody: [[0, 76, 8], [8, 73, 4], [12, 76, 4]] },
+    { bass: 38, chord: [62, 65, 69, 74], melody: [[0, 81, 6], [6, 84, 2], [8, 82, 4], [12, 81, 4]] },
+    { bass: 34, chord: [58, 62, 65, 70], melody: [[0, 82, 6], [6, 84, 2], [8, 86, 8]] },
+    { bass: 31, chord: [55, 58, 62, 67], melody: [[0, 84, 4], [4, 82, 4], [8, 81, 4], [12, 79, 4]] },
+    { bass: 33, chord: [57, 61, 64, 69], melody: [[0, 77, 6], [6, 76, 2], [8, 73, 8]] }
+];
+
 export const MOODS = {
     silent: null,
     menu: { bpm: 54, bars: CAMP_BARS, pad: 0.05, bass: 0, kick: 0, snare: 0, hat: 0, arp: 0.05, arpEvery: 4, bell: 0.05 },
@@ -43,5 +56,6 @@ export const MOODS = {
     boss: { boss: true, bpm: 142, bars: BOSS_BARS, pad: 0.05, bass: 0.2, kick: 0.62, snare: 0.18, hat: 0.05, arp: 0.055, arpEvery: 1, bell: 0 },
     camp: { bpm: 66, bars: CAMP_BARS, pad: 0.05, bass: 0.05, kick: 0, snare: 0, hat: 0, arp: 0.08, arpEvery: 2, bell: 0 },
     adventure: { bpm: 108, bars: ADVENTURE_BARS, pad: 0.05, bass: 0.1, kick: 0.2, snare: 0.05, hat: 0.03, arp: 0.075, arpEvery: 1, bell: 0.07 },
+    elegy: { bpm: 56, bars: ELEGY_BARS, pad: 0.075, bass: 0, kick: 0, snare: 0, hat: 0, arp: 0.035, arpEvery: 4, bell: 0, melodyGain: 0.1, cello: 0.11 },
     dawn: { bpm: 72, bars: DAWN_BARS, pad: 0.08, bass: 0.06, kick: 0, snare: 0, hat: 0, arp: 0.08, arpEvery: 2, bell: 0.05 }
 };
