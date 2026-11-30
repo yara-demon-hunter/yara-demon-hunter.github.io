@@ -20,6 +20,27 @@ gamemonetize:
     </script>
     <script src="https://api.gamemonetize.com/sdk.js"></script>
 
+gamedistribution:
+  title: GameDistribution (adaptador ainda sem teste no portal)
+  # O Game ID NÃO fica aqui (o repositório é público): ponha em platforms.local.yml (ignorado pelo git) ou na variável GAME_ID_GAMEDISTRIBUTION
+  size: [800, 600]
+  hosts: [html5.api.gamedistribution.com]
+  head: |
+    <script>
+    window["GD_OPTIONS"] = {
+        gameId: "{{GAME_ID}}",
+        // Cada evento do SDK vira o evento "platform:event" da janela: js/platform/adapters/gamedistribution.js reage a ele
+        onEvent: function (event) { window.dispatchEvent(new CustomEvent("platform:event", { detail: event.name })); }
+    };
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = "https://html5.api.gamedistribution.com/main.min.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, "script", "gamedistribution-jssdk"));
+    </script>
+
 crazygames:
   title: CrazyGames (adaptador ainda sem teste no portal)
   hosts: [sdk.crazygames.com]

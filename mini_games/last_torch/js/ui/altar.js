@@ -3,6 +3,8 @@ import { save, persist } from '../core/save.js';
 import { audio, state } from '../core/state.js';
 import { renderStartScreen } from './screens.js';
 import { showToast } from './banner.js';
+import { platform } from '../platform/platform.js';
+import { dayNumber } from '../../data_model/daily.js';
 import { ICON_IMAGES } from '../../data_model/icon_images.js';
 import { paintIcon } from '../../data_model/tree_images.js';
 
@@ -17,8 +19,27 @@ function el(tag, className, text) {
     return node;
 }
 
+// Free Coin: anúncio com recompensa paga um punhado de Brasas, no máximo 3 por dia (só em portal que tem o anúncio)
+const FREE_EMBERS = 30;
+const FREE_EMBERS_PER_DAY = 3;
+const freeLeft = () => FREE_EMBERS_PER_DAY - (save.freeEmbers?.day === dayNumber() ? save.freeEmbers.count : 0);
+
+async function watchForEmbers() {
+    if (freeLeft() <= 0) return;
+    if (!await platform.showRewarded()) return showToast('🔥', 'No reward', 'Watch the whole ad to get the embers');
+    save.freeEmbers = { day: dayNumber(), count: FREE_EMBERS_PER_DAY - freeLeft() + 1 };
+    save.embers += FREE_EMBERS;
+    persist();
+    showToast('🔥', 'Free embers', `+${FREE_EMBERS} embers`);
+    renderAltar();
+}
+
 function renderAltar() {
     document.getElementById('altarEmbers').textContent = save.embers;
+    const free = document.getElementById('btnFreeEmbers');
+    free.classList.toggle('hidden', !platform.supportsRewarded || freeLeft() <= 0);
+    free.textContent = `▶ WATCH AD: +${FREE_EMBERS} EMBERS (${freeLeft()} left today)`;
+    free.onclick = watchForEmbers;
     const list = document.getElementById('altarList');
     list.replaceChildren();
     ALTAR_KEYS.forEach(key => {

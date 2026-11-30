@@ -10,6 +10,10 @@ require "yaml"
 
 source_game = Pathname(__dir__).expand_path
 platforms = YAML.safe_load(source_game.join("platforms.yml").read)
+# Segredos (Game IDs) ficam em platforms.local.yml, que o git ignora: "plataforma: { game_id: ... }". A variável GAME_ID_NOME também vale.
+local_file = source_game.join("platforms.local.yml")
+(local_file.exist? ? YAML.safe_load(local_file.read) || {} : {}).each { |key, cfg| (platforms[key] ||= {}).merge!(cfg) }
+platforms.each { |key, cfg| cfg["game_id"] = ENV["GAME_ID_#{key.upcase}"] if ENV["GAME_ID_#{key.upcase}"] }
 
 # --- PLATAFORMA ---
 # Sem argumento: pacote limpo em standalone-build/ (sem SDK). --platform=NOME: pacote com o SDK daquele portal em

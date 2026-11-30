@@ -2,12 +2,13 @@
 // O jogo só fala com `platform`; cada portal (GameMonetize, CrazyGames...) tem um adaptador em ./adapters. Quem escolhe o adaptador é o
 // build: ele grava window.PLATFORM_NAME no index.html (ver build-standalone.rb e BUILDSTANDALONE.md). Sem isso vale "none": nada acontece.
 import crazygames from './adapters/crazygames.js';
+import gamedistribution from './adapters/gamedistribution.js';
 import gamemonetize from './adapters/gamemonetize.js';
 import gamepix from './adapters/gamepix.js';
 import none from './adapters/none.js';
 import playgama from './adapters/playgama.js';
 
-const ADAPTERS = { none, gamemonetize, crazygames, playgama, gamepix };
+const ADAPTERS = { none, gamemonetize, gamedistribution, crazygames, playgama, gamepix };
 const name = ADAPTERS[window.PLATFORM_NAME] ? window.PLATFORM_NAME : 'none';
 const adapter = ADAPTERS[name];
 
@@ -53,6 +54,21 @@ export const platform = {
     gameResult(result) { try { adapter.gameResult?.(result); } catch { } },
     onPause(fn) { pauseHandlers.push(fn); },
     onResume(fn) { resumeHandlers.push(fn); },
+    // Anúncio com recompensa (só em portais que têm): true se o jogador assistiu até o fim. Ação do jogador, sem intervalo mínimo.
+    get supportsRewarded() { return Boolean(adapter.supportsRewarded); },
+    async showRewarded() {
+        if (!adapter.supportsRewarded || adRunning) return false;
+        adRunning = true;
+        this.gameplayStop();
+        setPaused(true);
+        let watched = false;
+        try { watched = await adapter.showRewarded(); } catch { }
+        console.info(`[platform] ${name}: anúncio com recompensa ${watched ? 'assistido' : 'não concluído'}`);
+        setPaused(false);
+        adRunning = false;
+        if (watched) lastAd = Date.now();
+        return watched;
+    },
     // Anúncio entre uma noite e outra. Só chame depois de uma ação do jogador (ex.: HUNT AGAIN), nunca por tempo.
     // Sempre resolve (o jogo segue mesmo se o anúncio falhar); respeita o intervalo mínimo entre anúncios.
     async showInterstitial() {

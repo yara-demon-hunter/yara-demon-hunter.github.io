@@ -179,3 +179,8 @@
 }
 .unlock-more { text-align: center; color: #94a3b8; font-size: 0.64rem; border-color: rgba(148, 163, 184, 0.25); background: rgba(8, 12, 16, 0.5); animation: none; }
 
+.start-btn-reward { background: linear-gradient(180deg, #b45309, #78350f); border-color: rgba(251, 191, 36, 0.6); color: #fef3c7; box-shadow: 0 0 22px rgba(245, 158, 11, 0.35); }
+.start-btn-reward.hidden { display: none; }
+.start-btn-reward:disabled { opacity: 0.6; }
+.daily-double { margin-top: 0.5rem; width: 100%; }
+.altar-free { margin: 0 0 0.6rem; width: 100%; }

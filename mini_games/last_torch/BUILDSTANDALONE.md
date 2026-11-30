@@ -99,6 +99,13 @@ js/platform/adapters/NOME.js   um adaptador por portal, traduz a interface para 
 - Envie `platform-builds/gamemonetize.zip` no painel deles. Para ativar o jogo é preciso **ver um anúncio completo dentro do iframe da página de upload** (botão "Verify Game"): é um passo manual.
 - Regras do portal: sem botão flutuante de "More Games", sem iframe de outro site, sem anúncio por temporizador; a descrição precisa listar modos, personagens e ondas.
 
+### GameDistribution (`--platform=gamedistribution`)
+- Mesmo desenho do GameMonetize: `GD_OPTIONS.onEvent` repete cada evento como `platform:event`; `SDK_GAME_PAUSE` pausa e `SDK_GAME_START` volta. O anúncio é `gdsdk.showAd()` (Promise).
+- **Game ID secreto**: não fica no `platforms.yml` (repositório público). Ponha em `platforms.local.yml` (ignorado pelo git) ou na variável `GAME_ID_GAMEDISTRIBUTION`. Tamanho 800x600. Adaptador ainda **não testado no portal**.
+- **Anúncio com recompensa**: botão "WATCH AD: +N EMBERS" na tela de derrota (dobra as Brasas da noite; some se o jogador zerou a noite). Adaptador: `preloadAd('rewarded')` + `showAd('rewarded')`; o prêmio só sai com o evento `SDK_REWARDED_WATCH_COMPLETE`. Só aparece em plataformas com `supportsRewarded`.
+- **Daily Reward X2**: depois de abrir o baú diário, botão "WATCH AD: DOUBLE" (uma vez por dia; `save.daily.lastGain/doubledDay`). **Free Coin**: no Altar, "WATCH AD: +30 EMBERS", 3 por dia (`save.freeEmbers`; `FREE_EMBERS` em `js/ui/altar.js`).
+- Envie `platform-builds/gamedistribution.zip` (index.html na raiz).
+
 ### CrazyGames (`--platform=crazygames`)
 - Adaptador pronto mas **ainda não testado no portal** (SDK v3: `init`, `gameplayStart/Stop`, `requestAd('midgame')`). Confira com a documentação deles antes de enviar.
 

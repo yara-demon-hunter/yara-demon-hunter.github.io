@@ -1,6 +1,7 @@
 import { DAILY_REWARDS, claimDaily, dailyStatus, hoursToMidnight } from '../../data_model/daily.js';
 import { save, persist } from '../core/save.js';
 import { audio } from '../core/state.js';
+import { platform } from '../platform/platform.js';
 import { showToast } from './banner.js';
 
 // --- BAÚ DIÁRIO (faixa) ---
@@ -41,6 +42,10 @@ function paint(box) {
         </button>`;
         return;
     }
+    // Daily Reward X2: anúncio com recompensa (só em portal que tem) dobra o baú de hoje, uma vez por dia
+    const gain = save.daily?.lastGain ?? 0;
+    const canDouble = platform.supportsRewarded && gain > 0 && save.daily?.doubledDay !== save.daily?.lastDay;
+    const doubleBtn = canDouble ? `<button class="start-btn start-btn-reward daily-double" type="button">▶ WATCH AD: DOUBLE (+${gain})</button>` : '';
     const big = status.nextDay === 7 && DAILY_REWARDS[6] > DAILY_REWARDS[0] ? ' · the BIG chest' : '';       // só se o dia 7 pagar mais que o dia 1
     box.innerHTML = `<div class="daily-card daily-done">
         <div class="daily-head">
@@ -49,6 +54,7 @@ function paint(box) {
             <span class="daily-timer" title="Time until the next chest">⏳ ${hoursToMidnight()}h</span>
         </div>
         <div class="daily-days">${days(status)}</div>
+        ${doubleBtn}
     </div>`;
 }
 
@@ -63,6 +69,7 @@ function claim() {
     const status = dailyStatus(save);
     const gained = claimDaily(save);
     if (!gained) return;
+    save.daily.lastGain = gained;
     persist();
     audio.init();
     audio.playLevelUp?.();
@@ -71,10 +78,23 @@ function claim() {
     onClaim?.();
 }
 
+async function doubleChest() {
+    const gain = save.daily?.lastGain ?? 0;
+    if (!gain || save.daily.doubledDay === save.daily.lastDay) return;
+    if (!await platform.showRewarded()) return showToast('🎁', 'No reward', 'Watch the whole ad to double the chest');
+    save.daily.doubledDay = save.daily.lastDay;
+    save.embers += gain;
+    persist();
+    showToast('🎁', 'Chest doubled', `+${gain} embers`);
+    renderDaily();
+    onClaim?.();
+}
+
 export function setupDaily(refresh) {
     onClaim = refresh;
     BOXES.forEach(id => document.getElementById(id)?.addEventListener('click', (e) => {
         if (e.target.closest('.daily-open')) claim();
+        else if (e.target.closest('.daily-double')) doubleChest();
     }));
     renderDaily();
 }

@@ -301,6 +301,29 @@ function countUp(el, to, ms = 800, prefix = '') {
     requestAnimationFrame(step);
 }
 
+// Anúncio com recompensa: dobra as Brasas da noite (uma vez por tela final, só em portal que tem o anúncio e só para quem não zerou)
+function setupRewardButton(earned, reason) {
+    const btn = document.getElementById('btnRewardEmbers');
+    const show = platform.supportsRewarded && reason !== 'DAWN' && earned > 0;
+    btn.classList.toggle('hidden', !show);
+    btn.disabled = false;
+    if (!show) return;
+    btn.textContent = `▶ WATCH AD: +${earned} EMBERS`;
+    btn.onclick = async () => {
+        btn.disabled = true;
+        if (await platform.showRewarded()) {
+            save.embers += earned;
+            persist();
+            btn.classList.add('hidden');
+            renderAltarLink();
+            showToast('🔥', 'Embers doubled', `+${earned} embers`);
+        } else {
+            btn.disabled = false;
+            showToast('🔥', 'No reward', 'Watch the whole ad to get the embers');
+        }
+    };
+}
+
 // Fim da noite: a conta das Brasas linha por linha, contando com o "tic" da moeda (o mesmo do resultado da onda), o total,
 // os recordes da noite batidos (NEW BEST) e o que dá para comprar no Altar (o botão leva até lá)
 const EMBER_ROW_MS = 420;
@@ -591,6 +614,7 @@ export function triggerGameOver(reason) {
     }
 
     renderEmbers(embersEarned);
+    setupRewardButton(embersEarned, reason);
     renderDaily();
     renderGoal();
     renderSummaryActions(reason);
