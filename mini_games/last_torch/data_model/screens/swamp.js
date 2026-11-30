@@ -14,11 +14,12 @@ export const SCREEN = {
         { type: 'BLOATER', from: 2 },
         { type: 'BOG_SLIME', from: 1 },
         { type: 'BOG_TOAD', from: 1 },
+        { type: 'MIRE_GHOUL', from: 2 },
         { type: 'MOTH', from: 2 },
         { type: 'TREANT', from: 3 },
         { type: 'WITCH', from: 3 }
     ],
-    elites: ['BOG_SLIME', 'BLOATER', 'BOG_TOAD', 'WITCH', 'MOTH'],
+    elites: ['BOG_SLIME', 'BLOATER', 'BOG_TOAD', 'MIRE_GHOUL', 'WITCH', 'MOTH'],
     minibosses: ['TREANT', 'BLOATER', 'WITCH'],
     hordes: ['BOG_SLIME', 'MOTH']
 };

@@ -78,6 +78,8 @@ export const MONSTER_SPRITES_25D = {
     RIVER_EEL: { extent: 24, bakeSeconds: 1, playSeconds: 0.8, speed: 80 },
     DROWNED: { extent: 18, bakeSeconds: 1, playSeconds: 1.1, speed: 36 },
     BOG_TOAD: { extent: 19, bakeSeconds: 1, playSeconds: 0.7, speed: 48, hopAmount: 0.55, hopHz: 2.2 },
+    MIRE_GHOUL: { extent: 21, bakeSeconds: 1, playSeconds: 1, speed: 34 },
+    HOODED_SHADE: { extent: 20, bakeSeconds: 1, playSeconds: 1.2, speed: 52 },
     BOG_SLIME: { extent: 17, bakeSeconds: 1, playSeconds: 1, speed: 26 },
     SKELETON_WARRIOR: { extent: 20, bakeSeconds: 1 / 1.8, playSeconds: 0.7, speed: 50, attackLive: true },
     SKELETON_ARCHER: { extent: 19, bakeSeconds: 1 / 1.8, playSeconds: 0.9, speed: 32, attackLive: true },

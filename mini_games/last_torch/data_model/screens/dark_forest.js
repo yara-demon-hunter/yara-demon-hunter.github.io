@@ -14,8 +14,9 @@ export const SCREEN = {
         { type: 'SHADOW_WOLF', from: 2 },
         { type: 'SKELETON', from: 1 },
         { type: 'SKELETON_CRAWLER', from: 1 },
+        { type: 'HOODED_SHADE', from: 2 },
         { type: 'TREANT', from: 3 }
     ],
-    elites: ['SKELETON', 'VAMPIRE', 'SHADOW_WOLF', 'SKELETON_CRAWLER', 'BAT'],
+    elites: ['SKELETON', 'VAMPIRE', 'SHADOW_WOLF', 'SKELETON_CRAWLER', 'BAT', 'HOODED_SHADE'],
     hordes: ['SKELETON', 'BAT']
 };

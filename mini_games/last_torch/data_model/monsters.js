@@ -416,6 +416,42 @@ Object.assign(MONSTER_MODELS, {
         xpRewardBase: 22,
         xpRewardPerTurn: 3
     },
+    // Carniçal do Brejo (tela do pântano, 29/11/2026): corcunda podre e úmido que vem arrastando as garras; lento, aguenta bastante e bate forte de perto.
+    MIRE_GHOUL: {
+        spawnWeight: 0.2,
+        hpBase: 130,
+        hpPerTurn: 18,
+        speedMin: 34,
+        speedMax: 44,
+        radius: 15,
+        color: '#4f6038',
+        damage: 20,
+        initialShootCooldownSeconds: 2,
+        shootCooldownSeconds: 2,
+        scoreReward: 34,
+        goldBase: 13,
+        goldVariance: 0.5,
+        xpRewardBase: 24,
+        xpRewardPerTurn: 3
+    },
+    // Vulto Encapuzado (tela da floresta, 29/11/2026): figura de capuz que flutua rápido e frágil, surge da sombra para emboscar. Primeiro palpite de números.
+    HOODED_SHADE: {
+        spawnWeight: 0.22,
+        hpBase: 60,
+        hpPerTurn: 10,
+        speedMin: 58,
+        speedMax: 72,
+        radius: 13,
+        color: '#1e1a2e',
+        damage: 18,
+        initialShootCooldownSeconds: 2,
+        shootCooldownSeconds: 2,
+        scoreReward: 32,
+        goldBase: 12,
+        goldVariance: 0.5,
+        xpRewardBase: 22,
+        xpRewardPerTurn: 3
+    },
     // Lodo Vivo (tela do pântano): lento e mole, aguenta pancada.
     BOG_SLIME: {
         spawnWeight: 0.4,

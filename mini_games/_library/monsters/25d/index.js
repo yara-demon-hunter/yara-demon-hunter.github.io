@@ -54,6 +54,10 @@ import { RIVER_EEL_25D_VISUALS } from './river_eel/river_eel25d_visual.js';
 import { renderRiverEel25D } from './river_eel/river_eel25d.js';
 import { BOG_TOAD_25D_VISUALS } from './bog_toad/bog_toad25d_visual.js';
 import { renderBogToad25D } from './bog_toad/bog_toad25d.js';
+import { MIRE_GHOUL_25D_VISUALS } from './mire_ghoul/mire_ghoul25d_visual.js';
+import { renderMireGhoul25D } from './mire_ghoul/mire_ghoul25d.js';
+import { HOODED_SHADE_25D_VISUALS } from './hooded_shade/hooded_shade25d_visual.js';
+import { renderHoodedShade25D } from './hooded_shade/hooded_shade25d.js';
 import { BOG_SLIME_25D_VISUALS } from './bog_slime/bog_slime25d_visual.js';
 import { renderBogSlime25D } from './bog_slime/bog_slime25d.js';
 import { ZOMBIE_25D_VISUALS } from './zombie/zombie25d_visual.js';
@@ -93,6 +97,8 @@ export const MONSTERS_25D = {
     zombie_crawler: { visuals: ZOMBIE_CRAWLER_25D_VISUALS, render: renderZombieCrawler25D },
     bog_slime: { visuals: BOG_SLIME_25D_VISUALS, render: renderBogSlime25D },
     bog_toad: { visuals: BOG_TOAD_25D_VISUALS, render: renderBogToad25D },
+    mire_ghoul: { visuals: MIRE_GHOUL_25D_VISUALS, render: renderMireGhoul25D },
+    hooded_shade: { visuals: HOODED_SHADE_25D_VISUALS, render: renderHoodedShade25D },
     river_eel: { visuals: RIVER_EEL_25D_VISUALS, render: renderRiverEel25D },
     skeleton_archer: { visuals: SKELETON_ARCHER_25D_VISUALS, render: renderSkeletonArcher25D },
     skeleton_warrior: { visuals: SKELETON_WARRIOR_25D_VISUALS, render: renderSkeletonWarrior25D },

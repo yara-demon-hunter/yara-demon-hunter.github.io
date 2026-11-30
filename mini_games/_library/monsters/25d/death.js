@@ -145,6 +145,27 @@ export const MONSTER_DEATH = {
         fall: { seconds: 1.1, tiltSeconds: 0.35, tilt: 1.5, shake: 0.06, sink: 0.35, pivot: 0.45, squash: 0.5, fade: 0.4 },
         dust: { radius: 1.5, seconds: 0.35, width: 3, color: '#a3e635' }
     },
+    // Carniçal do Brejo (29/11/2026): desaba de bruços, vira lodo e solta lascas de osso e trapos podres
+    mire_ghoul: {
+        groups: [
+            { count: 11, colors: ['#4f6038', '#86995c', '#2d3a22'], shape: 'drop', size: 1.2, lift: 1.2 },
+            { count: 6, colors: ['#b0e848', '#d4ff3d'], shape: 'drop', size: 0.7, lift: 1.5 },
+            { count: 4, colors: ['#ddd5b8', '#b9b09a'], shape: 'bone', size: 0.8 },
+            { count: 3, colors: ['#4b3b29', '#2f2418'], shape: 'cloth', size: 1 }
+        ],
+        stain: 'rgba(22, 32, 12, 0.62)',
+        fall: { seconds: 1.1, tiltSeconds: 0.4, tilt: 1.4, shake: 0.06, sink: 0.4, pivot: 0.45, squash: 0.55, fade: 0.4 },
+        dust: { radius: 1.6, seconds: 0.4, width: 3, color: '#b0e848' }
+    },
+    // Vulto Encapuzado: o manto se desfaz em trapos escuros e fumaça roxa, sem corpo
+    hooded_shade: {
+        groups: [
+            { count: 9, colors: ['#1e1a2e', '#3a3452', '#0f0c1b'], shape: 'cloth', size: 1.2, gravity: 0.5, life: 1.3 },
+            { count: 6, colors: ['#a855f7', '#6d28d9'], shape: 'shard', size: 0.7, gravity: 0.3, life: 1.1 },
+            { count: 3, colors: ['#ff3b5c', '#f43f5e'], shape: 'ember', size: 0.7 }
+        ],
+        stain: 'rgba(16, 8, 30, 0.5)'
+    },
     // Lodo vivo: espirra para todo lado em gotas grandes e uma mancha larga
     bog_slime: {
         groups: [

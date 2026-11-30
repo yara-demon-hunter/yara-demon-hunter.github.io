@@ -40,6 +40,8 @@ export const MONSTER_SPAWN = {
     river_eel: splash(0.9, 'rgba(56, 189, 248, 0.9)', { size: 1.9 }),
     drowned: splash(1.1, 'rgba(94, 160, 180, 0.9)', { size: 1.7, rise: 1.2 }),
     bog_toad: ooze(0.9, 'rgba(120, 170, 70, 0.9)'),
+    mire_ghoul: ooze(1, 'rgba(150, 190, 60, 0.9)', { size: 1.8 }),             // sai da lama (carniçal do pântano)
+    hooded_shade: smoke(0.9, 'rgba(90, 70, 150, 0.85)', { size: 1.7 }),         // surge da sombra, numa fumaça roxa
     bog_slime: ooze(1, 'rgba(110, 190, 70, 0.9)', { size: 1.9 }),
     armored_zombie: grave(1.4, 'rgba(120, 100, 70, 0.9)', { size: 2.4, rise: 1.6 }),
     zombie_crawler: grave(1.3, 'rgba(120, 100, 70, 0.9)', { size: 1.8, rise: 1.2 }),
