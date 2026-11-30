@@ -89,13 +89,13 @@ export const ROWAN = {
         // --- CARGA E DURAÇÃO (toda Fúria tem; é o que cada personagem ajusta no seu jeito de carregar) ---
         chargePerHit: 3,            // carga da barra por monstro atingido pela lâmina (a barra tem 100)
         knifeChargePerHit: 3,      // carga da barra por monstro atingido pela ADAGA (a bola de energia / a rosa): igual à da lâmina, para o especial vir mais fácil
-        durationSeconds: 8,        // quanto dura com a skill Fury no nível 1
+        durationSeconds: 4,        // quanto dura com a skill Fury no nível 1
         durationPerLevel: 0.5,      // segundos a mais por nível da skill Fury
-        damageBonusPerLevel: 0.12,  // dano da lâmina durante a Fúria: +12% por nível da skill Fury
+        damageBonusPerLevel: 0.12,  // +12% por nível da skill Fury no dano da LÂMINA durante a Fúria (os pulsos das folhas são magia: este bônus não os soma)
         color: '#166534',           // cor do corte de cena
-        damageReduction: 0.25,
+        damageReduction: 1.00,
         radius: 58,
-        damage: 0.4,                // multiplicador do dano da lâmina por pulso
+        damage: 0.75,                // dano de cada pulso das folhas = dano de MAGIA (magicDamage x spellDamage) x este número (js/systems/fury.js: getSpellDamage() * damage); não usa o dano da lâmina
         tickSeconds: 0.5,
         slow: 0.35                  // inimigos afetados se movem 35% mais devagar
     },

@@ -22,7 +22,7 @@ export const BOSS_STATS = {
     //                    vida    dano  velocidade  physicalDef  magicDef      (onda em que aparece)
     AZAEL:               { hp: 3500,   damage: 4.7,  speed: 100, physicalDef: 0.25, magicDef: 0.10 },   // 3  · Dark Forest   (o rival de quem joga de Demon Hunter, Rowan, Brutos...)
     DEMON_HUNTER:        { hp: 3500,   damage: 4.7,  speed: 70,  physicalDef: 0.20, magicDef: 0.15 },   // 3  · quando você joga de Azael, o rival é o Demon Hunter
-    RIVER_SPIRIT:        { hp: 10000,  damage: 8.0,  speed: 50,  physicalDef: 0.15, magicDef: 0.15 },   // 6  · River Crossing
+    RIVER_SPIRIT:        { hp: 10000,  damage: 8.0,  speed: 50,  physicalDef: 0.15, magicDef: 0.30 },   // 6  · River Crossing
     SLIZORK:             { hp: 17000,  damage: 25.0, speed: 50,  physicalDef: 0.30, magicDef: 0.10 },   // 9  · Swamp
     GRAVE_KING:          { hp: 35000,  damage: 45.0, speed: 60,  physicalDef: 0.25, magicDef: 0.10 },   // 12 · Graveyard
     BRUTOS:              { hp: 60000,  damage: 53.4, speed: 50,  physicalDef: 0.30, magicDef: 0.00 },   // 15 · Village

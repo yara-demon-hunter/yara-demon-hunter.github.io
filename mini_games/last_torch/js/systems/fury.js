@@ -2,7 +2,7 @@ import { executeBladeSlash } from './combat.js';
 import { startMove } from './moves.js';
 import { audio, joystick, player, state } from '../core/state.js';
 import { dealDamage } from './damage.js';
-import { addNumber, addShockwave, createExplosion, hitStop, screenFlash, shakeScreen, zoomPunch } from './effects.js';
+import { addFloater, addNumber, addShockwave, createExplosion, hitStop, screenFlash, shakeScreen, zoomPunch } from './effects.js';
 import { getBladeDamage, getMaxPlayerHp, getSpellDamage } from './stats.js';
 import { feedTorch } from './torch.js';
 import { mod } from './modifiers.js';
@@ -112,6 +112,7 @@ export function startFury(fury) {
         run.timer = 0;
         addShockwave(player.x, player.y, { radius: 52, color: '#166534', width: 10, seconds: 0.65 });
         createExplosion(player.x, player.y, '#14532d', 20);
+        if (fury.damageReduction >= 1) addFloater(player.x, player.y - 46, 'UNTOUCHABLE', '#4ade80');      // o escudo de folhas anula todo o dano: o aviso sobe do herói, como o PERFECT DODGE
     } else if (fury.kind === 'consecration') {
         run.timer = 0;
         run.heal = 0;
