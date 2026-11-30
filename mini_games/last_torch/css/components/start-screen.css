@@ -377,7 +377,7 @@
 .hs-paths { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.4rem; margin-top: 0.35rem; font-family: 'Inter', sans-serif; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.06em; }
 .hs-path { padding: 0.08rem 0.4rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.3); color: #94a3b8; }
 .hs-path.is-plus { color: var(--tone); border-color: color-mix(in srgb, var(--tone) 60%, transparent); background: color-mix(in srgb, var(--tone) 12%, transparent); }
-.hs-path.is-no { color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+.hs-path.is-no { color: #94a3b8; border-color: rgba(148, 163, 184, 0.28); font-weight: 600; }
 .hs-path.is-all { color: #fde68a; border-color: rgba(253, 230, 138, 0.4); }
 @media (max-height: 520px) and (orientation: landscape) {
     .hs-paths { margin-top: 0.2rem; font-size: 0.46rem; }

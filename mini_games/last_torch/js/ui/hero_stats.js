@@ -167,12 +167,26 @@ export function renderHeroStats() {
             : '';
         return `<div class="hs-row"${title ? ` title="${title}" aria-label="${title}"` : ''}><span>${stat.label}</span><div class="hs-bar"><i style="width:${percent}%"></i></div></div>`;
     }).join('');
-    // Caminhos da árvore: o ramo de afinidade (+5%) e os proibidos, numa linha só
+    // Caminhos da árvore, compacto (29/11/2026): os ramos com bônus viram UMA etiqueta ("Blade · Flame · Shadow +3% DMG") e os proibidos, outra ("NO Curse · Light · Nature").
+    // Antes eram uma etiqueta por ramo (até 6), ocupando duas linhas do painel. Bônus diferentes entre si, ou com texto próprio, continuam em etiquetas separadas
     const pathName = (k) => TREE_BRANCHES[k].name;
+    const label = (k) => pathName(k).charAt(0) + pathName(k).slice(1).toLowerCase();
     const sealed = (hero.sealedBranches ?? []);
-    const paths = hero.affinity || sealed.length
-        ? `${hero.affinity ? `<span class="hs-path is-plus" style="--tone:${TREE_BRANCHES[hero.affinity].color}">${TREE_BRANCHES[hero.affinity].icon} ${hero.affinityText ? `${TREE_BRANCHES[hero.affinity].path}: ${hero.affinityText}` : `${pathName(hero.affinity)} ${hero.affinityMods ? affinityLabel(hero) : `${affinityLabel(hero)} DMG`}`}</span>` : ''}${(hero.extraAffinities ?? []).map(k => `<span class="hs-path is-plus" style="--tone:${TREE_BRANCHES[k].color}">${TREE_BRANCHES[k].icon} ${pathName(k)} +${Math.round(AFFINITY_BONUS * 100)}% DMG</span>`).join('')}${Object.entries(hero.affinityBonuses ?? {}).map(([k, b]) => `<span class="hs-path is-plus" style="--tone:${TREE_BRANCHES[k].color}">${TREE_BRANCHES[k].icon} ${pathName(k)} +${Math.round(b * 100)}% DMG</span>`).join('')}${sealed.map(k => `<span class="hs-path is-no">⛔ ${pathName(k)}</span>`).join('')}`
-        : '<span class="hs-path is-all">✦ ALL PATHS OPEN</span>';
+    const bonuses = [];          // { k, text }: text = o bônus escrito; custom = texto próprio do herói (vale como está)
+    if (hero.affinity) {
+        bonuses.push(hero.affinityText
+            ? { k: hero.affinity, custom: `${TREE_BRANCHES[hero.affinity].path}: ${hero.affinityText}` }
+            : { k: hero.affinity, text: hero.affinityMods ? affinityLabel(hero) : `${affinityLabel(hero)} DMG` });
+    }
+    (hero.extraAffinities ?? []).forEach(k => bonuses.push({ k, text: `+${Math.round(AFFINITY_BONUS * 100)}% DMG` }));
+    Object.entries(hero.affinityBonuses ?? {}).forEach(([k, bonus]) => bonuses.push({ k, text: `+${Math.round(bonus * 100)}% DMG` }));
+    const groups = new Map();
+    bonuses.filter(b => !b.custom).forEach(b => groups.set(b.text, [...(groups.get(b.text) ?? []), b.k]));
+    const chips = [];
+    bonuses.filter(b => b.custom).forEach(b => chips.push(`<span class="hs-path is-plus" style="--tone:${TREE_BRANCHES[b.k].color}" title="Skill paths this hero is stronger in">${b.custom}</span>`));
+    groups.forEach((keys, text) => chips.push(`<span class="hs-path is-plus" style="--tone:${keys.length === 1 ? TREE_BRANCHES[keys[0]].color : '#fdba74'}" title="Skill paths this hero is stronger in">${keys.map(label).join(' · ')} ${text}</span>`));
+    if (sealed.length) chips.push(`<span class="hs-path is-no" title="Skill paths that belong to other heroes">No ${sealed.map(label).join(' · ')}</span>`);
+    const paths = chips.length ? chips.join('') : '<span class="hs-path is-all">ALL PATHS OPEN</span>';
     // O nome do herói fica aqui (os cartões viraram só retratos)
     panel.innerHTML = `<div class="hs-bars">${rows}</div><div class="hs-paths">${paths}</div>`
         + (hero.perk ? `<div class="hs-perk"><strong>${hero.perk.name}</strong><span>${hero.perk.text}</span></div>` : '');
