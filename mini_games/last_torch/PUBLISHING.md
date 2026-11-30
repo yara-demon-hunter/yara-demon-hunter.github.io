@@ -59,8 +59,16 @@ Yes. Your progress is saved in your browser, so you can continue your hunt later
 This is the free demo of Demon Hunter: The Last Torch. It covers the first region, up to the first boss. If you enjoy it, the full game has all 6 regions, every boss and every hero.
 
 ## Tags / genres
-
-dark fantasy, tower defense, action, roguelite, survival, skill tree, pixel art, top-down, bosses, horde survival, mobile friendly
+- Action
+- Adventure (SEMI!)
+- Tower Defense
+- Dark Fantasy
+- Roguelite
+- Horde Survival
+- Skill tree
+- Pixel Art
+- Top-Down
+ ,  , , , , skill tree, pixel art, top-down, bosses, horde survival, mobile friendly
 
 ## Video
 
