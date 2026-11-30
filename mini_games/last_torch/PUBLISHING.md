@@ -8,6 +8,10 @@ Demon Hunter: The Last Torch
 
 Hold the torch, survive the night. A dark fantasy tower defense with skill-tree progression, bosses and unlockable heroes.
 
+## Short Description
+
+Combine powerful skills from different skill trees, fight through deadly regions, defeat powerful bosses, unlock memorable heroes, complete achievements, and defend your torch against relentless monster hordes until the very last moment. Can you survive until dawn without letting the light go out?
+
 ## Description
 
 The night is closing in. Keep your torch burning, face relentless monster hordes, and survive until dawn!
@@ -29,9 +33,18 @@ How long can you survive before the light goes out?
 
 ## How to play (Instructions)
 
-**Controls (Desktop):** Move by directing the mouse, left-click to throw daggers (hold to charge), Space/Shift/right-click to dash, Esc/P to pause, and Enter to restart after game over. WASD and arrow keys can be enabled in Settings.
+**Controls (Desktop):**
+- Move: Move your mouse to direct your character.
+- Attack: Left-click to throw daggers. Hold to charge your attack.
+- Dash: Press Space, Shift or right-click to dodge.
+- Pause: Press Esc or P.
+- Restart: Press Enter after Game Over.
+- You can also enable WASD or arrow keys for movement in Settings.
 
-**Controls (Mobile):** Use the left joystick to move, the dagger button to aim and attack, and the dash button to dodge.
+**Controls (Mobile):** 
+- **Move:** Use the left joystick to move your character.
+- **Attack:** Use the dagger button to aim and attack.
+- **Dash:** Tap the dash button to dodge attacks.
 
 ## FAQ
 
