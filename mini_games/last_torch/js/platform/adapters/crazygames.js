@@ -18,8 +18,8 @@ export default {
     loadingDone() { usable().then(s => { try { s?.game.loadingStop(); } catch { } }); },
     gameplayStart() { usable().then(s => { try { s?.game.gameplayStart(); } catch { } }); },
     gameplayStop() { usable().then(s => { try { s?.game.gameplayStop(); } catch { } }); },
-    // Vitória: o "momento feliz" do portal
-    gameResult({ victory }) { if (victory) usable().then(s => { try { s?.game.happytime(); } catch { } }); },
+    happytime() { usable().then(s => { try { s?.game.happytime(); } catch { } }); },
+    gameResult({ victory }) { if (victory) this.happytime(); },
     showInterstitial() { return requestAd('midgame'); },
     showRewarded() { return requestAd('rewarded'); }
 };

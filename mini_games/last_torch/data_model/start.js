@@ -9,6 +9,6 @@
 // de chegar. Da segunda noite em diante o duelo vem inteiro. 0 = sem corte.
 export const START = {
     firstNightDuelLines: 1,
-    skipMenuOnFirstVisit: false,    // 19/11/2026: desligado a pedido do dono (a tela de seleção deixa o jogador curioso pelos outros heróis)
+    skipMenuOnFirstVisit: true,     // 01/12/2026: ligado de novo (CrazyGames: jogador novo direto na partida). Desligado em 19/11/2026 para a tela de seleção mostrar os outros heróis
     quickPickDefault: false
 };

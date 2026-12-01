@@ -291,6 +291,7 @@ function endWaveReplay(won) {
 
 // --- BOSS MORTO ---
 export function onBossKilled(e, model) {
+    platform.happyMoment();
     hitStop(0.14);
     slowMotion(0.22, 1);
     shakeScreen(22);

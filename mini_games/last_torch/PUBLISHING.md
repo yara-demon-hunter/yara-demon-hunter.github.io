@@ -42,9 +42,9 @@ How long can you survive before the light goes out?
 - You can also enable WASD or arrow keys for movement in Settings.
 
 **Controls (Mobile):** 
-- **Move:** Use the left joystick to move your character.
-- **Attack:** Use the dagger button to aim and attack.
-- **Dash:** Tap the dash button to dodge attacks.
+- Move: Use the left joystick to move your character.
+- Attack: Use the dagger button to aim and attack.
+- Dash: Tap the dash button to dodge attacks.
 
 ## FAQ
 

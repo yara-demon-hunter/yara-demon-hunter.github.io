@@ -395,7 +395,26 @@ export function openMapView() {
     }, { canReplay: false, duringHunt: from === 'PLAYING' });
 }
 
+// No portal a rede é mais lenta: o mapa (440 KB) e os retratos só começavam a baixar quando o mapa abria, e as estrelas, o herói e o resto
+// apareciam antes da imagem. Aqui tudo baixa em segundo plano, logo depois que a caçada já está rodando.
+const preloaded = [];
+function preloadMapImages() {
+    const model = HEROES[save.hero]?.model ?? 'hunter';
+    const urls = new Set([CAMPAIGN.map.src, HEROES[save.hero]?.portraitImage ?? HERO_FALLBACK]);
+    for (let wave = 1; wave <= CAMP.wavesPerScreen * CAMPAIGN.screens.length; wave++) {
+        const type = chooseBossType(wave, model);
+        if (type && BOSS_MODELS[type]) urls.add(bossPortrait(type));
+    }
+    urls.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+        img.decode?.().catch(() => {});
+        preloaded.push(img);                         // guarda a referência: o navegador não solta a imagem do cache
+    });
+}
+
 export function setupMapScreen() {
+    setTimeout(preloadMapImages, 5000);
     document.getElementById('btnMap').addEventListener('click', openMapView);
     document.getElementById('btnCampMap').addEventListener('click', openMapView);
     window.addEventListener('keydown', (e) => { if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) openMapView(); });

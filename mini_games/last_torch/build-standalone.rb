@@ -119,7 +119,7 @@ end
 if bundle
   out = build_output.join("game.min.js")
   ok = system(esbuild, source_game.join("js/game.js").to_s, "--bundle", "--minify", "--format=esm", "--target=es2020",
-              "--legal-comments=none", "--log-level=warning", "--outfile=#{out}")
+              "--legal-comments=none", "--charset=ascii", "--log-level=warning", "--outfile=#{out}")
   abort "esbuild failed" unless ok && out.file?
   # Os módulos soltos não são mais necessários: só ficam css, imagens e o bundle (o código está dentro dele)
   %w[js library data_model].each do |directory|
@@ -130,7 +130,7 @@ if bundle
   # (escritos a partir de css/base e css/components) são ajustados aqui para css/.
   css_out = build_output.join("css/game.css")
   ok = system(esbuild, source_game.join("css/game.css").to_s, "--bundle", "--minify", "--external:*.webp", "--external:*.png",
-              "--external:*.woff2", "--log-level=warning", "--outfile=#{css_out}")
+              "--external:*.woff2", "--charset=ascii", "--log-level=warning", "--outfile=#{css_out}")
   abort "esbuild (css) failed" unless ok && css_out.file?
   css = css_out.read.gsub("url(../fonts/", "url(fonts/").gsub("url(../../images/", "url(../images/")
   abort "CSS: unexpected relative url left" if css.match?(%r{url\(\.\./\.\./|url\(\.\./fonts/|@import})
@@ -149,6 +149,10 @@ if bundle
   fonts = %w[inter-latin cinzel-latin].map { |name| %(    <link rel="preload" href="./css/fonts/#{name}.woff2" as="font" type="font/woff2" crossorigin>\n) }
   html = html.sub("</head>", %(    <link rel="modulepreload" href="./game.min.js">\n#{fonts.join}</head>))
 end
+# Portais que servem o HTML com outra codificação (o 🔥 virava "����"): fora de <script>/<style>, todo caractere não-ASCII vira entidade numérica
+html = html.split(%r{(<script\b.*?</script>|<style\b.*?</style>)}m).each_slice(2).map { |text, block|
+  text.gsub(/[^\x00-\x7F]/) { |c| "&#x#{c.ord.to_s(16)};" } + block.to_s
+}.join
 build_output.join("index.html").write(html)
 # Arquivos que o SDK da plataforma pede ao lado do index.html (ex.: playgama-bridge-config.json); vêm de "files:" em platforms.yml
 (platform&.dig("files") || {}).each { |name, content| build_output.join(name).write(content) }

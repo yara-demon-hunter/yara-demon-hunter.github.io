@@ -182,5 +182,6 @@
 .start-btn-reward { background: linear-gradient(180deg, #b45309, #78350f); border-color: rgba(251, 191, 36, 0.6); color: #fef3c7; box-shadow: 0 0 22px rgba(245, 158, 11, 0.35); }
 .start-btn-reward.hidden { display: none; }
 .start-btn-reward:disabled { opacity: 0.6; }
-.daily-double { margin-top: 0.5rem; width: 100%; }
-.altar-free { margin: 0 0 0.6rem; width: 100%; }
+.start-btn.start-btn-reward { padding: 0.5rem 1.1rem; font-size: 0.78rem; letter-spacing: 0.08em; border-radius: 999px; }
+.start-btn.daily-double, .start-btn.altar-free { display: block; width: auto; max-width: 100%; margin: 0.5rem auto 0; }
+.start-btn.altar-free { margin: 0 auto 0.6rem; }

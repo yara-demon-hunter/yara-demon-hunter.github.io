@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estúdio ao vivo · Ateliê</title>
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #0c0a06; color: #d6cfbf; font-family: system-ui, sans-serif; }
+        header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px; background: #120f09; border-bottom: 1px solid #2a2418; }
+        header h1 { margin: 0; font-size: 18px; color: #fde68a; }
+        #status { font-size: 13px; color: #a39b86; }
+        #status.err { color: #f87171; }
+        .live { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #4ade80; }
+        .live.flash { background: #fbbf24; }
+        main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px; }
+        @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+        .pane { background: #17140d; border: 1px solid #2a2418; border-radius: 12px; padding: 8px; text-align: center; }
+        .pane h2 { margin: 2px 0 6px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #fbbf24; }
+        canvas, #ref img { width: 100%; max-height: 70vh; object-fit: contain; background: radial-gradient(circle at 50% 35%, #2a2418, #0f0c07); border-radius: 8px; }
+        canvas { aspect-ratio: 1; }
+        .ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; margin-top: 8px; font-size: 13px; color: #a39b86; }
+        .ctl input[type=range] { width: 160px; }
+        #note { padding: 0 16px 16px; font-size: 13px; color: #a39b86; line-height: 1.5; }
+        #ref .empty { padding: 40px 10px; color: #7a725f; font-size: 13px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <!-- Estúdio ao vivo: a página relê studio/current.js a cada 3 s (só recarrega se o arquivo mudou) e mostra o modelo girando e animando,
+         ao lado da imagem de referência (studio/reference.png ou .webp/.jpg). Precisa de servidor: python3 mini_games/_library/tools/serve.py -> http://localhost:8010/_library/tools/studio.html -->
+    <header>
+        <h1>Estúdio ao vivo</h1>
+        <a href="lab/guerreiro_foto.html" style="color:#fbbf24;font-size:13px">Ver o 3D novo (Three.js) →</a>
+        <span id="status"><i class="live" id="dot"></i><span id="statusText">carregando...</span></span>
+    </header>
+    <main>
+        <section class="pane"><h2 id="modelName">Modelo</h2>
+            <canvas id="cv" width="800" height="800"></canvas>
+            <div class="ctl">
+                <label>Giro <input id="yaw" type="range" min="0" max="360" value="25"></label>
+                <label><input id="auto" type="checkbox"> girar sozinho</label>
+                <label>Câmera <input id="pitch" type="range" min="0" max="85" value="30"></label>
+                <label>Animação <select id="anim"><option value="idle">parado</option><option value="walk" selected>andando</option><option value="attack">atacando</option></select></label>
+            </div>
+        </section>
+        <section class="pane"><h2>Referência</h2><div id="ref"></div></section>
+    </main>
+    <p id="note"></p>
+    <script type="module">
+        import { Scene } from './studio/kit3d.js';
+        const REFRESH_MS = 3000;
+        const $ = (id) => document.getElementById(id);
+        const cv = $('cv'), ctx = cv.getContext('2d');
+        let model = null, lastText = null, lastOk = null;
+
+        async function refresh() {
+            try {
+                const text = await (await fetch('./studio/current.js', { cache: 'no-store' })).text();
+                if (text !== lastText) {
+                    model = await import(`./studio/current.js?v=${Date.now()}`);
+                    lastText = text;
+                    $('modelName').textContent = model.meta?.name ?? 'Modelo';
+                    $('note').textContent = model.meta?.note ?? '';
+                    $('dot').classList.add('flash'); setTimeout(() => $('dot').classList.remove('flash'), 900);
+                }
+                lastOk = new Date();
+                $('status').classList.remove('err');
+                $('statusText').textContent = `atualizado às ${lastOk.toLocaleTimeString('pt-BR')} · confere a cada 3 s`;
+            } catch (e) {
+                $('status').classList.add('err');
+                $('statusText').textContent = `erro no current.js: ${e.message}`;
+            }
+        }
+        setInterval(refresh, REFRESH_MS); refresh();
+
+        // referência: o primeiro arquivo que existir
+        (async () => {
+            for (const ext of ['png', 'webp', 'jpg', 'jpeg']) {
+                const r = await fetch(`./studio/reference.${ext}`, { method: 'HEAD' }).catch(() => null);
+                if (r?.ok) { $('ref').innerHTML = `<img alt="referência" src="./studio/reference.${ext}?v=${Date.now()}">`; return; }
+            }
+            $('ref').innerHTML = '<div class="empty">Sem imagem de referência ainda.<br>Salve uma como <code>studio/reference.png</code> nesta pasta.</div>';
+        })();
+
+        let t0 = performance.now(), autoYaw = 0;
+        function frame(now) {
+            const t = (now - t0) / 1000, anim = $('anim').value;
+            if ($('auto').checked) { autoYaw += 0.01; $('yaw').value = ((autoYaw * 180 / Math.PI) % 360).toFixed(0); }
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            if (model?.build) {
+                try {
+                    const scene = new Scene(ctx, { yaw: $('yaw').value * Math.PI / 180, pitch: $('pitch').value * Math.PI / 180, scale: 290, cx: cv.width / 2, cy: cv.height * 0.9 });
+                    model.build(scene, { t, walk: anim === 'walk' ? Math.sin(t * 7) : 0, attack: anim === 'attack' ? Math.max(0, Math.sin(t * 6)) : 0 });
+                    scene.flush();
+                } catch (e) { $('status').classList.add('err'); $('statusText').textContent = `erro ao desenhar: ${e.message}`; }
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    </script>
+</body>
+</html>

@@ -63,6 +63,8 @@ export const platform = {
     },
     // Resultado da noite: { victory, score, night }. Os portais usam para placar e "momentos" (feliz/triste)
     gameResult(result) { try { adapter.gameResult?.(result); } catch { } },
+    // Momento feliz (chefe derrotado, noite vencida): os portais usam para escolher bons momentos de convite/anúncio
+    happyMoment() { try { adapter.happytime?.(); } catch { } },
     onPause(fn) { pauseHandlers.push(fn); },
     onResume(fn) { resumeHandlers.push(fn); },
     // Anúncio com recompensa (só em portais que têm): true se o jogador assistiu até o fim. Ação do jogador, sem intervalo mínimo.
