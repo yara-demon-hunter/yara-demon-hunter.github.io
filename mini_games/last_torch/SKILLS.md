@@ -170,7 +170,7 @@ Algumas skills só funcionam com adaga: Ricochet, Death Mark, Dagger Mastery, Fa
 4. Adicione o nó em `data_model/skill_tree/nodes/<ramo>.js`. O pré-requisito vem sempre do nó anterior na linha. Evolução fica logo depois do
    poder; o que continua a linha depois dela sai do poder em diagonal, para a ligação não passar por cima do losango.
 5. Defina o `cost` do nó (obrigatório): olhe skills parecidas do ramo e siga a convenção da seção Custos.
-6. Mostre a skill em `previews/characters_preview.html` e atualize o mapa acima.
+6. Mostre a skill em `_library/atelie/last_torch/characters_preview.html` e atualize o mapa acima.
 
 
 ## Dano de lâmina x dano de magia

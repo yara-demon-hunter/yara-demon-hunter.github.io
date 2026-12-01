@@ -32,7 +32,7 @@
 <body>
     <!-- Página de desenvolvimento: tudo de um personagem jogável, escolhido no topo (?hero=hunter ou ?hero=azael) (corrida, golpes, dash, efeitos, heróis alternativos, clone, Juramentos,
          golpes especiais, skills dos quatro ramos, a fênix do Phoenix Pact, o corvo do Shadow Raven, a corrente do Shadow Shackle e o arremesso da adaga; as armas em detalhe ficam em weapon_previews.html)
-         usando o código real do jogo. Como abrir: previews/README.md -->
+         usando o código real do jogo. Como abrir: python3 mini_games/_library/atelie/serve.py e http://localhost:8010/_library/atelie/last_torch/characters_preview.html -->
     <nav id="picker" aria-label="Escolha o personagem"></nav>
     <canvas id="gameCanvas" width="1200" height="7970"></canvas>
     <!-- Erro ao carregar ou rodar: mostra a mensagem na página (sem isso o canvas só fica preto) -->
@@ -59,52 +59,52 @@
             g.fillStyle = '#cbd5e1';
             g.font = '400 18px system-ui, sans-serif';
             g.fillText('O navegador bloqueia módulos abertos direto do disco.', 600, 170);
-            g.fillText('No terminal:  cd mini_games/last_torch && python3 -m http.server 8000', 600, 220);
-            g.fillText('Depois abra:  http://localhost:8000/previews/characters_preview.html', 600, 255);
+            g.fillText('No terminal:  python3 mini_games/_library/atelie/serve.py', 600, 220);
+            g.fillText('Depois abra:  http://localhost:8010/_library/atelie/last_torch/characters_preview.html', 600, 255);
         }
     </script>
     <script type="module">
-        import { HEROES } from '../data_model/heroes.js';
-        import { KNIFE_SKILL } from '../data_model/skills.js';
-        import { EVOLUTIONS } from '../data_model/powers.js';
-        import { HERO_25D_VISUALS } from '../library/characters/hunter/hero25d_visual.js';
-        import { OATH_VISUALS } from '../data_model/visuals/characters/oath_visual.js';
-        import { SHADOW_CLONE_VISUALS } from '../data_model/visuals/characters/shadow_clone_visual.js';
-        import { KNIFE_VISUALS as K } from '../data_model/visuals/effects/knife_visual.js';
-        import { FIREBALLS, PHOENIX_PACT, SHADOW_SHACKLE } from '../data_model/passives.js';
-        import { PHOENIX_VISUALS } from '../library/buddies/phoenix/phoenix_visual.js';
-        import { RAVEN_VISUALS } from '../library/buddies/raven/raven_visual.js';
-        import { SLASH_VISUALS } from '../data_model/visuals/effects/slash_visual.js';
-        import { LEVEL_UP_VISUALS } from '../data_model/visuals/effects/level_up_visual.js';
-        import { ctx, passives, player, powers, shadowClones, state } from '../js/core/state.js';
-        import { save } from '../js/core/save.js';
-        import { updateShadowClone } from '../js/systems/shadow_clone.js';
-        import { renderCore } from '../js/render/arena.js';
-        import { renderShadowClone } from '../js/render/shadow_clone.js';
-        import { addCracks } from '../js/systems/skills_blade.js';
-        import { updatePhoenix } from '../js/systems/skills_flame.js';
-        import { updateRaven, updateShackle } from '../js/systems/skills_shadow.js';
-        import { renderShockwaves } from '../js/render/effects.js';
-        import { renderBladeSlashes, renderKnives } from '../js/render/entities.js';
-        import { renderGroundFires } from '../js/render/powers.js';
-        import { drawGlow } from '../library/core/glow.js';
-        import { setWorldView } from '../js/render/fx/stamp.js';
-        import { getOathPalette } from '../js/render/hero_gear.js';
-        import { renderLevelUpBack, renderLevelUpFront } from '../js/render/level_up.js';
-        import { heroAnim } from '../js/render/player.js';
-        import { createHeroAnim, updateHeroAnim } from '../library/characters/hunter/hero_anim.js';
-        import { renderPhoenixBird } from '../js/render/phoenix.js';
-        import { renderRavenBird } from '../js/render/raven.js';
-        import { drawPhoenixArt } from '../library/buddies/phoenix/phoenix.js';
-        import { drawRavenArt } from '../library/buddies/raven/raven.js';
-        import { renderShackle } from '../js/render/shackle.js';
-        import { renderPlayer25D } from '../js/render/player25d.js';
-        import { renderBolts, renderDashGhosts, renderLightning } from '../js/render/powers.js';
-        import { renderReflectWard } from '../js/render/reflect.js';
+        import { HEROES } from '/last_torch/data_model/heroes.js';
+        import { KNIFE_SKILL } from '/last_torch/data_model/skills.js';
+        import { EVOLUTIONS } from '/last_torch/data_model/powers.js';
+        import { HERO_25D_VISUALS } from '/last_torch/library/characters/hunter/hero25d_visual.js';
+        import { OATH_VISUALS } from '/last_torch/data_model/visuals/characters/oath_visual.js';
+        import { SHADOW_CLONE_VISUALS } from '/last_torch/data_model/visuals/characters/shadow_clone_visual.js';
+        import { KNIFE_VISUALS as K } from '/last_torch/data_model/visuals/effects/knife_visual.js';
+        import { FIREBALLS, PHOENIX_PACT, SHADOW_SHACKLE } from '/last_torch/data_model/passives.js';
+        import { PHOENIX_VISUALS } from '/last_torch/library/buddies/phoenix/phoenix_visual.js';
+        import { RAVEN_VISUALS } from '/last_torch/library/buddies/raven/raven_visual.js';
+        import { SLASH_VISUALS } from '/last_torch/data_model/visuals/effects/slash_visual.js';
+        import { LEVEL_UP_VISUALS } from '/last_torch/data_model/visuals/effects/level_up_visual.js';
+        import { ctx, passives, player, powers, shadowClones, state } from '/last_torch/js/core/state.js';
+        import { save } from '/last_torch/js/core/save.js';
+        import { updateShadowClone } from '/last_torch/js/systems/shadow_clone.js';
+        import { renderCore } from '/last_torch/js/render/arena.js';
+        import { renderShadowClone } from '/last_torch/js/render/shadow_clone.js';
+        import { addCracks } from '/last_torch/js/systems/skills_blade.js';
+        import { updatePhoenix } from '/last_torch/js/systems/skills_flame.js';
+        import { updateRaven, updateShackle } from '/last_torch/js/systems/skills_shadow.js';
+        import { renderShockwaves } from '/last_torch/js/render/effects.js';
+        import { renderBladeSlashes, renderKnives } from '/last_torch/js/render/entities.js';
+        import { renderGroundFires } from '/last_torch/js/render/powers.js';
+        import { drawGlow } from '/last_torch/library/core/glow.js';
+        import { setWorldView } from '/last_torch/js/render/fx/stamp.js';
+        import { getOathPalette } from '/last_torch/js/render/hero_gear.js';
+        import { renderLevelUpBack, renderLevelUpFront } from '/last_torch/js/render/level_up.js';
+        import { heroAnim } from '/last_torch/js/render/player.js';
+        import { createHeroAnim, updateHeroAnim } from '/last_torch/library/characters/hunter/hero_anim.js';
+        import { renderPhoenixBird } from '/last_torch/js/render/phoenix.js';
+        import { renderRavenBird } from '/last_torch/js/render/raven.js';
+        import { drawPhoenixArt } from '/last_torch/library/buddies/phoenix/phoenix.js';
+        import { drawRavenArt } from '/last_torch/library/buddies/raven/raven.js';
+        import { renderShackle } from '/last_torch/js/render/shackle.js';
+        import { renderPlayer25D } from '/last_torch/js/render/player25d.js';
+        import { renderBolts, renderDashGhosts, renderLightning } from '/last_torch/js/render/powers.js';
+        import { renderReflectWard } from '/last_torch/js/render/reflect.js';
         import {
             renderCracks, renderCrescents, renderFireRing, renderMonsterCurses, renderPhoenix, renderRifts,
-            renderShield, renderSkillAuras, renderSkillHits, renderSmokes, renderWisp
-        } from '../js/render/skills.js';
+            renderSkillAuras, renderSkillHits, renderSmokes, renderWisp
+        } from '/last_torch/js/render/skills.js';
 
         state.gameState = 'PLAYING';     // o herói só anima durante a partida
 
@@ -129,7 +129,7 @@
             link.className = key === HERO_KEY || modelOf(hero) === MODEL ? 'is-picked' : '';
             const face = document.createElement('span');
             face.className = 'face';
-            face.style.backgroundImage = `url('../${hero.portraitImage ?? 'images/characters/demon-hunter-small.webp'}')`;
+            face.style.backgroundImage = `url('/last_torch/${hero.portraitImage ?? 'images/characters/demon-hunter-small.webp'}')`;
             face.style.backgroundSize = hero.portraitImage ? 'cover' : '220%';
             face.style.backgroundPosition = hero.portraitImage ? 'center' : '26% 8%';
             link.append(face, hero.name);
@@ -318,7 +318,6 @@
                     renderShadowClone();
                 }
                 if (!s.noHero) renderPlayer25D(player, s.anim, s.colors, s.gear, s.model);
-                renderShield();
                 renderWisp();
                 renderPhoenixBird();
                 renderRavenBird();

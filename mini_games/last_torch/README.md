@@ -184,7 +184,7 @@ js/
   ui/buttons.js                   eventos dos botões e atalhos de teclado
   audio/sound-engine.js           efeitos sintetizados (Web Audio API), mixagem e volumes
   audio/music.js                  música procedural: clima por momento da noite
-previews/                         páginas para analisar os monstros e o herói (como abrir: previews/README.md)
+../marketing/ (em mini_games) vídeos, capas, capturas e trailer de divulgação
 draft/                            versões anteriores mantidas como referência
 ```
 

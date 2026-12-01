@@ -152,11 +152,11 @@ Como testar: simular dias diferentes mudando a data do sistema (ou uma chave de 
 - Título **LAST TORCH** grande e legível em tamanho pequeno.
 - Números de dano e brilho de ataque, para mostrar que é ação.
 - Testar em tamanho de miniatura (cerca de 200 px de largura): se não dá para entender, está errado.
-- As capas atuais estão em `previews/covers/`. Fazer 2–3 versões novas e comparar com a atual em miniatura.
+- As capas atuais estão em `mini_games/marketing/covers/`. Fazer 2–3 versões novas e comparar com a atual em miniatura.
 
 ### 5.2 Vídeo de prévia de 15–20s (P)
 
-Já existem vídeos em `previews/videos/`. O vídeo da capa deve ter só ação: Fúria, Rush (SLAUGHTER, CARNAGE), horda em volta da tocha, boss. Sem menus nem texto.
+Já existem vídeos em `mini_games/marketing/videos/`. O vídeo da capa deve ter só ação: Fúria, Rush (SLAUGHTER, CARNAGE), horda em volta da tocha, boss. Sem menus nem texto.
 
 ---
 

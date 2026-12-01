@@ -197,3 +197,15 @@ e movimento e recriar tudo em código; para pedir, aponte a pasta ("crie a anima
 - Silhueta clara importa mais que detalhes: tudo vira formas simples (polígonos, arcos, gradientes).
 - Para animações, **poses-chave** (início, meio e fim do movimento) bastam; o código interpola o resto.
 - Rabiscos e esboços servem, com setas indicando movimento.
+
+## Páginas do Last Torch no Ateliê
+
+`atelie/last_torch/characters_preview.html` (heróis, golpes, skills, fênix, corvo) e `weapon_previews.html` (espada e adaga) usam o **código real do jogo** (`/last_torch/js`, `/last_torch/data_model`), não só a biblioteca. Abra com `python3 mini_games/_library/atelie/serve.py` e `http://localhost:8010/_library/atelie/last_torch/characters_preview.html` (`?hero=hunter` ou `?hero=azael`).
+
+`characters_preview.html` tem um modo captura que desenha só uma cena, em um quadrado, para gerar os `.webp` de `assets/images/common/mini-game/last_torch/`:
+
+```
+characters_preview.html?capture=<rótulo da cena>&size=400&zoom=3&lift=12&hero=hunter
+```
+
+O rótulo é o texto embaixo da cena na prévia (ex.: `Earthbreaker: salto`, `Oath of Ruin: golpe`). Os clipes atuais têm 200x200, 24 quadros e duração de um ciclo da cena.

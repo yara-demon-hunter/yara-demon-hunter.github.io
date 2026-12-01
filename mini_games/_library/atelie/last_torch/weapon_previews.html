@@ -10,7 +10,7 @@
     </style>
 </head>
 <body>
-    <!-- Página de desenvolvimento: a adaga e a espada em detalhe, com o código real do jogo. Como abrir: previews/README.md -->
+    <!-- Página de desenvolvimento: a adaga e a espada em detalhe, com o código real do jogo. Como abrir: python3 mini_games/_library/atelie/serve.py e http://localhost:8010/_library/atelie/last_torch/weapon_previews.html -->
     <canvas id="gameCanvas" width="1200" height="1600"></canvas>
     <script>
         if (location.protocol === 'file:') {
@@ -18,19 +18,19 @@
             g.fillStyle = '#fbbf24';
             g.font = '600 24px system-ui, sans-serif';
             g.textAlign = 'center';
-            g.fillText('Esta página precisa de um servidor local: veja previews/README.md', 600, 130);
+            g.fillText('Esta página precisa de um servidor local: rode python3 mini_games/_library/atelie/serve.py', 600, 130);
         }
     </script>
     <script type="module">
-        import { HEROES } from '../data_model/heroes.js';
-        import { HERO_25D_VISUALS } from '../library/characters/hunter/hero25d_visual.js';
-        import { KNIFE_VISUALS as K } from '../data_model/visuals/effects/knife_visual.js';
-        import { SKILLS_VISUALS } from '../data_model/visuals/effects/skills_visual.js';
-        import { ctx, state } from '../js/core/state.js';
-        import { drawFireOrb } from '../js/render/fire.js';
-        import { getOathPalette } from '../js/render/hero_gear.js';
-        import { drawThrownDagger as drawDagger } from '../library/weapons/dagger/thrown_dagger.js';
-        import { renderSwordDetail } from '../js/render/player25d.js';
+        import { HEROES } from '/last_torch/data_model/heroes.js';
+        import { HERO_25D_VISUALS } from '/last_torch/library/characters/hunter/hero25d_visual.js';
+        import { KNIFE_VISUALS as K } from '/last_torch/data_model/visuals/effects/knife_visual.js';
+        import { SKILLS_VISUALS } from '/last_torch/data_model/visuals/effects/skills_visual.js';
+        import { ctx, state } from '/last_torch/js/core/state.js';
+        import { drawFireOrb } from '/last_torch/js/render/fire.js';
+        import { getOathPalette } from '/last_torch/js/render/hero_gear.js';
+        import { drawThrownDagger as drawDagger } from '/last_torch/library/weapons/dagger/thrown_dagger.js';
+        import { renderSwordDetail } from '/last_torch/js/render/player25d.js';
 
         const WIDTH = 1200;
         const HEIGHT = 1600;

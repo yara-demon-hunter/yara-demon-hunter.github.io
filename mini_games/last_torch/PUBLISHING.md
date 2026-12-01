@@ -72,7 +72,7 @@ This is the free demo of Demon Hunter: The Last Torch. It covers the first regio
 
 ## Video
 
-https://yara-demon-hunter.github.io/mini_games/last_torch/previews/videos/last_torch_landscape_1920x1080_v3.mp4
+https://yara-demon-hunter.github.io/mini_games/marketing/videos/last_torch_landscape_1920x1080_v3.mp4
 
 ## Technical info
 

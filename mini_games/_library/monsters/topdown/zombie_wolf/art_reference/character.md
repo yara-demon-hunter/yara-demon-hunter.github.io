@@ -68,7 +68,7 @@ Dark fantasy. Faminto e paciente: não corre em linha reta até o alvo, **circul
 
 - **Dados visuais:** `monsters/topdown/zombie_wolf/zombie_wolf_visual.js` (`ZOMBIE_WOLF_VISUALS`)
 - **Desenho:** `monsters/topdown/zombie_wolf/zombie_wolf.js` (`renderZombieWolf`), com sprite assado em `js/render/monster_sprites.js` (Last Torch) como os demais. O brilho de mira da investida fica em `js/render/entities.js` (Last Torch)
-- **Prévia:** `previews/monsters_preview.html` (como abrir: `previews/README.md`)
+- **Prévia:** Ateliê → Heróis & Monstros (`atelie/tuner.html?model=zombie_wolf`)
 - **Balanceamento:** `data_model/monsters.js` (`MONSTER_MODELS.ZOMBIE_WOLF`), `data_model/difficulty.js` (`monsterUnlockTurn.ZOMBIE_WOLF: 4`) e `data_model/night.js` (horda `packHunt`, `minHour: 5`)
 - **Bestiário:** entrada em `data_model/sanctuary.js` (`MONSTER_ENTRIES`), com a arte do sprite
 - Coordenadas locais do desenho: +x é a frente do lobo, +y é o lado direito; medidas em múltiplos do raio.
