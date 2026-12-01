@@ -1,5 +1,5 @@
 // GERADO por mini_games/_library/sync.rb. NÃO EDITE: altere mini_games/_library/scenery/layouts/village_gate_3.js e rode o sync.
-// Layout do cenário "village_gate_3" gravado pelo editor (tools/scenery_editor.html, via tools/serve.py).
+// Layout do cenário "village_gate_3" gravado pelo editor (atelie/scenery_editor.html, via atelie/serve.py).
 // x e y em fração do mundo. Para voltar ao cenário original, apague este arquivo (ou grave um layout vazio no editor).
 import { registerLayout } from '../layouts.js';
 

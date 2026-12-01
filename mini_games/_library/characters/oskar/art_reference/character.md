@@ -90,7 +90,7 @@ Imagens paradas (`.webp`, pixel art, 300x300, de frente/3/4):
 
 Código em `characters/oskar/oskar25d.js` (ligado em `characters/hunter/hero25d.js` pelo modelo `'oskar'`); cores, medidas e posições em
 `characters/oskar/oskar_visual.js`. Veja em `yara-rpg/previews/characters_preview.html?char=oskar` e ajuste ao vivo em
-`mini_games/_library/tools/tuner.html?model=oskar`.
+`mini_games/_library/atelie/tuner.html?model=oskar`.
 
 - Tamanho: o boneco inteiro é 10% maior que os outros (`bodyScale`), com braços e pernas mais grossos (`armScale`,
   `legWidth`). Ombros proporcionais (`shoulderScale` 1): um ombro muito largo virava "ombreira" e fazia cantos do

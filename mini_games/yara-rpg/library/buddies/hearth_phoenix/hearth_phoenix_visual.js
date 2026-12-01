@@ -1,6 +1,6 @@
 // GERADO por mini_games/_library/sync.rb. NÃO EDITE: altere mini_games/_library/buddies/hearth_phoenix/hearth_phoenix_visual.js e rode o sync.
 // --- DADOS VISUAIS: a Fênix da Tocha (buddy) ---
-// Lidos por hearth_phoenix.js. Os quadros foram gravados da fênix 3D do Laboratório (tools/lab/fenix_foto.js, `bake_fenix.py`):
+// Lidos por hearth_phoenix.js. Os quadros foram gravados da fênix 3D do Laboratório (atelie/lab/fenix_foto.js, `bake_fenix.py`):
 // asas abertas batendo, a ave inteira em chamas. Duas paletas: 'fire' (laranja) e 'blue' (para quem tem a Blue Torch).
 export const HEARTH_PHOENIX_VISUALS = {
     frames: 12,                 // quadros do ciclo (uma batida de asa; as chamas dão a volta junto)

@@ -1,6 +1,6 @@
 // GERADO por mini_games/_library/sync.rb. NÃO EDITE: altere mini_games/_library/monsters/25d/death.js e rode o sync.
 // --- MORTE DOS MONSTROS 2.5D ---
-// Como cada monstro morre, num lugar só (o Last Torch e o quadro "Morte" do Ateliê leem daqui; ver tools/tuner.html).
+// Como cada monstro morre, num lugar só (o Last Torch e o quadro "Morte" do Ateliê leem daqui; ver atelie/tuner.html).
 //
 //   groups  os pedaços que voam. Cada grupo: { count, colors, shape } e, se quiser, multiplicadores: size (tamanho), speed
 //           (velocidade lateral), lift (impulso para cima), life (quanto tempo ficam), gravity (1 = cai normal; folhas caem leve)

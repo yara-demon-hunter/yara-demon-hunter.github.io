@@ -1,7 +1,7 @@
 // --- BUDDY: O CARVALHO (a árvore do Wicked Oak, e o treant andando depois da Ancient Grove) ---
 // Árvore 2D desenhada em canvas, em sprites separados (a copa muda de transparência no jogo): tronco com um rosto assombrado e
 // bracinhos de galho, copa de folhas, versão acordada (escura e roxa, olhos vermelhos, dentes e garras) e, quando anda, dois pezinhos
-// de raiz. Uso no jogo: drawImage dos sprites; ficha em art_reference/buddy.md. Prévia: tools/buddy_viewer.html.
+// de raiz. Uso no jogo: drawImage dos sprites; ficha em art_reference/buddy.md. Prévia: atelie/buddy_viewer.html.
 const TAU = Math.PI * 2;
 const PX = 2;                       // pixels do sprite por unidade do mundo
 function makeCanvas(width, height, draw) {
@@ -23,7 +23,7 @@ export const ANCIENT_CROWN_W = 130;
 export const ANCIENT_CROWN_H = 92;
 
 // --- ÁRVORE ANCESTRAL 3D (forma Ancient Grove) ---
-// Atlas gravado da árvore 3D do Laboratório (tools/lab/arvore_foto.js, bake_arvore.py): 5 linhas = de que lado se vê (0 frente, 1 frente-lado,
+// Atlas gravado da árvore 3D do Laboratório (atelie/lab/arvore_foto.js, bake_arvore.py): 5 linhas = de que lado se vê (0 frente, 1 frente-lado,
 // 2 lado, 3 costas-lado, 4 costas; olhando para a direita, à esquerda o jogo espelha) e 20 colunas = 12 quadros de andar + 8 de ataque.
 export const ANCIENT3D = { cell: 144, walk: 12, attack: 8, walkSeconds: 1.5, attackSeconds: 0.42, attackFrom: 2, size: 132, feet: 56 };
 let ancient3d = null;

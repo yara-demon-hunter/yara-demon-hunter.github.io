@@ -23,4 +23,4 @@ atlas pequeno (48×26); 1 drawImage por ondulação.
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=ripple`; grave com **Copiar alterados**, cole em `ripple_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=ripple`; grave com **Copiar alterados**, cole em `ripple_visual.js` e rode `ruby mini_games/_library/sync.rb`.

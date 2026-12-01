@@ -11,7 +11,7 @@ Páginas de desenvolvimento para analisar a arte do palco 2.5D com o código rea
 Os bonecos dos heróis (Demon Hunter, Azael, Yara, Zeph, Oskar) vêm da biblioteca de personagens
 (`mini_games/_library/characters/`), a mesma do Last Torch; o jogo usa a cópia em `library/`, gerada pelo sync.
 Para mudar um boneco, edite na biblioteca e rode `ruby mini_games/_library/sync.rb`. O ajuste ao vivo (medidas,
-rosto, cores, vendo nas câmeras dos dois jogos) é `mini_games/_library/tools/tuner.html`.
+rosto, cores, vendo nas câmeras dos dois jogos) é `mini_games/_library/atelie/tuner.html`.
 
 ## Como abrir
 

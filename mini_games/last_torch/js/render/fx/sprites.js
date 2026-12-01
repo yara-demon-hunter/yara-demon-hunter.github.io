@@ -1,6 +1,6 @@
-import { GOLD_VISUALS as G } from '../../../data_model/visuals/items/gold_visual.js';
+import { PICKUPS_VISUALS } from '../../../library/objects/pickups/pickups_visual.js';
+import { coinSize, drawCoinFrame } from '../../../library/objects/pickups/pickups.js';
 import { KNIFE_VISUALS as K } from '../../../data_model/visuals/effects/knife_visual.js';
-import { getGlowSprite } from '../../../library/core/glow.js';
 import { getThrownWeapon } from '../../../library/weapons/thrown.js';
 
 // --- SPRITES PEQUENOS ---
@@ -13,36 +13,22 @@ export function makeCanvas(width, height, draw) {
     return canvas;
 }
 
-// Moeda girando: os quadros vão da moeda de frente até de lado
-const COIN_FRAMES = 6;
-const COIN_PIXELS = 3;              // pixels por unidade do mundo
-export const COIN_SIZE = G.radius * 5.6;
+// Moeda girando: os quadros vão da moeda de frente até de lado (o desenho de cada quadro é da biblioteca: objects/pickups)
+const COIN = PICKUPS_VISUALS.coin;
+export const COIN_SIZE = coinSize();
 let coins = null;
 
 export function getCoinAtlas() {
     if (coins) return coins;
-    const cell = Math.ceil(COIN_SIZE * COIN_PIXELS);
-    const canvas = makeCanvas(cell * COIN_FRAMES, cell, (g) => {
-        const glow = getGlowSprite(G.glowColor);
-        for (let f = 0; f < COIN_FRAMES; f++) {
-            const spin = Math.abs(Math.cos((f / COIN_FRAMES) * Math.PI));
-            const cx = (f + 0.5) * cell;
-            const cy = cell / 2;
-            const r = G.radius * COIN_PIXELS;
-            g.globalAlpha = 0.55;
-            g.drawImage(glow, f * cell, 0, cell, cell);
-            g.globalAlpha = 1;
-            g.fillStyle = G.edgeColor;
-            g.beginPath();
-            g.ellipse(cx, cy, Math.max(COIN_PIXELS, r * spin), r, 0, 0, Math.PI * 2);
-            g.fill();
-            g.fillStyle = G.faceColor;
-            g.beginPath();
-            g.ellipse(cx, cy, Math.max(COIN_PIXELS * 0.6, r * spin * 0.7), r * 0.7, 0, 0, Math.PI * 2);
-            g.fill();
+    const frames = COIN.frames;
+    const cell = Math.ceil(COIN_SIZE * COIN.pixels);
+    const canvas = makeCanvas(cell * frames, cell, (g) => {
+        for (let f = 0; f < frames; f++) {
+            const spin = Math.abs(Math.cos((f / frames) * Math.PI));
+            drawCoinFrame(g, (f + 0.5) * cell, cell / 2, cell, spin);
         }
     });
-    coins = { canvas, cell, frames: COIN_FRAMES };
+    coins = { canvas, cell, frames };
     return coins;
 }
 

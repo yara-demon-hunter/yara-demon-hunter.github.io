@@ -5,11 +5,11 @@ import { ctx } from '../../core/canvas.js';
 import { drawGlow } from '../../core/glow.js';
 
 // --- EQUIPAMENTO DOS JURAMENTOS ---
-// Peças extras do boneco 2.5D (hero25d.js; no Last Torch quem liga é js/render/player25d.js; no Ateliê, tools/tuner.html), na mesma câmera e na mesma ordem de profundidade.
+// Peças extras do boneco 2.5D (hero25d.js; no Last Torch quem liga é js/render/player25d.js; no Ateliê, atelie/tuner.html), na mesma câmera e na mesma ordem de profundidade.
 // rig: as ferramentas do boneco { project, limb, ball, disk, anim }. Cada peça é { depth, draw }.
 const TAU = Math.PI * 2;
 
-// Os Juramentos do Last Torch (chave de OATH_VISUALS e nome), na ordem da árvore. O jogo e o Ateliê (tools/tuner.html) usam esta lista
+// Os Juramentos do Last Torch (chave de OATH_VISUALS e nome), na ordem da árvore. O jogo e o Ateliê (atelie/tuner.html) usam esta lista
 export const OATH_LIST = [
     ['slaughter', 'Oath of Slaughter'], ['whispers', 'Oath of Whispers'], ['hearth', 'Oath of the Hearth'],
     ['ruin', 'Oath of Ruin'], ['wild', 'Oath of the Wild'], ['faith', 'Oath of Faith']

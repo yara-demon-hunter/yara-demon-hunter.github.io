@@ -24,4 +24,4 @@ pintada uma vez; zero por quadro. Para esconder quem passa atrás dela, ligue "E
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=dead_tree`; grave com **Copiar alterados**, cole em `dead_tree_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=dead_tree`; grave com **Copiar alterados**, cole em `dead_tree_visual.js` e rode `ruby mini_games/_library/sync.rb`.

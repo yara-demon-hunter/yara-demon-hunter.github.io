@@ -24,5 +24,5 @@ visto de cima: 9 a 12 folhas saem do centro e arqueiam, cada uma com folíolos e
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=fern` mostra a peça de perto, ao vivo (as animadas, com todos os quadros do atlas), em vários fundos, e tem um
+`atelie/prop_tuner.html?prop=fern` mostra a peça de perto, ao vivo (as animadas, com todos os quadros do atlas), em vários fundos, e tem um
 controle para cada valor. Grave com **Copiar alterados**, cole em `fern_visual.js` e rode `ruby mini_games/_library/sync.rb`.

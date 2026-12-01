@@ -30,4 +30,4 @@ As mesmas do desenho de cima: `bone_colossus25d_visual.js` lê `topdown/bone_col
 
 ## Uso e ajuste
 
-No jogo: `renderBoneColossus25D(e) (lê `e.slamState`, `e.slamTimer`, `e.slamRecover`)`. Ajuste ao vivo: `tools/tuner.html?model=bone_colossus`; medidas em `../bone_colossus25d_visual.js`.
+No jogo: `renderBoneColossus25D(e) (lê `e.slamState`, `e.slamTimer`, `e.slamRecover`)`. Ajuste ao vivo: `atelie/tuner.html?model=bone_colossus`; medidas em `../bone_colossus25d_visual.js`.

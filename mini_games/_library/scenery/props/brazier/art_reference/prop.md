@@ -23,4 +23,4 @@ atlas de poucos quadros; 1 drawImage por braseiro. É só enfeite: a luz de verd
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=brazier`; grave com **Copiar alterados**, cole em `brazier_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=brazier`; grave com **Copiar alterados**, cole em `brazier_visual.js` e rode `ruby mini_games/_library/sync.rb`.

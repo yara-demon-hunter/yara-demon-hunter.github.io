@@ -2,7 +2,7 @@
 
 - **id do boneco:** `slizork` (2.5D provisório em `../slizork25d.js`; medidas e cores em `../slizork25d_visual.js`); chefe `SLIZORK` do **Swamp** (onda 9)
 - **Classificação:** Criatura Amorfa / Mutante Real
-- **Imagem de referência:** `images/slizork.jpeg` (enviada em 2026-11-23). A versão final é feita no **Laboratório** (`tools/lab/slizork_foto.html`) olhando para ela.
+- **Imagem de referência:** `images/slizork.jpeg` (enviada em 2026-11-23). A versão 3D do Laboratório (`slizork_foto`) foi apagada em 2026-12-01 (resultado ruim); o jogo usa o 2.5D provisório.
 - **Antes se chamava:** Rei da Gosma / Bog King (renomeado em 2026-11-23)
 
 ## Descrição (pedido do usuário, 2026-11-23)
@@ -40,4 +40,4 @@ Versão do Laboratório (3D com gosma translúcida, bolhas, rastro corrosivo) e 
 
 ## Ajuste
 
-`tools/tuner.html?model=slizork` (Chefes); grave com **Copiar alterados**, cole em `slizork25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=slizork` (Chefes); grave com **Copiar alterados**, cole em `slizork25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.

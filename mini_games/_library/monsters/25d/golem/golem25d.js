@@ -10,7 +10,7 @@ import { drawGlow } from '../../../core/glow.js';
 const TAU = Math.PI * 2;
 
 // --- GOLEM DE BRASA E MUSGO 2.5D (monstro) ---
-// Feito a partir do teste de fotorrealismo (tools/lab/monstro_foto.*), mas leve: tudo é pedra em bolas e membros do boneco 2.5D,
+// Feito a partir do teste de fotorrealismo (atelie/lab/monstro_foto.*), mas leve: tudo é pedra em bolas e membros do boneco 2.5D,
 // sem textura nem pós-processamento (o desenho é gravado num atlas de sprites). O "fotorrealismo" vira três truques baratos:
 // cada peça tem sombra embaixo e luz em cima (volume), o musgo cobre só as faces de cima, e a lava e o núcleo brilham com um
 // único glow. Duas pernas, tronco largo de blocos, dois braços com punhos enormes, cabeça com chifres e olhos de brasa.
@@ -151,7 +151,7 @@ function head(rig, pose) {
 
 
 // --- A VERSÃO EM SPRITES (a que vale no jogo) ---
-// golem_atlas.webp foi gravado a partir do golem 3D do laboratório (tools/lab/monstro_foto.js?bake=1, ver art_reference/character.md):
+// golem_atlas.webp foi gravado a partir do golem 3D do laboratório (atelie/lab/monstro_foto.js?bake=1, ver art_reference/character.md):
 // 8 direções (linhas, de 45 em 45 graus, começando para a direita e girando para baixo) x 10 quadros (colunas): 6 de passada e
 // 4 de soco (braços subindo). Se a imagem ainda não carregou, desenha a versão em bolas, que continua aqui como reserva.
 // Colunas: 6 de passada, 4 de golpe (as duas mãos subindo), 1 de impacto (as duas mãos no chão) e 3 de jogar a pedra (só uma mão sobe)

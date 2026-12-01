@@ -39,4 +39,4 @@ muda os dois desenhos (e o Esqueleto Rastejante).
 
 ## Ajuste
 
-`tools/tuner.html?model=skeleton` (Monstros, Topdown desmarcado). Medidas em `../skeleton25d_visual.js`.
+`atelie/tuner.html?model=skeleton` (Monstros, Topdown desmarcado). Medidas em `../skeleton25d_visual.js`.

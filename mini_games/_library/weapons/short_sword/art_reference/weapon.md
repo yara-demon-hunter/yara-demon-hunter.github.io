@@ -17,4 +17,4 @@ Desenhada a cada quadro só enquanto o herói a empunha (peças simples de `limb
 
 ## Ajuste
 
-Pelo tuner do personagem: `tools/tuner.html?model=<id do personagem>` (medidas e cores). Depois, `ruby mini_games/_library/sync.rb`.
+Pelo tuner do personagem: `atelie/tuner.html?model=<id do personagem>` (medidas e cores). Depois, `ruby mini_games/_library/sync.rb`.

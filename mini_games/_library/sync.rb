@@ -7,7 +7,7 @@
 #   ruby mini_games/_library/sync.rb --check       só confere: sai com erro se alguma cópia estiver diferente
 #
 # A cópia é um espelho: arquivo apagado ou renomeado aqui some lá também. Ficam de fora a arte de referência
-# (art_reference/), as ferramentas (tools/), os .md e os arquivos do próprio sync. Na cópia são gerados README.md, CLAUDE.md e AGENTS.md
+# (art_reference/), as ferramentas (atelie/), os .md e os arquivos do próprio sync. Na cópia são gerados README.md, CLAUDE.md e AGENTS.md
 # avisando para não editar lá, e cada .js copiado ganha na primeira linha um comentário apontando para o original.
 
 require "digest"
@@ -55,7 +55,7 @@ end
 def library_files
   LIBRARY.glob("**/*", File::FNM_DOTMATCH).select(&:file?).map { |path| path.relative_path_from(LIBRARY) }.reject do |rel|
     parts = rel.each_filename.to_a
-    parts.include?("art_reference") || parts.first == "tools" || parts.any? { |part| part.start_with?(".") } ||
+    parts.include?("art_reference") || parts.first == "atelie" || parts.any? { |part| part.start_with?(".") } ||
       rel.extname == ".md" || %w[sync.rb sync.json].include?(rel.to_s)
   end.sort
 end

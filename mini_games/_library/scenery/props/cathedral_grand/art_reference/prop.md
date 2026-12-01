@@ -24,4 +24,4 @@ Atlas grande (~ 300×456 unidades por quadro): é a peça mais pesada da bibliot
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=cathedral_grand`; grave com **Copiar alterados**, cole em `cathedral_grand_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=cathedral_grand`; grave com **Copiar alterados**, cole em `cathedral_grand_visual.js` e rode `ruby mini_games/_library/sync.rb`.

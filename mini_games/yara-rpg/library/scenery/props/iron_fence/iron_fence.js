@@ -9,7 +9,7 @@ const TAU = Math.PI * 2;
 // Estática; encaixa de ponta com ponta (o comprimento é sorteado) e dá para girar no editor. Mesma ideia da `fence` de madeira.
 registerProp({
     id: 'iron_fence', name: 'Cerca de ferro', kind: 'static', previewSize: 140, visual: IRON_FENCE_VISUALS,
-    // O editor (tools/scenery_editor.html) mostra estes controles por objeto: chave do visual -> [mín., máx., passo, rótulo]
+    // O editor (atelie/scenery_editor.html) mostra estes controles por objeto: chave do visual -> [mín., máx., passo, rótulo]
     ranges: { fixedLength: [0, 1200, 1, 'Comprimento (0 = sorteado)'], height: [16, 80, 1, 'Altura das barras'], spacing: [4, 16, 0.5, 'Espaço entre barras'] },
     extent: (p) => (p.fixedLength > 0 ? p.fixedLength : (p.length[0] + p.length[1]) / 2) + 20,       // maior dimensão (área de clique e sprite)
     roll(r, p) {

@@ -26,4 +26,4 @@ Movida do Last Torch (`renderWisp`, em `js/render/skills.js`, e a chave `wisp` d
 
 ## Ajuste
 
-Lobos: `tools/tuner.html?model=grave_wisp` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+Lobos: `atelie/tuner.html?model=grave_wisp` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.

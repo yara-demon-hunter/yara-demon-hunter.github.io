@@ -35,7 +35,7 @@ gerada por `ruby mini_games/_library/sync.rb`. **Nunca edite `library/`**: edite
 `window.YaraStage25D.hero` (`createAnim`, `updateAnim`, `startSwing`, `render`, `bladeTip`, `headTop`, `moves`) e
 `window.YaraRpgData.visuals.hero25d` (paleta e medidas de cada boneco). O que é só desta câmera (peso da altura na
 ordem de desenho, abertura do golpe, empurrão ao levar dano, sombra, capa na corrida, salto mais baixo) fica em
-`../data/visuals/stage.js` → `hero`. Medidas, rosto e cores: ajuste ao vivo em `mini_games/_library/tools/tuner.html`,
+`../data/visuals/stage.js` → `hero`. Medidas, rosto e cores: ajuste ao vivo em `mini_games/_library/atelie/tuner.html`,
 que mostra o boneco nas câmeras dos dois jogos.
 
 `characters` em `../data/visuals/stage.js` diz qual boneco cada personagem usa (`model`): Demon Hunter `hunter` (o

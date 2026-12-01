@@ -2,7 +2,7 @@
 import { CREATURE_DEFAULTS, BASE_COLORS } from '../../monsters/25d/creature25d.js';
 
 // --- DADOS VISUAIS: Árvore Ancestral (buddy Treant) em sprites 3D ---
-// O buddy Treant agora é a Árvore Ancestral do Laboratório (tools/lab/arvore_foto.js), a mesma da forma Ancient Grove do carvalho: atlas
+// O buddy Treant agora é a Árvore Ancestral do Laboratório (atelie/lab/arvore_foto.js), a mesma da forma Ancient Grove do carvalho: atlas
 // ancient_tree_atlas.webp, 5 ângulos x (12 quadros de andar + 8 de ataque). O Treant INIMIGO continua sendo o boneco robusto (treant/).
 export const ANCIENT_TREE_25D_VISUALS = {
     ...CREATURE_DEFAULTS,

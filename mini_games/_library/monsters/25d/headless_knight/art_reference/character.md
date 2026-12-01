@@ -31,4 +31,4 @@ As mesmas do desenho de cima: `headless_knight25d_visual.js` lê `topdown/headle
 
 ## Uso e ajuste
 
-No jogo: `renderHeadlessKnight25D(e)`. Ajuste ao vivo: `tools/tuner.html?model=headless_knight`; medidas em `../headless_knight25d_visual.js`.
+No jogo: `renderHeadlessKnight25D(e)`. Ajuste ao vivo: `atelie/tuner.html?model=headless_knight`; medidas em `../headless_knight25d_visual.js`.

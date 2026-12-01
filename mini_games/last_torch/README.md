@@ -33,7 +33,7 @@ Tudo persiste no `localStorage` do jogador (`js/core/save.js`).
 
 ## Morte dos monstros
 
-Como cada monstro morre (pedaços, mancha, queda) vem da biblioteca: `library/monsters/25d/death.js` (`MONSTER_DEATH`), lido por `data_model/visuals/effects/juice_visual.js` (`deathBits`). Os pedaços têm forma própria (osso, casca, folha, lasca) e física comum (`DEATH_PHYSICS`). O **Treant** não some na hora: o corpo **tomba** de lado (`fall`), levanta poeira ao bater no chão (`dust`), afunda e desaparece, enquanto casca e folhas voam; a cópia que tomba é o próprio sprite do monstro (`js/render/effects.js`: `renderCorpses`; `js/systems/effects.js`: `addCorpse`) e não aparece no menor nível de detalhe. Para ajustar, abra o Ateliê (`mini_games/_library/tools/`), tuner de **Monstros**, painel **Morte**, e cole o bloco copiado em `death.js`.
+Como cada monstro morre (pedaços, mancha, queda) vem da biblioteca: `library/monsters/25d/death.js` (`MONSTER_DEATH`), lido por `data_model/visuals/effects/juice_visual.js` (`deathBits`). Os pedaços têm forma própria (osso, casca, folha, lasca) e física comum (`DEATH_PHYSICS`). O **Treant** não some na hora: o corpo **tomba** de lado (`fall`), levanta poeira ao bater no chão (`dust`), afunda e desaparece, enquanto casca e folhas voam; a cópia que tomba é o próprio sprite do monstro (`js/render/effects.js`: `renderCorpses`; `js/systems/effects.js`: `addCorpse`) e não aparece no menor nível de detalhe. Para ajustar, abra o Ateliê (`mini_games/_library/atelie/`), tuner de **Monstros**, painel **Morte**, e cole o bloco copiado em `death.js`.
 
 ## Layout fluido (HUD e controles)
 

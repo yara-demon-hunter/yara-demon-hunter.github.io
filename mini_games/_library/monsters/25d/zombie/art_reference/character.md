@@ -19,4 +19,4 @@
 
 ## Ajuste
 
-`tools/tuner.html?model=zombie`; grave com **Copiar alterados**, cole em `zombie25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=zombie`; grave com **Copiar alterados**, cole em `zombie25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.

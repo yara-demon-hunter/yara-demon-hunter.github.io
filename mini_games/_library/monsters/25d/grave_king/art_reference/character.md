@@ -31,4 +31,4 @@ em tiras. Nas mãos, um **espadão** largo e gasto, de guarda com pontas curvas,
 
 ## Ajuste
 
-`tools/tuner.html?model=grave_king` (Chefes); grave com **Copiar alterados**, cole em `grave_king25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=grave_king` (Chefes); grave com **Copiar alterados**, cole em `grave_king25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.

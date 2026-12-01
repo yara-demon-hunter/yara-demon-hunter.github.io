@@ -68,6 +68,6 @@ ou depois da tocha conforme o lado (`js/render/renderer.js`).
 
 ## Ajuste
 
-`tools/object_tuner.html?object=torch`: a tocha com o fogo cheio, pela metade e quase apagado, ao lado da referência, e um controle para
+`atelie/object_tuner.html?object=torch`: a tocha com o fogo cheio, pela metade e quase apagado, ao lado da referência, e um controle para
 cada número (poste, gaiola, cores, fogo, brasas, brilho, quadros). Grave com **Copiar alterados**, cole em `torch25d_visual.js` e rode
 `ruby mini_games/_library/sync.rb`.

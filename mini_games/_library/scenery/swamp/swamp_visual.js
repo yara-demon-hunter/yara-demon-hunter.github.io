@@ -27,7 +27,7 @@ export const SWAMP_VISUALS = {
     clearingRadiusRatio: 0.7,
     portal: { ...BASE.portal, color: 'rgba(170, 220, 130, 0.12)' },
     // As lagoas de água parada: agora são OBJETOS (peça `swamp_pool`), nas mesmas posições e tamanhos de antes. Mova, gire, mude o tamanho, apague ou ponha
-    // mais no editor (tools/scenery_editor.html). `pools` abaixo só vale para o desenho antigo, que some assim que há uma `swamp_pool` aqui.
+    // mais no editor (atelie/scenery_editor.html). `pools` abaixo só vale para o desenho antigo, que some assim que há uma `swamp_pool` aqui.
     placed: [],                   // sem lagoas (o usuário as tirou); a peça `swamp_pool` continua disponível no editor
     pools: { count: [9, 13], radius: [38, 100], water: ['#27472f', '#13291d'], mud: '#0e1409', weed: 'rgba(120, 170, 70, 0.55)', keepClear: 0.2 },
     props: [

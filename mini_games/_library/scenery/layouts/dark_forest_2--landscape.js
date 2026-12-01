@@ -1,4 +1,4 @@
-// Layout do cenário "dark_forest_2" gravado pelo editor (tools/scenery_editor.html, via tools/serve.py).
+// Layout do cenário "dark_forest_2" gravado pelo editor (atelie/scenery_editor.html, via atelie/serve.py).
 // x e y em fração do mundo. Para voltar ao cenário original, apague este arquivo (ou grave um layout vazio no editor).
 import { registerLayout } from '../layouts.js';
 

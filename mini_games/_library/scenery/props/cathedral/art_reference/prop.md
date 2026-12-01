@@ -23,4 +23,4 @@ pintada uma vez; zero por quadro. Se for marcada "na frente" no editor, vira um 
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=cathedral`; grave com **Copiar alterados**, cole em `cathedral_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=cathedral`; grave com **Copiar alterados**, cole em `cathedral_visual.js` e rode `ruby mini_games/_library/sync.rb`.

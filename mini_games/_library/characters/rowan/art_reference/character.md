@@ -50,4 +50,4 @@ Estilo das duas: pixel art com contorno escuro, fundo branco, folhas verdes e fa
 
 **Retrato do jogo:** `last_torch/images/characters/rowan-small.webp` (512×512, fundo transparente) é um recorte do rosto de `images/rowan_perfil.webp`, copiado para o jogo (o jogo nunca aponta para esta pasta).
 
-**Pendente:** a capa mais longa precisa de uma opção por herói no corpo comum. Ajustes finos em `tools/tuner.html?model=rowan`.
+**Pendente:** a capa mais longa precisa de uma opção por herói no corpo comum. Ajustes finos em `atelie/tuner.html?model=rowan`.

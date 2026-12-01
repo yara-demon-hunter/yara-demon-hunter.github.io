@@ -29,4 +29,4 @@ Cores: roxo-escuro quase preto (`#1c1728`, capuz `#15111f`), máscara `#d9d2e6`,
 
 ## Ajuste
 
-`tools/tuner.html?model=hooded_shade`; grave com **Copiar alterados**, cole em `hooded_shade25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=hooded_shade`; grave com **Copiar alterados**, cole em `hooded_shade25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.

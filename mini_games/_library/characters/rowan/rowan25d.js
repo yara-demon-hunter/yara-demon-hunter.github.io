@@ -224,7 +224,7 @@ function drawFace(rig, H, C, t) {
     const jaw = outline.slice(3, outline.length - 3).map(([sv, uv]) => F(sv, uv)).filter(p => H.facing(p) > 0.3);
     if (jaw.length > 1) K.strokeSmooth(rig, jaw, 0.24, C.outline);
 
-    // Posições do rosto (dados em rowan_visual.js; ajuste ao vivo em mini_games/_library/tools/tuner.html)
+    // Posições do rosto (dados em rowan_visual.js; ajuste ao vivo em mini_games/_library/atelie/tuner.html)
     const ex = Z.eyeX;
     const ey = Z.eyeY;
     const ew = Z.eyeWidth;

@@ -11,7 +11,7 @@ export const audio = new SoundEngine({ moods: MOODS, getSettings: () => save.set
 ```
 
 `MOODS` (as músicas) e `getSettings` (volumes salvos) são do jogo. No Last Torch: `js/audio/sound-engine.js` e `js/audio/music.js`.
-Depois de mexer aqui: `ruby mini_games/_library/sync.rb`. Para ouvir tudo: **Ateliê > Sons** (`tools/sounds.html`).
+Depois de mexer aqui: `ruby mini_games/_library/sync.rb`. Para ouvir tudo: **Ateliê > Sons** (`atelie/sounds.html`).
 
 ## Pastas
 

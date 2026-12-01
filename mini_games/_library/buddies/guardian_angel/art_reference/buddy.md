@@ -22,7 +22,7 @@ A primeira versão (formas simples em 2D) foi reprovada pelo usuário em 2026-11
 
 ## O que a paleta e as medidas controlam
 
-`guardian_angel_visual.js`: cores (tiradas da referência), `bodyScale`, `hover` (altura do voo), `flapSpeed`/`flapOpen` (asas), `strideSpeed` (pernas), `staffBelow`/`bladeLength` (cajado), `headRadius`. Ajuste ao vivo no Ateliê: `tools/tuner.html?model=angel` (e o cartão no `buddy_viewer.html`). Mudar aqui muda o buddy em todos os jogos (depois do sync).
+`guardian_angel_visual.js`: cores (tiradas da referência), `bodyScale`, `hover` (altura do voo), `flapSpeed`/`flapOpen` (asas), `strideSpeed` (pernas), `staffBelow`/`bladeLength` (cajado), `headRadius`. Ajuste ao vivo no Ateliê: `atelie/tuner.html?model=angel` (e o cartão no `buddy_viewer.html`). Mudar aqui muda o buddy em todos os jogos (depois do sync).
 
 ## O que é do jogo e não mora aqui
 

@@ -48,5 +48,5 @@ quase preta azulada. A luz quente (laranja, `255, 150, 60`) **não** é daqui: v
 
 ## Ajuste
 
-`tools/scenery_tuner.html?scenery=dark_forest`: vê o cenário renderizado pelo motor, com tocha e herói de referência, e um controle
+`atelie/scenery_tuner.html?scenery=dark_forest`: vê o cenário renderizado pelo motor, com tocha e herói de referência, e um controle
 para cada número do `dark_forest_visual.js`. Grave com **Copiar alterados**, cole no arquivo e rode `ruby mini_games/_library/sync.rb`.

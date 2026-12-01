@@ -23,5 +23,5 @@ pintada uma vez; zero por quadro.
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=rock` mostra a peça de perto, ao vivo (as animadas, com todos os quadros do atlas), em vários fundos, e tem um
+`atelie/prop_tuner.html?prop=rock` mostra a peça de perto, ao vivo (as animadas, com todos os quadros do atlas), em vários fundos, e tem um
 controle para cada valor. Grave com **Copiar alterados**, cole em `rock_visual.js` e rode `ruby mini_games/_library/sync.rb`.

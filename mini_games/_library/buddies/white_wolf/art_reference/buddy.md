@@ -5,7 +5,7 @@
 - **Referência atual (2026-11-14):** `images/white_wolf.webp`: lobo branco-gelo agachado, contorno petróleo, olhos azuis acesos, boca aberta rosnando, envolto num espectro verde-água (chamas por todo o corpo, juba de labaredas, patas em fogo e a cauda inteira como uma labareda grande curvada para cima). O lobo foi redesenhado para segui-la (ver **Versão 2** abaixo).
 - **Feito a partir de:** o Lobo Sombrio (`../shadow_wolf/`), a pedido do dono do projeto (2026-11-13): "criar um novo lobo branco apenas seguindo o lobo que já temos pronto". A primeira tentativa foi pintar o sprite do Lobo Sombrio de branco por cima; foi rejeitada (ficou chapada) e o lobo era 25% maior (também rejeitado).
 - **Montado sobre:** o corpo de lobo (`../wolf25d.js`), com as mesmas medidas do Lobo Sombrio: mesmo tamanho, mesma corrida.
-- **Resultado:** ver no tuner (`tools/tuner.html?model=white_wolf`). `images/white_wolf_25d_resultado.png` é a versão 1 (antes da referência nova).
+- **Resultado:** ver no tuner (`atelie/tuner.html?model=white_wolf`). `images/white_wolf_25d_resultado.png` é a versão 1 (antes da referência nova).
 
 ## Como foi criado (versão 1)
 
@@ -45,4 +45,4 @@ Mesmo corpo, mesmo tamanho e mesma corrida da versão 1 (o molde do Lobo Sombrio
 
 ## Uso e ajuste
 
-No jogo: `getMonsterSprite('WHITE_WOLF')` (sprite montado sob demanda, `js/render/nature.js`). Ajuste ao vivo: `tools/tuner.html?model=white_wolf`.
+No jogo: `getMonsterSprite('WHITE_WOLF')` (sprite montado sob demanda, `js/render/nature.js`). Ajuste ao vivo: `atelie/tuner.html?model=white_wolf`.

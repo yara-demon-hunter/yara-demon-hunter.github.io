@@ -1,5 +1,5 @@
 // --- O MAPA ENTRE AS TELAS: LAYOUT ---
-// Gravado pelo editor do mapa (Ateliê: _library/tools/map_editor.html, pelo servidor tools/serve.py). Pode editar à mão também.
+// Gravado pelo editor do mapa (Ateliê: _library/atelie/map_editor.html, pelo servidor atelie/serve.py). Pode editar à mão também.
 // Tudo em PIXELS da imagem do mapa (images/map/map.webp, 1375 x 767); o jogo converte para porcentagem, então vale em qualquer tela.
 //   screens  as 6 telas na ordem: id do cenário, nome (aparece no jogo), node (onde fica no mapa) e leg (o caminho daqui até a PRÓXIMA tela; o 1º e o
 //            último ponto são os nós das duas telas; null na última)

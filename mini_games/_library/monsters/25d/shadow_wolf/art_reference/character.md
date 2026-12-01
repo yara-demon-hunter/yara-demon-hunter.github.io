@@ -31,4 +31,4 @@ As mesmas do desenho de cima: `shadow_wolf25d_visual.js` lê `topdown/shadow_wol
 
 ## Uso e ajuste
 
-No jogo: `renderShadowWolf25D(e)`. Ajuste ao vivo: `tools/tuner.html?model=shadow_wolf`; medidas em `../shadow_wolf25d_visual.js`.
+No jogo: `renderShadowWolf25D(e)`. Ajuste ao vivo: `atelie/tuner.html?model=shadow_wolf`; medidas em `../shadow_wolf25d_visual.js`.

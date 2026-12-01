@@ -17,9 +17,9 @@ Montado no boneco 2.5D (`characters/hunter/hero25d.js`): o motor cuida da câmer
 
 ## Decisões e o que foi rejeitado
 
-- 1ª versão feita em 2026-11-22. Ainda não foi ligado ao Last Torch (o jogo continua usando o desenho de cima dos monstros); está no Ateliê (`tools/tuner.html?model=river_eel`) e em `monsters/25d/index.js` para quando for ligado.
+- 1ª versão feita em 2026-11-22. Ainda não foi ligado ao Last Torch (o jogo continua usando o desenho de cima dos monstros); está no Ateliê (`atelie/tuner.html?model=river_eel`) e em `monsters/25d/index.js` para quando for ligado.
 - Tamanho no jogo: `scalePerRadius` e `center` no arquivo de medidas.
 
 ## Ajuste
 
-`tools/tuner.html?model=river_eel`; grave com **Copiar alterados**, cole em `river_eel25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=river_eel`; grave com **Copiar alterados**, cole em `river_eel25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.

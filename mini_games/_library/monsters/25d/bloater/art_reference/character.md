@@ -31,4 +31,4 @@ As mesmas do desenho de cima: `bloater25d_visual.js` lê `topdown/bloater/bloate
 
 ## Ajuste
 
-`tools/tuner.html?model=bloater`. `previewHurt` (0 a 1) simula a vida caindo, para ver o pulso de "quase estourando".
+`atelie/tuner.html?model=bloater`. `previewHurt` (0 a 1) simula a vida caindo, para ver o pulso de "quase estourando".

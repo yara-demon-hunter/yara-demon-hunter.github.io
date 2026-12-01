@@ -99,5 +99,5 @@ névoa que engrossa com o perigo) funciona igual.
 
 ## Ajuste
 
-`tools/scenery_tuner.html?scenery=dark_forest_2`: um controle para cada número do `dark_forest_2_visual.js` (inclusive quantidades,
+`atelie/scenery_tuner.html?scenery=dark_forest_2`: um controle para cada número do `dark_forest_2_visual.js` (inclusive quantidades,
 quadros e tamanhos dos atlas). Grave com **Copiar alterados** e rode `ruby mini_games/_library/sync.rb`.

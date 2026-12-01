@@ -1,5 +1,5 @@
 // --- ZONAS DE NASCIMENTO DO CENÁRIO ---
-// Áreas verdes desenhadas no editor de cenários (_library/tools/scenery_editor.html, tipo "Nascimento") e gravadas no layout
+// Áreas verdes desenhadas no editor de cenários (_library/atelie/scenery_editor.html, tipo "Nascimento") e gravadas no layout
 // (colliders com kind: 'spawn'). Dizem ONDE os monstros nascem. Cada zona tem:
 //   weight  a chance de ser sorteada entre as zonas que servem (padrão 1)
 //   types   quais monstros nascem nela (lista de tipos, como 'SKELETON'); vazia = serve para todos

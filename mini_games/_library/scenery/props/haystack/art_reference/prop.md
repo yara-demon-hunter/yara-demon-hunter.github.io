@@ -23,4 +23,4 @@ pintada uma vez; zero por quadro.
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=haystack`; grave com **Copiar alterados**, cole em `haystack_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=haystack`; grave com **Copiar alterados**, cole em `haystack_visual.js` e rode `ruby mini_games/_library/sync.rb`.

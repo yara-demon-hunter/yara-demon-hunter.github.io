@@ -30,4 +30,4 @@ As mesmas do desenho de cima: `wraith25d_visual.js` lê `topdown/wraith/wraith_v
 
 ## Uso e ajuste
 
-No jogo: `renderWraith25D(e) (lê `e.lungeState`: 1 = mirando, 2 = disparando)`. Ajuste ao vivo: `tools/tuner.html?model=wraith`; medidas em `../wraith25d_visual.js`.
+No jogo: `renderWraith25D(e) (lê `e.lungeState`: 1 = mirando, 2 = disparando)`. Ajuste ao vivo: `atelie/tuner.html?model=wraith`; medidas em `../wraith25d_visual.js`.

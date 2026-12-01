@@ -31,4 +31,4 @@ As mesmas do desenho de cima: `demon_lord25d_visual.js` lê `topdown/demon_lord/
 
 ## Uso e ajuste
 
-No jogo: `renderDemonLord25D(e) (o fogo carrega pelo `e.shootTimer`)`. Ajuste ao vivo: `tools/tuner.html?model=demon_lord`; medidas em `../demon_lord25d_visual.js`.
+No jogo: `renderDemonLord25D(e) (o fogo carrega pelo `e.shootTimer`)`. Ajuste ao vivo: `atelie/tuner.html?model=demon_lord`; medidas em `../demon_lord25d_visual.js`.

@@ -23,4 +23,4 @@ atlas de 112×104 com poucos quadros; 1 drawImage por chalé. Usar poucos (4 a 6
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=cottage`; grave com **Copiar alterados**, cole em `cottage_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=cottage`; grave com **Copiar alterados**, cole em `cottage_visual.js` e rode `ruby mini_games/_library/sync.rb`.

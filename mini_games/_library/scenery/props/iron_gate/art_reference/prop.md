@@ -23,4 +23,4 @@ pintada uma vez; zero por quadro.
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=iron_gate`; grave com **Copiar alterados**, cole em `iron_gate_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=iron_gate`; grave com **Copiar alterados**, cole em `iron_gate_visual.js` e rode `ruby mini_games/_library/sync.rb`.

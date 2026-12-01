@@ -13,7 +13,7 @@ Variante chuvosa: lama mais escura, poças na estrada, menos calçada e braseiro
 - Nada ainda (variante nova, ainda não vista no jogo).
 
 ## Desempenho
-Mesma ordem de custo de `village_gate`; conferir com `tools/scenery_perf.py` antes de ligar no jogo.
+Mesma ordem de custo de `village_gate`; conferir com `atelie/scripts/scenery_perf.py` antes de ligar no jogo.
 
 ## Vila (2026-11-21)
-Recebeu a vila de camponeses: chalés animados (fumaça e janela acesa) nas margens de cima e de baixo, poço, palheiros, carroça e barris. Peças novas: `cottage`, `well`, `haystack`, `cart`, `barrel`. Os chalés usam um atlas só (3 variantes, 6/4/3 quadros por nível de detalhe); medir memória com `tools/scenery_perf.py` antes de ligar no jogo.
+Recebeu a vila de camponeses: chalés animados (fumaça e janela acesa) nas margens de cima e de baixo, poço, palheiros, carroça e barris. Peças novas: `cottage`, `well`, `haystack`, `cart`, `barrel`. Os chalés usam um atlas só (3 variantes, 6/4/3 quadros por nível de detalhe); medir memória com `atelie/scripts/scenery_perf.py` antes de ligar no jogo.

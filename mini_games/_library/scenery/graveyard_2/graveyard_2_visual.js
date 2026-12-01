@@ -7,7 +7,7 @@
 import { DARK_FOREST_2_VISUALS as FOREST } from '../dark_forest_2/dark_forest_2_visual.js';
 
 // A entrada do cemitério: o portão de ferro no meio da borda de cima (sobre a trilha) e a cerca de ferro dos dois lados. São objetos
-// (x e y em fração do mundo): mova, gire ou apague no editor (tools/scenery_editor.html).
+// (x e y em fração do mundo): mova, gire ou apague no editor (atelie/scenery_editor.html).
 const GRAVEYARD_GATE_PLACED = [
     { prop: 'iron_fence', x: 0.063, y: 0.145, seed: 11, scale: 1.6 },
     { prop: 'iron_fence', x: 0.169, y: 0.145, seed: 12, scale: 1.6 },
@@ -60,7 +60,7 @@ export const GRAVEYARD_2_VISUALS = {
     // (peças iron_gate e iron_fence), que se posicionam no editor.
     gate: { ...BASE.gate, hidden: true },
     // A catedral do cemitério (peça `cathedral`), no canto esquerdo, longe da trilha e da tocha. Posição em fração do mundo; mova no editor
-    // (tools/scenery_editor.html) e grave: um layout gravado em scenery/layouts/graveyard_2.js substitui esta lista.
+    // (atelie/scenery_editor.html) e grave: um layout gravado em scenery/layouts/graveyard_2.js substitui esta lista.
     placed: [...BASE.placed, { prop: 'cathedral', x: 0.17, y: 0.66, seed: 1, scale: 1.5 }],
     nightTint: 'rgba(14, 24, 50, 0.3)',
     ground: ['#3a4452', '#262e3a', '#10151c'],

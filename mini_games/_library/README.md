@@ -49,7 +49,7 @@ characters/
   rowan/                   o druida do Last Torch (molde do Zeph com galhada, folhas e cajado); ficha em art_reference/character.md
 buddies/                   quem anda e luta ao lado do herói (fênix, corvo, caveira voadora, anjo guardião, lobo sombrio, lobo branco): um por pasta (desenho, cores e art_reference/ com buddy.md e images/). O que o buddy FAZ fica no jogo
 weapons/                   as armas dos personagens, separadas deles: espada, katana, machados, adaga, espada curta, cajado e a rosa de arremesso; um por pasta (<id>.js e art_reference/weapon.md). thrown.js: as armas de arremesso (adaga, rosa, rosa negra)
-objects/                   objetos do jogo que não são personagem nem cenário (a tocha 2,5D); um por pasta: <id>.js, <id>_visual.js e art_reference/object.md
+objects/                   objetos do jogo que não são personagem nem cenário (a tocha 2,5D e os itens do chão); um por pasta: <id>.js, <id>_visual.js e art_reference/object.md
   torch/                   a tocha 2,5D: poste e gaiola em dois sprites (atrás e na frente do fogo), fogo num atlas de poucos quadros (createTorch25D); a regra da vida fica no jogo
 scenery/                   o chão do jogo: terreno, névoa, luz, clima (manual: scenery/README.md)
   compose.js, props/       a receita de peças e o catálogo de PEÇAS que compõem os cenários (musgo, pedra, toco, samambaia, cogumelo...)
@@ -69,8 +69,8 @@ monsters/
   25d/creature25d.js       monstros sem corpo de gente (registerCreature) e peças comuns: polígonos, chama, tronco,
                            montante, corrente que afina
   25d/wolf25d.js           corpo de lobo em galope, comum ao shadow_wolf e ao zombie_wolf
-  25d/death.js             COMO CADA MONSTRO MORRE: os pedaços que voam (ossos, casca, folhas), a mancha no chão e, para quem tomba (Treant), a queda com poeira (MONSTER_DEATH), mais a física e o desenho dos pedaços. O Last Torch lê daqui; ajuste no painel "Morte" de tools/tuner.html (Monstros) e cole o bloco copiado neste arquivo
-  25d/spawn.js             COMO CADA MONSTRO NASCE: o jeito (sai do chão com poeira, surge em fumaça, surge no ar ou portal), a duração, a cor e o tamanho do efeito no chão (MONSTER_SPAWN), mais a pose do corpo enquanto nasce (spawnPose) e o desenho do efeito (drawSpawnFx). O Last Torch lê daqui (monstros que nascem numa zona de nascimento do cenário); ajuste no painel "Nascimento" de tools/tuner.html (Monstros) e cole a linha copiada neste arquivo
+  25d/death.js             COMO CADA MONSTRO MORRE: os pedaços que voam (ossos, casca, folhas), a mancha no chão e, para quem tomba (Treant), a queda com poeira (MONSTER_DEATH), mais a física e o desenho dos pedaços. O Last Torch lê daqui; ajuste no painel "Morte" de atelie/tuner.html (Monstros) e cole o bloco copiado neste arquivo
+  25d/spawn.js             COMO CADA MONSTRO NASCE: o jeito (sai do chão com poeira, surge em fumaça, surge no ar ou portal), a duração, a cor e o tamanho do efeito no chão (MONSTER_SPAWN), mais a pose do corpo enquanto nasce (spawnPose) e o desenho do efeito (drawSpawnFx). O Last Torch lê daqui (monstros que nascem numa zona de nascimento do cenário); ajuste no painel "Nascimento" de atelie/tuner.html (Monstros) e cole a linha copiada neste arquivo
 ```
 
 Cada pasta de personagem ou monstro pode ter `art_reference/` com as imagens e a ficha (`character.md`). Elas nunca
@@ -155,37 +155,36 @@ e o que foi rejeitado). Contrato, camadas, orçamento de desempenho, passo a pas
 
 ## Ajuste ao vivo
 
-**Comece pelo Ateliê:** `tools/index.html` é a página-mãe, com um cartão para cada ferramenta abaixo e atalhos diretos para cada herói, monstro, cenário e peça.
+**Comece pelo Ateliê:** `atelie/index.html` é a página-mãe, com um cartão para cada ferramenta abaixo.
 
-`tools/tuner.html`: no topo, **Heróis** ou **Monstros**. Nos monstros, a caixa **Topdown** troca entre os bonecos 2.5D
+`atelie/tuner.html`: no topo, **Heróis** ou **Monstros**. Nos monstros, a caixa **Topdown** troca entre os bonecos 2.5D
 (os 13 monstros) e os 12 desenhos 2D de cima do Last Torch (`?model=td_<pasta>`, ex.: `td_witch`),
 cada um com as suas cores e medidas. Os heróis e os monstros 2.5D aparecem nas **duas câmeras**: a do Last Torch (quase de
 cima) e a do palco do yara-rpg (de lado, rosto em 3/4). Os controles deslizantes mexem nas medidas, posições e cores e
 o boneco muda na hora. O Demon Hunter é o boneco base: o bloco dele (`hero25d_visual.js`) é o corpo de todos.
 
 ```bash
-python3 mini_games/_library/tools/serve.py        # (ou, sem gravar layouts: cd mini_games && python3 -m http.server 8010)
-# abra http://localhost:8010/_library/tools/tuner.html  (?model=azael, brutos, yara, zeph, oskar)
+python3 mini_games/_library/atelie/serve.py        # (ou, sem gravar layouts: cd mini_games && python3 -m http.server 8010)
+# abra http://localhost:8010/_library/atelie/tuner.html  (?model=azael, brutos, yara, zeph, oskar)
 ```
 
 Para gravar: com o servidor do Ateliê (`serve.py`, não o `http.server`), **💾 Gravar no arquivo** escreve os valores alterados direto
 nos `*_visual.js` certos (só dentro de `_library/monsters`, `characters`, `buddies` e `weapons`), cria o campo se ele ainda não existia no arquivo
 (herdado de outro bloco) e roda o sync; **💾 Gravar morte** e **💾 Gravar nascimento** trocam a entrada do monstro em `death.js` / `spawn.js`. O
-código que edita o `.js` é `tools/jspatch.py`. Sem o servidor, **Copiar alterados** continua gerando as linhas para colar à mão. `tools/` não vai para os jogos.
+código que edita o `.js` é `atelie/jspatch.py`. Sem o servidor, **Copiar alterados** continua gerando as linhas para colar à mão. `atelie/` não vai para os jogos.
 
-**Buddies:** `tools/buddy_viewer.html` mostra a fênix, o corvo e a caveira animados (com botões para atirar/mergulhar/nascer) e abre os dois lobos no tuner (`tuner.html?model=buddy_shadow_wolf` e `?model=white_wolf`).
+**Buddies:** `atelie/buddy_viewer.html` mostra a fênix, o corvo e a caveira animados (com botões para atirar/mergulhar/nascer) e abre os dois lobos no tuner (`tuner.html?model=buddy_shadow_wolf` e `?model=white_wolf`).
 
-**Cenários:** `tools/scenery_tuner.html` (`?scenery=dark_forest_2&preset=mobP&quality=1`), uma página própria: o cenário
+**Cenários:** `atelie/scenery_tuner.html` (`?scenery=dark_forest_2&preset=mobP&quality=1`), uma página própria: o cenário
 renderizado pelo motor, com um controle para cada número do `<id>_visual.js`; num cenário feito de peças, um grupo por peça da receita
 (quantidade, tamanho, quadros) e a paleta dela, para trocar cores só naquele cenário (detalhes em `scenery/README.md`).
 
-**Objetos:** `tools/object_tuner.html?object=torch`: a tocha com a chama cheia, pela metade e quase apagada, ao lado da imagem de referência, e um controle para cada número.
+**Objetos:** `atelie/object_tuner.html?object=torch`: a tocha com a chama cheia, pela metade e quase apagada, ao lado da imagem de referência, e um controle para cada número.
 
-**Peças:** `tools/prop_tuner.html?prop=mushroom`: cada peça dos cenários de perto, ao vivo (as animadas com todos os quadros do atlas),
+**Peças:** `atelie/prop_tuner.html?prop=mushroom`: cada peça dos cenários de perto, ao vivo (as animadas com todos os quadros do atlas),
 em vários fundos, e um controle para cada valor padrão dela.
 
-**Ateliê (página-mãe):** `tools/index.html` (`http://localhost:8010/_library/tools/`): um cartão para cada ferramenta acima e atalhos
-diretos para cada herói, monstro, cenário, objeto e peça (as listas de cenários e peças saem do registro: item novo aparece sozinho).
+**Ateliê (página-mãe):** `atelie/index.html` (`http://localhost:8010/_library/atelie/`): um cartão para cada ferramenta acima.
 
 ## Referência de arte
 

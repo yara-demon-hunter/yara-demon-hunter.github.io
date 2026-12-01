@@ -97,7 +97,7 @@ Código em `characters/azael/azael25d.js`; cores e medidas em `characters/azael/
   peitoral e abdômen marcados, faixa cruzando o peito e cachecol volumoso com dobras. Sem cinto (obi) e sem bolsinha:
   no boneco pequeno ficavam ruins.
 - O mesmo boneco é usado no Last Torch e no palco do yara-rpg (os dois recebem a biblioteca pelo sync): confira nas
-  duas câmeras em `mini_games/_library/tools/tuner.html?model=azael`.
+  duas câmeras em `mini_games/_library/atelie/tuner.html?model=azael`.
 - Capa de pano: cada tira ondula e o meio cede com o peso na corrida; o cachecol cobre os ombros.
 - Corrida: corpo sobe e desce a cada passo, postura um pouco agachada; pés de 3 dedos com garras.
 - Guarda (tsuba): disco perpendicular à espada (não é mais uma bolinha), com posição ao longo da espada em

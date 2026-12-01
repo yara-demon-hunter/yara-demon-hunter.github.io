@@ -3,7 +3,6 @@ export * from './characters/oath_visual.js';
 export * from './characters/shadow_clone_visual.js';
 export * from '../../library/monsters/topdown/bat/bat_visual.js';
 export * from './scenery/torch_visual.js';
-export * from './items/gold_visual.js';
 export * from './effects/slash_visual.js';
 export * from '../../library/monsters/topdown/witch/witch_visual.js';
 export * from '../../library/monsters/topdown/skeleton/skeleton_visual.js';

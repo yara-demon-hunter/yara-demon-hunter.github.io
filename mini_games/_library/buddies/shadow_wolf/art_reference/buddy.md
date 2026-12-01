@@ -26,4 +26,4 @@ Criada em 2026-11-13 como cópia do Lobo Sombrio inimigo e redesenhada no mesmo 
 
 ## Ajuste
 
-Lobos: `tools/tuner.html?model=buddy_shadow_wolf` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+Lobos: `atelie/tuner.html?model=buddy_shadow_wolf` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.

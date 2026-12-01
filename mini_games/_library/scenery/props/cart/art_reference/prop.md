@@ -23,4 +23,4 @@ pintada uma vez; zero por quadro.
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=cart`; grave com **Copiar alterados**, cole em `cart_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=cart`; grave com **Copiar alterados**, cole em `cart_visual.js` e rode `ruby mini_games/_library/sync.rb`.

@@ -30,4 +30,4 @@ As mesmas do desenho de cima: `bat25d_visual.js` lê `topdown/bat/bat_visual.js`
 
 ## Uso e ajuste
 
-No jogo: `renderBat25D(e)`. Ajuste ao vivo: `tools/tuner.html?model=bat`; medidas em `../bat25d_visual.js`.
+No jogo: `renderBat25D(e)`. Ajuste ao vivo: `atelie/tuner.html?model=bat`; medidas em `../bat25d_visual.js`.

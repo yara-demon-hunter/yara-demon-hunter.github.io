@@ -6,9 +6,9 @@
 
 ## Como é desenhada
 
-É a **fênix 3D do Laboratório** (`tools/lab/fenix_foto.html`, código em `fenix_foto.js`): asas abertas batendo e a ave inteira em chamas, 100% procedural (Three.js; nenhuma imagem). Segue a metodologia dos 7 itens (`tools/lab/metodologia_fotorrealismo.md`):
+É a **fênix 3D do Laboratório** (`atelie/lab/fenix_foto.html`, código em `fenix_foto.js`): asas abertas batendo e a ave inteira em chamas, 100% procedural (Three.js; nenhuma imagem). Segue a metodologia dos 7 itens (`atelie/lab/metodologia_fotorrealismo.md`):
 penas com PBR e ruído (barbas, falhas e normal geradas por código; brilho emissivo que cresce da raiz à ponta), luz do fogo no entorno e AO, ~330 partículas de chama e fagulha **sem estado** (a posição é função do tempo e sai das pontas das penas, então o ciclo dá a volta sem emenda), bloom e ACES.
-`tools/lab/bake_fenix.py` grava os quadros: `fenix_fogo_atlas.webp` e `fenix_azul_atlas.webp`, 5 linhas (lado, frente-lado, frente, costas-lado, costas) de 12 quadros de 144 px (~350 KB cada), com fundo transparente (o preto da renderização vira alfa: alfa = luz do pixel; ~60 KB cada). Em campo custa um `drawImage` mais o brilho grande e as brasas subindo.
+`atelie/lab/bake_fenix.py` grava os quadros: `fenix_fogo_atlas.webp` e `fenix_azul_atlas.webp`, 5 linhas (lado, frente-lado, frente, costas-lado, costas) de 12 quadros de 144 px (~350 KB cada), com fundo transparente (o preto da renderização vira alfa: alfa = luz do pixel; ~60 KB cada). Em campo custa um `drawImage` mais o brilho grande e as brasas subindo.
 
 ## Duas versões
 

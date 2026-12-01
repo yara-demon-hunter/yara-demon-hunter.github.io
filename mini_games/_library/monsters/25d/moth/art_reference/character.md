@@ -29,4 +29,4 @@ As mesmas do desenho de cima: `moth25d_visual.js` lê `topdown/moth/moth_visual.
 
 ## Uso e ajuste
 
-No jogo: `renderMoth25D(e)`. Ajuste ao vivo: `tools/tuner.html?model=moth`; medidas em `../moth25d_visual.js`.
+No jogo: `renderMoth25D(e)`. Ajuste ao vivo: `atelie/tuner.html?model=moth`; medidas em `../moth25d_visual.js`.

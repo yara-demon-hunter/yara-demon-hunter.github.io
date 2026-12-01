@@ -31,4 +31,4 @@ As mesmas do desenho de cima: `zombie_wolf25d_visual.js` lê `topdown/zombie_wol
 
 ## Uso e ajuste
 
-No jogo: `renderZombieWolf25D(e)`. Ajuste ao vivo: `tools/tuner.html?model=zombie_wolf`; medidas em `../zombie_wolf25d_visual.js`.
+No jogo: `renderZombieWolf25D(e)`. Ajuste ao vivo: `atelie/tuner.html?model=zombie_wolf`; medidas em `../zombie_wolf25d_visual.js`.

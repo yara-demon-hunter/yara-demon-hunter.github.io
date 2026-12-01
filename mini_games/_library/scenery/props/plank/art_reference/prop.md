@@ -23,4 +23,4 @@ pintada uma vez; zero por quadro (usa save/restore só ao montar).
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=plank`; grave com **Copiar alterados**, cole em `plank_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=plank`; grave com **Copiar alterados**, cole em `plank_visual.js` e rode `ruby mini_games/_library/sync.rb`.

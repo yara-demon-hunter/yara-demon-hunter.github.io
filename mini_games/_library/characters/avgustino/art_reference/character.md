@@ -3,7 +3,7 @@
 - **id no jogo:** avgustino no Last Torch (`last_torch/data_model/characters/avgustino.js`; boneco em `characters/avgustino/avgustino25d.js`, cores e medidas em `avgustino_visual.js`)
 - **Papel:** **personagem jogável** de Demon Hunter: Last Torch (liberado ao chegar à onda 4). Luta com uma **lâmina de prata benta** (espada curta) e a adaga; +30% de calor da tocha e +25% de dano da adaga, mas -10% de vida; Fúria "Holy Verdict" (espadas de luz). Na história, é o conselheiro/informante. Padre misterioso ligado aos mistérios religiosos e sobrenaturais do mundo do jogo. Conselheiro, informante ou intermediário em momentos importantes da jornada do protagonista. Conhece histórias antigas sobre demônios, rituais esquecidos, símbolos sagrados e fatos apagados da memória dos moradores.
 - **Dúvida permanente:** ele está mesmo protegendo os sobreviventes, ou sabe muito mais sobre a origem da escuridão do que revela? Nada no desenho nem nas falas deve resolver isso.
-- **Desenho:** **2.5D**, no esquema do Oskar/Rowan: cabeça de pele, chapéu de abas largas, sobretudo longo como as costas do boneco. **Ainda não conferido visualmente** (ajustar no `tools/tuner.html?model=avgustino`). A mão no queixo da arte não existe no boneco (a mão fica na lâmina).
+- **Desenho:** **2.5D**, no esquema do Oskar/Rowan: cabeça de pele, chapéu de abas largas, sobretudo longo como as costas do boneco. **Ainda não conferido visualmente** (ajustar no `atelie/tuner.html?model=avgustino`). A mão no queixo da arte não existe no boneco (a mão fica na lâmina).
 
 ## Aparência
 

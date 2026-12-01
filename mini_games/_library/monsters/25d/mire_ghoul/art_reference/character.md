@@ -27,4 +27,4 @@ Cores: oliva podre (`#4f6038`), barriga pálida (`#97966a`), lodo verde-limão t
 
 ## Ajuste
 
-`tools/tuner.html?model=mire_ghoul`; grave com **Copiar alterados**, cole em `mire_ghoul25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=mire_ghoul`; grave com **Copiar alterados**, cole em `mire_ghoul25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.

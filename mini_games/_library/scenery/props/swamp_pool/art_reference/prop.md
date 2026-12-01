@@ -25,4 +25,4 @@ pintada uma vez; zero por quadro.
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=swamp_pool`; grave com **Copiar alterados**, cole em `swamp_pool_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=swamp_pool`; grave com **Copiar alterados**, cole em `swamp_pool_visual.js` e rode `ruby mini_games/_library/sync.rb`.

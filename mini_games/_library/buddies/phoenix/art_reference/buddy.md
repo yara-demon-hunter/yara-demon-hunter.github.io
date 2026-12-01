@@ -26,4 +26,4 @@ Feita no Last Torch antes da biblioteca (o desenho e as cores vieram de `js/rend
 
 ## Ajuste
 
-Lobos: `tools/tuner.html?model=phoenix` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+Lobos: `atelie/tuner.html?model=phoenix` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.

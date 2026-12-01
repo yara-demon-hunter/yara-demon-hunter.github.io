@@ -32,4 +32,4 @@ As mesmas do desenho de cima: `vampire25d_visual.js` lê `topdown/vampire/vampir
 
 ## Uso e ajuste
 
-No jogo: `renderVampire25D(e) (estica os braços perto do alvo de `core/host.js`)`. Ajuste ao vivo: `tools/tuner.html?model=vampire`; medidas em `../vampire25d_visual.js`.
+No jogo: `renderVampire25D(e) (estica os braços perto do alvo de `core/host.js`)`. Ajuste ao vivo: `atelie/tuner.html?model=vampire`; medidas em `../vampire25d_visual.js`.

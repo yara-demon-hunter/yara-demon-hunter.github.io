@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca · Ateliê</title>
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #0c0a06; color: #d6cfbf; font-family: system-ui, sans-serif; }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 16px 60px; }
+        h1 { margin: 0 0 4px; font-size: 28px; color: #fde68a; }
+        .lead { margin: 0 0 22px; color: #a39b86; font-size: 15px; line-height: 1.5; }
+        h2 { margin: 28px 0 10px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #fbbf24; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+        a.card {
+            display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px; text-decoration: none; color: inherit;
+            background: #17140d; border: 1px solid #2a2418; border-radius: 12px; transition: border-color 0.12s, transform 0.12s;
+        }
+        a.card:hover, a.card:focus-visible { border-color: #fbbf24; transform: translateY(-2px); outline: none; }
+        .card .icon { font-size: 30px; line-height: 1; }
+        .card b { font-size: 18px; color: #fde68a; }
+        .card span { font-size: 13px; color: #a39b86; line-height: 1.45; }
+        .card em { margin-top: auto; padding-top: 6px; font-style: normal; font-size: 12px; color: #7a725f; }
+        .note { margin-top: 30px; padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #a39b86; background: #120f09; border: 1px solid #2a2418; border-radius: 10px; }
+        code { color: #c9c0aa; }
+    </style>
+</head>
+<body>
+    <!-- Página-mãe das ferramentas de desenvolvimento da biblioteca (não é copiada para os jogos pelo sync).
+         Um cartão para cada ferramenta.
+         Como abrir: `python3 mini_games/_library/atelie/serve.py` (grava layouts do editor de cenário) ou, só para ver, na pasta mini_games `python3 -m http.server 8010`; e abra http://localhost:8010/_library/atelie/ -->
+    <div class="wrap">
+        <h1>Ateliê</h1>
+        <p class="lead">Onde se vê e se ajusta a arte da biblioteca: heróis, monstros, cenários e as peças que compõem os cenários.
+            Escolha um cartão; cada ferramenta mostra o resultado na hora e gera as linhas para gravar no arquivo certo.</p>
+
+        <div class="cards">
+            <a class="card" href="tuner.html?model=hunter">
+                <span class="icon">🗡️</span><b>Heróis &amp; Monstros</b>
+                <span>Os heróis 2.5D (medidas, rosto, cores e cada <b>Juramento (Oath)</b>), os 13 monstros 2.5D, os 12 desenhos de cima e os chefes do Last Torch. Cada um com as suas cores e medidas, e como ele <b>morre</b> (pedaços que voam, mancha no chão, queda com poeira) e como ele <b>nasce</b> (painéis Morte e Nascimento). Troque entre Heróis, Monstros e Chefes na lista do topo.</span>
+                <em>tuner.html · heróis, monstros, morte e nascimento</em>
+            </a>
+            <a class="card" href="lab/index.html">
+                <span class="icon">🧪</span><b>Laboratório</b>
+                <span>Monstros novos em 3D (WebGL) com as 7 técnicas de fotorrealismo, cada uma com liga/desliga. Golem de Brasa e Musgo, Treant, Árvore Ancestral e Fênix de fogo. Não afeta os jogos.</span>
+                <em>lab/ · precisa de servidor local</em>
+            </a>
+            <a class="card" href="sounds.html">
+                <span class="icon">🔊</span><b>Sons</b>
+                <span>Ouça cada som da biblioteca por momento do jogo (início, onda, morte, boss, level up...) e teste enxame, ducking e variação de tom. Música com os climas do Last Torch.</span>
+                <em>sounds.html · _library/sounds</em>
+            </a>
+            <a class="card" href="buddy_viewer.html">
+                <span class="icon">🐺</span><b>Buddies</b>
+                <span>Quem anda e luta ao lado do herói: fênix, corvo, caveira voadora (animados aqui) e os lobos (no tuner).</span>
+                <em>buddy_viewer.html</em>
+            </a>
+            <a class="card" href="map_editor.html">
+                <span class="icon">🗺️</span><b>Mapa entre as telas</b>
+                <span>Arraste as telas e os caminhos do mapa, ponha textos por cima (nome, fonte, cor, giro), ajuste o marcador do herói e a animação, e grave direto no jogo.</span>
+                <em>map_editor.html · map_layout.js</em>
+            </a>
+            <a class="card" href="scenery_editor.html?scenery=village_gate_3">
+                <span class="icon">✋</span><b>Editor de cenário</b>
+                <span>Monte um cenário à mão: escolha uma peça (chalé, poço, lápide...), clique para pôr e arraste para mover, mudar o tamanho ou espelhar. Copia o layout para o arquivo do cenário.</span>
+                <em>scenery_editor.html</em>
+            </a>
+            <a class="card" href="object_tuner.html?object=torch">
+                <span class="icon">🔥</span><b>Objetos &amp; Armas</b>
+                <span>Os objetos do jogo que não são personagem nem cenário: a tocha 2,5D (gaiola de fogo) e os itens do chão: carne, óleo da tocha, ímã, holy flare, baú e moeda de ouro. Também as armas de arremesso (adaga, rosas, crucifixo, esfera arcana, shuriken e kunai).</span>
+                <em>object_tuner.html</em>
+            </a>
+            <a class="card" href="prop_tuner.html?prop=mushroom">
+                <span class="icon">🍄</span><b>Peças de cenário</b>
+                <span>O que usamos para montar os cenários (cogumelo, pedra, samambaia, toco...), cada peça de perto, ao vivo e com todos os quadros. Para posicioná-las, use o Editor de cenário.</span>
+                <em>prop_tuner.html</em>
+            </a>
+        </div>
+
+        <h2>Prévias dos jogos (com o código real de cada um)</h2>
+        <div class="cards">
+            <a class="card" href="../../last_torch/previews/index.html">
+                <span class="icon">🔥</span><b>Last Torch</b>
+                <span>Monstros, armas, poderes e heróis no tamanho e com os efeitos do jogo.</span>
+                <em>last_torch/previews</em>
+            </a>
+            <a class="card" href="../../yara-rpg/previews/index.html">
+                <span class="icon">📜</span><b>yara-rpg</b>
+                <span>O palco do jogo com um estado de mentira, e os personagens em todas as poses.</span>
+                <em>yara-rpg/previews</em>
+            </a>
+        </div>
+
+        <div class="note">
+            <b>Para gravar um ajuste:</b> use <b>Copiar alterados</b> na ferramenta, cole as linhas no arquivo indicado em
+            <code>mini_games/_library/</code> e rode <code>ruby mini_games/_library/sync.rb</code> (os jogos carregam uma cópia, nunca esta pasta).<br>
+            <b>Para provar que nada quebrou:</b> <code>scenery_regression.py</code> compara os pixels antes e depois (o jogo inteiro, tocha incluída), e <code>scenery_perf.py</code>
+            mede o custo por quadro e a memória (modo de uso no topo de cada arquivo, nesta pasta).<br>
+            <b>Manuais:</b> <code>_library/README.md</code> (visão geral), <code>_library/scenery/README.md</code> (cenários e peças).
+        </div>
+    </div>
+
+</body>
+</html>

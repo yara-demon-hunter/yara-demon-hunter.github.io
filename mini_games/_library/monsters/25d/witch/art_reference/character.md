@@ -37,5 +37,5 @@ As mesmas do desenho de cima: `witch25d_visual.js` lê `topdown/witch/witch_visu
 
 ## Ajuste
 
-`tools/tuner.html?model=witch`. `previewCharge` (0 a 1) simula o feitiço carregando. No jogo, `renderWitch25D(e)`
+`atelie/tuner.html?model=witch`. `previewCharge` (0 a 1) simula o feitiço carregando. No jogo, `renderWitch25D(e)`
 carrega pela contagem do tiro (`e.shootTimer` e `chargeSeconds`).

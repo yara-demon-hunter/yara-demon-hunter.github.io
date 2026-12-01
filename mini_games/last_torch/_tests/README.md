@@ -5,7 +5,7 @@
 ```
 virtualenv --python=python3.12 .venv
 source .venv/bin/activate
-pip install -r requeriments.txt
+pip install -r requirements.txt
 
 # Execute
 python3 mini_games/last_torch/_tests/qa_sweep.py                  # dados + telas nos 4 tamanhos

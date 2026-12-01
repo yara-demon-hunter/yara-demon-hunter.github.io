@@ -20,4 +20,4 @@
 
 ## Ajuste
 
-`tools/tuner.html?model=armored_zombie`; grave com **Copiar alterados**, cole no arquivo de medidas e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=armored_zombie`; grave com **Copiar alterados**, cole no arquivo de medidas e rode `ruby mini_games/_library/sync.rb`.

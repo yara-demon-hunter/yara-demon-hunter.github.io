@@ -13,4 +13,4 @@ Variante em ruínas: o dobro de lajes quebradas, mais ossos, pedras e musgo, tap
 - Nada ainda (variante nova, ainda não vista no jogo).
 
 ## Desempenho
-Mesma ordem de custo de `castle_gate`; conferir com `tools/scenery_perf.py` antes de ligar no jogo.
+Mesma ordem de custo de `castle_gate`; conferir com `atelie/scripts/scenery_perf.py` antes de ligar no jogo.

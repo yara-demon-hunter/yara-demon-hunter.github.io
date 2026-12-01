@@ -29,5 +29,5 @@ As do Esqueleto (`topdown/skeleton/skeleton_visual.js`).
 
 ## Ajuste
 
-`tools/tuner.html?model=skeleton_crawler`, seção "Postura (rastejante)". Medidas em `../skeleton_crawler25d_visual.js`
+`atelie/tuner.html?model=skeleton_crawler`, seção "Postura (rastejante)". Medidas em `../skeleton_crawler25d_visual.js`
 (herda tudo do Esqueleto e muda só o que é dele).

@@ -26,4 +26,4 @@ Movida do Last Torch (`js/render/raven.js`, `data_model/visuals/effects/raven_vi
 
 ## Ajuste
 
-Lobos: `tools/tuner.html?model=raven` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+Lobos: `atelie/tuner.html?model=raven` (ajuste ao vivo; grave com **Copiar alterados**). Aves e caveira: edite o `_visual.js` e rode `ruby mini_games/_library/sync.rb`.

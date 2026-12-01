@@ -13,4 +13,4 @@ Variante prateada: chão e lápides mais claros, trilha de cascalho pálida, 30%
 - Nada ainda (variante nova, ainda não vista no jogo).
 
 ## Desempenho
-Mesma ordem de custo de `graveyard`; conferir com `tools/scenery_perf.py` antes de ligar no jogo.
+Mesma ordem de custo de `graveyard`; conferir com `atelie/scripts/scenery_perf.py` antes de ligar no jogo.

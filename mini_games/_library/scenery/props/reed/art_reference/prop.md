@@ -23,4 +23,4 @@ atlas de poucos quadros; 1 drawImage por touceira.
 
 ## Ajuste
 
-`tools/prop_tuner.html?prop=reed`; grave com **Copiar alterados**, cole em `reed_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/prop_tuner.html?prop=reed`; grave com **Copiar alterados**, cole em `reed_visual.js` e rode `ruby mini_games/_library/sync.rb`.

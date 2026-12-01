@@ -12,4 +12,4 @@ Base de `dark_forest_2`. Lama escura com 9 a 13 poças de água parada (borda de
 - Nada ainda (cenário novo, ainda não visto no jogo).
 
 ## Desempenho
-Chão pintado uma vez; animadas por atlas de poucos quadros; quantidades em listas por nível de detalhe. Medir com `tools/scenery_perf.py` antes de ligar no jogo (`WORLD.scenery`).
+Chão pintado uma vez; animadas por atlas de poucos quadros; quantidades em listas por nível de detalhe. Medir com `atelie/scripts/scenery_perf.py` antes de ligar no jogo (`WORLD.scenery`).

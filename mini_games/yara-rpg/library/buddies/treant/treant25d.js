@@ -166,10 +166,10 @@ function parts(pose, rig) {
 }
 
 // --- A VERSÃO EM SPRITES (a que vale no jogo, para o monstro e para o buddy) ---
-// treant_atlas.webp foi gravado do Treant 3D do laboratório (tools/lab/treant_foto.js?bake=1, bake_treant.py): 8 direções (linhas, de 45 em 45 graus,
+// treant_atlas.webp foi gravado do Treant 3D do laboratório (atelie/lab/treant_foto.js?bake=1, bake_treant.py): 8 direções (linhas, de 45 em 45 graus,
 // começando para a direita e girando para baixo) x 18 quadros (colunas): 12 de passada (pé que sobe, corpo que sobe e desce, copa em pêndulo) e
 // 6 de soco (recua, bate, volta), 144 px por quadro. Se a imagem ainda não carregou, vale a versão em bolas e galhos mais acima, que continua como reserva.
-// A versão anterior do sprite (6 + 4 quadros, 176 px) fica em tools/lab/exemplos/treant_atlas_v1.webp só para comparar no Ateliê
+// A versão anterior do sprite (6 + 4 quadros, 176 px) fica em atelie/lab/exemplos/treant_atlas_v1.webp só para comparar no Ateliê
 // (tuner.html?model=treant_sprite_v1); ela só é baixada quando alguém a pede, nunca no jogo.
 const TAU_ = TAU;
 function loadAtlas(cfg, url) {
@@ -180,7 +180,7 @@ function loadAtlas(cfg, url) {
 const inLibrary = /\/_?library\//.test(import.meta.url);
 const NOVO = loadAtlas({ walk: 12, punch: 6, dirs: 8, size: 144 }, () => inLibrary ? new URL('./treant_atlas.webp', import.meta.url).href : new URL('library/buddies/treant/treant_atlas.webp', document.baseURI).href).start();
 // Caminho no jogo com bundle (game.min.js na raiz): o import.meta.url não aponta mais para a pasta library, então a imagem é buscada a partir da página
-const V1 = loadAtlas({ walk: 6, punch: 4, dirs: 8, size: 176 }, () => new URL('../../tools/lab/exemplos/treant_atlas_v1.webp', import.meta.url).href);
+const V1 = loadAtlas({ walk: 6, punch: 4, dirs: 8, size: 176 }, () => new URL('../../atelie/lab/exemplos/treant_atlas_v1.webp', import.meta.url).href);
 const ready = () => NOVO.ready();
 const sprites = new WeakMap();
 const dirOf = (angle, A = NOVO) => Math.round((((angle % TAU_) + TAU_) % TAU_) / TAU_ * A.dirs) % A.dirs;

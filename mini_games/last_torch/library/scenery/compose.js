@@ -24,11 +24,11 @@ import { createRandom } from '../core/random.js';
 //   animadas:     frames (lista por detalhe: menos quadros = atlas menor), variants, size (entra no desenho e na célula: o
 //                 atlas nasce nítido), cycleSeconds (duração do balanço ou do pulso)
 //
-// OBJETOS COLOCADOS À MÃO (editor: tools/scenery_editor.html): `visual.placed` é uma lista de { prop, x, y, seed, scale?, flip?, rot? (graus, só estáticas), front? (estática na frente das animadas), palette? (cores só deste objeto), occlude? (esconde quem passa atrás: padrão da peça), id? (para uma área de trás se ligar a ele) }, com x e y em
+// OBJETOS COLOCADOS À MÃO (editor: atelie/scenery_editor.html): `visual.placed` é uma lista de { prop, x, y, seed, scale?, flip?, rot? (graus, só estáticas), front? (estática na frente das animadas), palette? (cores só deste objeto), occlude? (esconde quem passa atrás: padrão da peça), id? (para uma área de trás se ligar a ele) }, com x e y em
 // FRAÇÃO do mundo (0 a 1: valem em qualquer tela). Entram depois da receita; as estáticas são pintadas no chão e as animadas viram atlas
 // (um por peça; parâmetros em `prop.anim` ou PLACED_ANIM). `visual.placedPalette[<id da peça>]` troca a paleta dos colocados.
 //
-//   visual.baked   lista de índices de entradas da receita "convertidas" em objetos editáveis pelo editor (tools/scenery_editor.html): a entrada
+//   visual.baked   lista de índices de entradas da receita "convertidas" em objetos editáveis pelo editor (atelie/scenery_editor.html): a entrada
 //                  continua sorteando (o resto do cenário não muda) mas não desenha; os objetos dela ficam em visual.placed com `from` (o índice)
 //                  e, nas estáticas, `attrs` (a aparência sorteada); nas animadas, `variant`, `scale` e `phase`.
 //

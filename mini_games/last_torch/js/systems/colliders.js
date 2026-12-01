@@ -1,5 +1,5 @@
 // --- ÁREAS DE CONTATO DO CENÁRIO ---
-// Retângulos (girados, com cantos retos ou arredondados), círculos e elipses desenhados no editor de cenários (_library/tools/scenery_editor.html, modo "Áreas de contato") e gravados no
+// Retângulos (girados, com cantos retos ou arredondados), círculos e elipses desenhados no editor de cenários (_library/atelie/scenery_editor.html, modo "Áreas de contato") e gravados no
 // layout do cenário (visual.colliders). Ninguém atravessa: herói, monstros (chefes também) e tiros. Cada área escolhe o que bloqueia
 // (blocks: { hero, monsters, heroShots, monsterShots }, tudo ligado por padrão; um `shots` antigo vale para os dois tipos de tiro).
 // Dá para ter, por exemplo, uma parede (barra tudo), uma mureta (só os corpos: os tiros passam) e um escudo (só os tiros: os corpos passam). Sem áreas no cenário, nada aqui custa nada.

@@ -4,7 +4,7 @@ import { renderNow } from '../../core/clock.js';
 
 // --- FÊNIX DA TOCHA (buddy) ---
 // A fênix de fogo, asas abertas batendo e a ave inteira em chamas, paira junto da fogueira. O desenho é 3D procedural feito no Laboratório
-// (tools/lab/fenix_foto.js: penas PBR, chamas e fagulhas sem estado) e gravado em atlas: um por paleta, 'fire' e 'blue' (Blue Torch).
+// (atelie/lab/fenix_foto.js: penas PBR, chamas e fagulhas sem estado) e gravado em atlas: um por paleta, 'fire' e 'blue' (Blue Torch).
 // Cada atlas é uma linha de quadros com fundo transparente (no Laboratório o preto vira alfa: a chama aparece mesmo sobre o chão claro).
 // Olhando para a direita, com a ave no centro do quadro. Ficha: art_reference/buddy.md.
 const atlases = {};

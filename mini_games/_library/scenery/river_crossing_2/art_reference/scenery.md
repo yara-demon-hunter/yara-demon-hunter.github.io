@@ -13,4 +13,4 @@ Variante fria da travessia: mesmo rio e mesma ponte, com água de gelo, geada na
 - Nada ainda (variante nova, ainda não vista no jogo).
 
 ## Desempenho
-Mesma ordem de custo de `river_crossing`; conferir com `tools/scenery_perf.py` antes de ligar no jogo.
+Mesma ordem de custo de `river_crossing`; conferir com `atelie/scripts/scenery_perf.py` antes de ligar no jogo.

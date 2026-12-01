@@ -19,4 +19,4 @@
 
 ## Ajuste
 
-`tools/tuner.html?model=blood_countess` (Chefes); grave com **Copiar alterados**, cole em `blood_countess25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.
+`atelie/tuner.html?model=blood_countess` (Chefes); grave com **Copiar alterados**, cole em `blood_countess25d_visual.js` e rode `ruby mini_games/_library/sync.rb`.

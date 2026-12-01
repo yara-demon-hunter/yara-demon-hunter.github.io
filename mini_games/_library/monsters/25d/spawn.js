@@ -1,5 +1,5 @@
 // --- NASCIMENTO DOS MONSTROS ---
-// Como cada monstro APARECE, num lugar só (o Last Torch e o quadro "Nascimento" do Ateliê leem daqui; ver tools/tuner.html).
+// Como cada monstro APARECE, num lugar só (o Last Torch e o quadro "Nascimento" do Ateliê leem daqui; ver atelie/tuner.html).
 // É o par de death.js: lá o monstro morre, aqui ele nasce. Todo monstro tem uma entrada em MONSTER_SPAWN; um monstro novo sem entrada
 // simplesmente aparece de uma vez (sem efeito).
 //
