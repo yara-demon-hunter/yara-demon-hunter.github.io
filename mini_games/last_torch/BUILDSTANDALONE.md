@@ -107,7 +107,9 @@ js/platform/adapters/NOME.js   um adaptador por portal, traduz a interface para 
 - Envie `platform-builds/gamedistribution.zip` (index.html na raiz).
 
 ### CrazyGames (`--platform=crazygames`)
-- Adaptador pronto mas **ainda não testado no portal** (SDK v3: `init`, `gameplayStart/Stop`, `requestAd('midgame')`). Confira com a documentação deles antes de enviar.
+- SDK v3 completo no adaptador, mas **ainda não testado no portal** (use o QA Tool deles). Cobre: `init`, `loadingStart/Stop`, `gameplayStart/Stop`, anúncio `midgame` entre noites, anúncio `rewarded` (os mesmos botões da GameDistribution), `happytime()` ao vencer a noite e **mudo do portal**.
+- **Mudo (obrigatório para passar do Basic Launch):** o adaptador lê `game.settings.muteAudio` e escuta `addSettingsChangeListener`; `platform.portalMuted` entra no `getSettings` do som (`js/audio/sound-engine.js`), então vale além do botão Sound do jogador.
+- Envie `platform-builds/crazygames.zip`.
 
 ## Adicionar uma plataforma nova
 

@@ -19,6 +19,8 @@ let playing = false;
 let paused = false;
 let started = false;
 let adRunning = false;
+let portalMuted = false;           // o portal pediu para calar o jogo (CrazyGames: settings.muteAudio); vale além do botão Sound do jogador
+const muteHandlers = [];
 const pauseHandlers = [];
 const resumeHandlers = [];
 
@@ -29,14 +31,23 @@ function setPaused(value) {
     (value ? pauseHandlers : resumeHandlers).forEach((fn) => { try { fn(); } catch { } });
 }
 
+// Avisa o portal que o carregamento começou assim que o módulo carrega (o SDK pede o mais cedo possível)
+try { adapter.loadingStart?.(); } catch { }
+
 export const platform = {
     name,
+    get portalMuted() { return portalMuted; },
+    onMuteChange(fn) { muteHandlers.push(fn); },
     get isPortal() { return name !== 'none'; },
     // Chamada uma vez, quando o jogo já pode ser jogado
     init() {
         if (started) return;
         started = true;
-        try { adapter.init({ pause: () => setPaused(true), resume: () => setPaused(false) }); } catch { }
+        try { adapter.init({
+            pause: () => setPaused(true),
+            resume: () => setPaused(false),
+            mute: (value) => { if (portalMuted === value) return; portalMuted = value; muteHandlers.forEach((fn) => { try { fn(); } catch { } }); }
+        }); } catch { }
     },
     loadingDone() { try { adapter.loadingDone(); } catch { } },
     // A caçada começou / terminou (menu, derrota, vitória). Os portais usam isso nas métricas e para não pôr anúncio durante o jogo

@@ -197,4 +197,6 @@ export function setupButtons() {
     // Pausa pedida pelo portal (anúncio abrindo): pausa a caçada e cala o som; a volta só religa o som, o jogador retoma sozinho
     platform.onPause(() => { pauseHunt(); audio.setHidden(true); });
     platform.onResume(() => audio.setHidden(document.hidden));
+    // Mudo pedido pelo portal (CrazyGames): reaplica o volume
+    platform.onMuteChange(() => audio.applySettings());
 }
