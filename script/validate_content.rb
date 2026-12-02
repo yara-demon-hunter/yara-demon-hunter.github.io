@@ -28,7 +28,8 @@ rescue Psych::Exception, SystemCallError => error
 end
 
 def validate_front_matter(path, errors)
-  source = File.read(path)
+  # source = File.read(path)
+  source = File.read(path, encoding: "UTF-8")
   match = source.match(/\A---\s*\r?\n(.*?)\r?\n---(?:\r?\n|\z)/m)
   unless match
     errors << "#{path.delete_prefix("#{ROOT}/")}: missing YAML front matter"
