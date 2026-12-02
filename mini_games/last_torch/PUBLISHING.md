@@ -31,6 +31,19 @@ How long can you survive before the light goes out?
 - **Relics and upgrades:** Collect ancient relics and evolve your abilities between waves.
 - **Mouse, touch and keyboard:** Plays on desktop and on phones.
 
+# Briefly describe your game in a few words (genre, gameplay, features, mechanics)
+
+- Short
+Demon Hunter: The Last Torch is a top-down survival action game: protect a dying torch from waves of monsters across a 6-screen campaign. Aim with your mouse or finger, auto-fire your weapons, level up, and build your hero with skill trees, relics, and companions.
+
+- Complete
+Demon Hunter: The Last Torch is a top-down action roguelite about defending a dying torch through the night. Choose a hero, fight 18 waves of monsters across 6 areas, and take down a boss on every screen. Aim with the mouse or touch, auto-fire your weapons, and pick upgrades as you level up. Between runs, spend gold on a skill tree and relics, and unlock new heroes and companions. Keep the torch alive, or the darkness wins.
+
+# Monetization Model
+
+- Freemium (ads)
+
+
 ## How to play (Instructions)
 
 **Controls (Desktop):**
