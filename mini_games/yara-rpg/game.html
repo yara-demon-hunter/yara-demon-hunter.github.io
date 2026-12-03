@@ -1,15 +1,644 @@
 ---
-layout: default
-title: "Yara, Demon Hunter: Perdidos na Névoa - Mini RPG"
-description: "Mini RPG interativo de Yara Demon Hunter."
-lang: pt
-game_page: true
 permalink: /mini_games/yara-rpg/game.html
+sitemap: false
 ---
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8">
+    {% include head-resources.html %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0d0f">
+    <title>Yara, Demon Hunter: Lost in the Mist - Mini RPG</title>
+    <!-- Sem CDN nem Google Fonts: Tailwind compilado (build-tailwind.sh) e fontes locais. -->
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- Depois do main.css, como o CDN do Tailwind já fazia (mesma ordem de cascata). -->
+    <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="game-shell min-h-screen flex flex-col items-center justify-between p-3 sm:p-6">
+    <header class="w-full max-w-4xl text-center mb-4">
+        <nav id="game-nav" class="flex items-center justify-between gap-3 mb-6 text-left" aria-label="Navegação do jogo" data-i18n-aria="gameNav">
+            
+            <span aria-hidden="true"></span>
+            
+            <div class="flex items-center gap-3">
+                <span class="hidden text-right text-[10px] uppercase tracking-[0.18em] text-emerald-400/70 sm:block" data-i18n="gameLabel">Mini RPG · Floresta Sombria</span>
+                <button id="open-settings" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-900/80 bg-black/30 text-emerald-200 transition hover:border-emerald-500 hover:text-white" aria-label="Configurações" data-i18n-aria="openSettings" data-i18n-title="openSettings" title="Configurações">
+                    <span aria-hidden="true">⚙️</span>
+                </button>
+            </div>
+        </nav>
+        <p id="save-status" class="game-save-status" role="status" aria-live="polite" hidden></p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-amber-500 tracking-wide drop-shadow-[0_2px_10px_rgba(245,158,11,0.3)]">
+            <span data-i18n="title">YARA, DEMON HUNTER: PERDIDOS NA NÉVOA - MINI RPG</span>
+        </h1>
+    </header>
 
-{% include_relative partials/header.html %}
-{% include_relative partials/character-setup.html %}
-{% include_relative partials/game-main.html %}
-{% include_relative partials/dialogs.html %}
-{% include_relative partials/footer.html %}
-{% include_relative partials/scripts.html %}
+<section id="character-setup" class="character-setup" aria-labelledby="setup-title">
+        <div class="setup-heading">
+            <p id="setup-title" class="start-kicker" data-i18n="setupKicker">Prepare sua jornada</p>
+        </div>
+        <section class="setup-section" aria-labelledby="character-selection-title">
+            <h3 id="character-selection-title" class="setup-section-title" data-i18n="selectCharacter">Personagem</h3>
+            <div class="character-select">
+                <div id="character-options" class="character-roster" role="group" aria-label="Personagens" data-i18n-aria="selectCharacter"></div>
+                <article id="character-detail" class="character-detail" aria-live="polite"></article>
+            </div>
+        </section>
+        <div class="setup-actions">
+            <button id="sanctuary-button" type="button" class="start-secondary-button sanctuary-button" onclick="YaraMeta?.openSanctuary('achievements')" data-i18n-aria="metaSanctuaryLabel" data-i18n-title="metaSanctuaryHint" aria-label="Santuário" title="Conquistas, bestiário, coleções e poderes descobertos">
+                <span class="btn-icon" aria-hidden="true">🏛️</span><span class="btn-label" data-i18n="metaSanctuaryLabel">Santuário</span>
+            </button>
+            <button id="continue-adventure-button" type="button" class="start-secondary-button" hidden data-i18n-aria="continueAdventure" aria-label="Continuar">
+                <span data-i18n="continueAdventure">Continuar</span>
+            </button>
+            <button id="begin-adventure-button" type="button" class="start-primary-button" disabled data-i18n="beginAdventure">Iniciar aventura</button>
+        </div>
+    </section>
+
+<main id="game-main" class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 items-start gap-4 mb-4" hidden>
+    <div id="region-objective-toast" class="region-objective-toast" role="status" aria-live="polite" hidden></div>
+    <aside id="found-map-toast" class="found-map-toast" role="region" aria-live="polite" aria-labelledby="found-map-title" hidden>
+        <article class="found-map-card">
+            <button id="found-map-close" type="button" class="found-map-close" onclick="dismissFoundMap()">×</button>
+            <p id="found-map-kicker" class="found-map-kicker"></p>
+            <h2 id="found-map-title"></h2>
+            <img id="found-map-image" class="found-map-image" alt="">
+            <p id="found-map-description"></p>
+        </article>
+    </aside>
+    <aside id="passive-reward-toast" class="passive-reward-toast" role="region" aria-live="polite" aria-labelledby="passive-reward-title" hidden>
+        <article class="passive-reward-card">
+            <button id="passive-reward-close" type="button" class="found-map-close" onclick="dismissPassiveReward()">×</button>
+            <p id="passive-reward-kicker" class="found-map-kicker"></p>
+            <div id="passive-reward-icon" class="passive-reward-icon" aria-hidden="true"></div>
+            <h2 id="passive-reward-title"></h2>
+            <p id="passive-reward-description"></p>
+            <p id="passive-reward-penalty" class="passive-reward-penalty" hidden></p>
+        </article>
+    </aside>
+    <section id="region-arrival-transition" class="region-arrival-transition" hidden role="status" aria-live="polite" aria-labelledby="region-arrival-title">
+        <div id="region-arrival-scene" class="region-arrival-scene" data-region="dark-forest">
+            <div class="region-arrival-art" aria-hidden="true">
+                <span id="region-arrival-icon">🌲</span>
+            </div>
+            <div class="region-arrival-copy">
+                <p id="region-arrival-kicker" class="region-arrival-kicker"></p>
+                <h2 id="region-arrival-title"></h2>
+                <p id="region-arrival-description"></p>
+            </div>
+            <button id="region-arrival-close" type="button" class="region-arrival-close" onclick="dismissRegionArrival()">×</button>
+        </div>
+    </section>
+    <!-- Painel de Status do Personagem -->
+        <section id="hero-panel" class="bg-fantasy-card/90 backdrop-blur border border-fantasy-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xl">
+            <div class="hero-vitals">
+                <div class="hero-summary border-b border-fantasy-border pb-3 mb-4">
+                    <div class="hero-summary-heading flex items-center justify-between">
+                    <div>
+                        <div class="hero-identity">
+                            <span id="hero-portrait-anchor" class="hero-portrait-anchor"><img id="hero-portrait" class="hero-portrait" src="images/characters/zeph.webp" alt="" aria-hidden="true"><span id="hero-pet-companion" class="hero-pet-companion" aria-hidden="true" hidden></span><span id="hero-dialogue-bubble" class="character-dialogue-bubble hero-dialogue-bubble" hidden aria-hidden="true"></span></span>
+                            <h2 id="hero-name" class="text-lg font-bold text-amber-400">Zeph</h2>
+                        </div>
+                        <span class="text-xs bg-forest-800 text-emerald-300 px-2 py-0.5 rounded-full border border-forest-700"><span data-i18n="level">Nível</span> <span id="hero-level">1</span></span>
+                    </div>
+                    <div class="text-right flex flex-col items-end gap-1">
+                        <div class="text-xs font-semibold">
+                            <span class="text-amber-400"><span data-i18n="gold">Ouro:</span> <span id="hero-gold" class="text-white">15</span> 🪙</span>
+                        </div>
+                        <span class="text-xs text-purple-400 font-semibold"><span data-i18n="experience">XP:</span> <span id="hero-xp" class="text-white">0</span>/<span id="hero-xp-max" class="text-white">30</span></span>
+                        <span id="hero-skill-points-badge" class="skill-points-badge no-points inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] leading-none" aria-label="0 pontos de habilidade"><span aria-hidden="true">✦</span><span id="hero-skill-points" class="font-bold">0</span><span data-i18n="skillPointsShort" class="uppercase tracking-wide">PH</span></span>
+                    </div>
+                    </div>
+                <!-- Status Bars -->
+                <div class="hero-status-bars space-y-3 mb-4">
+                    <!-- HP -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-red-400 flex items-center gap-1">❤️ HP</span>
+                            <span class="flex items-center gap-2"><span><span id="hero-hp">100</span> / <span id="hero-hp-max">100</span></span><span class="skill-upgrade-control" data-upgrade-control="hp"><button type="button" data-upgrade="hp" onclick="toggleUpgradeOptions('hp')" class="skill-upgrade-button" aria-label="Melhorar HP (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-hp" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-hp" class="skill-upgrade-options" data-upgrade-options="hp" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('hp', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('hp', 'max')" data-i18n="upgradeMax">Máx</button></span></span></span>
+                        </div>
+                        <div id="hero-hp-anchor" class="relative w-full bg-forest-950 rounded-full h-3.5 p-0.5 border border-fantasy-border overflow-visible">
+                            <div id="hero-hp-bar" class="bg-gradient-to-r from-red-600 to-red-500 h-full rounded-full transition-all duration-300" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Foco / Estamina para Golpes Especiais -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-blue-400 flex items-center gap-1">⚡ <span data-i18n="focusShort">Foco</span></span>
+                            <span class="flex items-center gap-2"><span><span id="hero-foco">50</span> / <span id="hero-foco-max">50</span></span><span class="skill-upgrade-control" data-upgrade-control="foco"><button type="button" data-upgrade="foco" onclick="toggleUpgradeOptions('foco')" class="skill-upgrade-button" aria-label="Melhorar estamina (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-foco" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-foco" class="skill-upgrade-options" data-upgrade-options="foco" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('foco', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('foco', 'max')" data-i18n="upgradeMax">Máx</button></span></span></span>
+                        </div>
+                        <div id="hero-focus-anchor" class="relative w-full bg-forest-950 rounded-full h-2.5 p-0.5 border border-fantasy-border overflow-visible">
+                            <div id="hero-foco-bar" class="bg-gradient-to-r from-blue-600 to-cyan-400 h-full rounded-full transition-all duration-300" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-orange-300 flex items-center gap-1">🔥 <span data-i18n="fury">Fúria</span></span>
+                            <span class="flex items-center gap-2"><span><span id="hero-fury">0</span>/<span id="hero-fury-max">100</span></span><span class="skill-upgrade-control" data-upgrade-control="fury"><button type="button" data-upgrade="fury" onclick="toggleUpgradeOptions('fury')" class="skill-upgrade-button" aria-label="Melhorar limite de Fúria (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-fury" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-fury" class="skill-upgrade-options" data-upgrade-options="fury" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('fury', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('fury', 'max')" data-i18n="upgradeMax">Máx</button></span></span></span>
+                        </div>
+                        <div id="hero-fury-anchor" class="relative w-full bg-forest-950 rounded-full h-2.5 p-0.5 border border-fantasy-border overflow-visible">
+                            <div id="hero-fury-bar" class="bg-gradient-to-r from-orange-700 to-amber-400 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+                </div>
+
+                <nav class="hero-quick-links mobile-quick-links" aria-label="Acesso rápido">
+                    <button type="button" class="hero-quick-link" data-open-panel="hero-equipment">
+                        <span aria-hidden="true">🛡️</span><span data-i18n="equipment">Equipamento</span>
+                        <span id="equipped-item-count" class="quick-link-count">0/11</span>
+                        <span class="attention-indicator equipment-attention-indicator" aria-hidden="true" hidden>!</span>
+                    </button>
+                    <button type="button" class="hero-quick-link" data-open-panel="hero-attributes">
+                        <span aria-hidden="true">✨</span><span data-i18n="attributes">Atributos</span>
+                        <span class="attention-indicator attributes-attention-indicator" aria-hidden="true" hidden>!</span>
+                    </button>
+                    <button type="button" id="mobile-open-equipment-bag-button" class="hero-quick-link mobile-bag-shortcut" aria-haspopup="dialog" aria-controls="equipment-bag-dialog" data-i18n-aria="openEquipmentBag">
+                        <span aria-hidden="true">🎒</span><span data-i18n="inventory">Mochila</span>
+                        <span id="mobile-equipment-bag-count" class="quick-link-count">0/12</span>
+                    </button>
+                </nav>
+
+                <details id="hero-equipment" class="hero-equipment mobile-panel-source">
+                    <summary id="hero-equipment-toggle">
+                        <span aria-hidden="true">🛡️</span>
+                        <span data-i18n="equipment">Equipamento</span>
+                        <span id="equipment-attention-badge" class="panel-attention-badge equipment-attention-badge" hidden></span>
+                    </summary>
+                    <div class="hero-equipment-content">
+                        <div id="equipment-slots" class="grid grid-cols-2 gap-2 text-xs">
+                    <button type="button" onclick="usePotion()" class="potion-action-button equipment-slot equipment-slot-potion rounded-lg border border-fantasy-border/50 bg-forest-950/60" data-i18n-aria="potionActionAria" hidden>
+                        <span aria-hidden="true">🧪</span>
+                        <span data-i18n="drink">Poção</span>
+                        <span class="potion-count"><span class="hero-potions-count">1</span>/<span class="hero-potions-max">1</span></span>
+                    </button>
+                    <button id="open-equipment-bag-button" type="button" class="equipment-slot equipment-bag-button" aria-haspopup="dialog" aria-controls="equipment-bag-dialog" data-i18n-aria="openEquipmentBag">
+                        <span aria-hidden="true">🎒</span><span id="equipment-bag-count">0/12</span>
+                    </button>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Atributos -->
+                <details id="hero-attributes" class="hero-attributes mobile-panel-source">
+                        <summary>
+                            <span aria-hidden="true">✨</span>
+                            <span data-i18n="attributes">Atributos</span>
+                            <span id="attributes-attention-badge" class="panel-attention-badge attributes-attention-badge" hidden></span>
+                        </summary>
+                        <div class="hero-attribute-stats grid gap-1 pt-2 border-t border-fantasy-border/50 text-xs">
+                            <div class="hero-attribute-stat">
+                                <span class="hero-attribute-stat-name"><span aria-hidden="true">🗡️</span><span data-i18n="attack">Ataque</span></span>
+                                <span id="hero-atk" class="hero-attribute-stat-value text-amber-300">14</span>
+                                <span class="skill-upgrade-control" data-upgrade-control="atk"><button type="button" data-upgrade="atk" onclick="toggleUpgradeOptions('atk')" class="skill-upgrade-button" aria-label="Melhorar ataque (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-atk" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-atk" class="skill-upgrade-options" data-upgrade-options="atk" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('atk', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('atk', 'max')" data-i18n="upgradeMax">Máx</button></span></span>
+                            </div>
+                            <div class="hero-attribute-stat">
+                                <span class="hero-attribute-stat-name"><span aria-hidden="true">🛡️</span><span data-i18n="defense">Defesa</span></span>
+                                <span id="hero-def" class="hero-attribute-stat-value text-blue-300">6</span>
+                                <span class="skill-upgrade-control" data-upgrade-control="def"><button type="button" data-upgrade="def" onclick="toggleUpgradeOptions('def')" class="skill-upgrade-button" aria-label="Melhorar defesa (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-def" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-def" class="skill-upgrade-options" data-upgrade-options="def" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('def', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('def', 'max')" data-i18n="upgradeMax">Máx</button></span></span>
+                            </div>
+                            <div class="hero-attribute-stat">
+                                <span class="hero-attribute-stat-name"><span aria-hidden="true">⚔️</span><span data-i18n="parry">Aparo</span></span>
+                                <span id="hero-parry" class="hero-attribute-stat-value text-sky-300" aria-label="15%"><span id="hero-parry-base">15%</span><span id="hero-parry-bonus" class="hidden text-amber-300"> +5% = 20%</span></span>
+                                <span class="skill-upgrade-control" data-upgrade-control="parry"><button type="button" data-upgrade="parry" onclick="toggleUpgradeOptions('parry')" class="skill-upgrade-button" aria-label="Melhorar aparo (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-parry" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-parry" class="skill-upgrade-options" data-upgrade-options="parry" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('parry', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('parry', 'max')" data-i18n="upgradeMax">Máx</button></span></span>
+                            </div>
+                            <div class="hero-attribute-stat">
+                                <span class="hero-attribute-stat-name"><span aria-hidden="true">💨</span><span data-i18n="evasion">Esquiva</span></span>
+                                <span id="hero-evasion" class="hero-attribute-stat-value text-emerald-300" aria-label="8%"><span id="hero-evasion-base">8%</span><span id="hero-evasion-bonus" class="hidden text-amber-300"> +15% = 33%</span></span>
+                                <span class="skill-upgrade-control" data-upgrade-control="evasion"><button type="button" data-upgrade="evasion" onclick="toggleUpgradeOptions('evasion')" class="skill-upgrade-button" aria-label="Melhorar esquiva (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-evasion" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-evasion" class="skill-upgrade-options" data-upgrade-options="evasion" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('evasion', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('evasion', 'max')" data-i18n="upgradeMax">Máx</button></span></span>
+                            </div>
+                            <div class="hero-attribute-stat">
+                                <span class="hero-attribute-stat-name"><span aria-hidden="true">✨</span><span data-i18n="stun">Stun</span></span>
+                                <span id="hero-stun" class="hero-attribute-stat-value text-fuchsia-300" aria-label="5%"><span id="hero-stun-base">5%</span><span id="hero-stun-bonus" class="hidden text-amber-300"> +30% = 35%</span></span>
+                                <span class="skill-upgrade-control" data-upgrade-control="stun"><button type="button" data-upgrade="stun" onclick="toggleUpgradeOptions('stun')" class="skill-upgrade-button" aria-label="Melhorar stun (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-stun" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-stun" class="skill-upgrade-options" data-upgrade-options="stun" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('stun', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('stun', 'max')" data-i18n="upgradeMax">Máx</button></span></span>
+                            </div>
+                            <div class="hero-attribute-stat">
+                                <span class="hero-attribute-stat-name"><span aria-hidden="true">🎯</span><span data-i18n="criticalChance">Chance crítica</span></span>
+                                <span id="hero-critical-chance" class="hero-attribute-stat-value text-amber-300">30%</span>
+                                <span class="skill-upgrade-control" data-upgrade-control="criticalChance"><button type="button" data-upgrade="criticalChance" onclick="toggleUpgradeOptions('criticalChance')" class="skill-upgrade-button" aria-label="Melhorar chance crítica (1 ponto)" aria-expanded="false" aria-controls="upgrade-options-critical-chance" title="Melhorar por 1 ponto de habilidade">+</button><span id="upgrade-options-critical-chance" class="skill-upgrade-options" data-upgrade-options="criticalChance" role="group" data-i18n-aria="upgradeChoicesLabel" aria-label="Opções de melhoria" hidden><button type="button" data-upgrade-quantity="1" onclick="purchaseUpgrade('criticalChance', 1)">x1</button><button type="button" data-upgrade-quantity="max" onclick="purchaseUpgrade('criticalChance', 'max')" data-i18n="upgradeMax">Máx</button></span></span>
+                            </div>
+                        </div>
+                        <section class="passive-skills-section" aria-labelledby="passive-skills-heading">
+                            <h3 id="passive-skills-heading" class="passive-skills-heading" data-i18n="passiveSkill">Passivas</h3>
+                            <div class="passive-skills-divider" aria-hidden="true"></div>
+                            <p id="passive-skills-empty" class="passive-skills-empty" data-i18n="noPassiveSkills">Você não tem skills passivas.</p>
+                            <div id="passive-skill-icons" class="passive-skill-icons" role="group" data-i18n-aria="passiveSkill" aria-label="Skills passivas"></div>
+                        </section>
+                </details>
+            </div>
+        </section>
+
+    <section id="game-panel" class="md:col-span-2 bg-fantasy-card/90 backdrop-blur border border-fantasy-border rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xl min-h-[380px]">
+            
+            <!-- Inimigo Ativo -->
+            <div id="encounter-card" class="hidden bg-forest-950/90 border border-red-900/50 rounded-xl p-3 mb-4 transition-all">
+                <div class="flex items-center gap-3">
+                    <div class="flex min-w-0 flex-1 items-center gap-3">
+                        <div id="monster-icon" class="flex shrink-0 items-center justify-center text-3xl bg-red-950/50 p-1 rounded-lg border border-red-800/40">🐺<span id="monster-dialogue-bubble" class="character-dialogue-bubble monster-dialogue-bubble" hidden aria-hidden="true"></span></div>
+                        <div class="min-w-0 flex-1">
+                            <h3 id="monster-name" class="font-bold text-red-400 text-sm sm:text-base">Lobo Sombriço</h3>
+                            <div class="mt-1 grid gap-1">
+                                <div class="text-[9px] text-red-400 font-semibold"><span data-i18n="hp">HP</span>: <span id="monster-hp">40</span>/<span id="monster-hp-max">40</span></div>
+                                <div class="w-full bg-forest-950 rounded-full h-3 p-0.5 border border-red-900/40">
+                                    <div id="monster-hp-bar" class="bg-gradient-to-r from-red-700 to-red-500 h-full rounded-full transition-all duration-300" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid shrink-0 grid-cols-4 gap-2 border-l border-fantasy-border/40 pl-3 text-center text-[9px] sm:text-[9px]">
+                        <div><span class="block text-gray-500" data-i18n="attackShort">ATK</span><span id="monster-atk" class="text-red-200">12</span></div>
+                        <div><span class="block text-gray-500" data-i18n="defenseShort">DEF</span><span id="monster-def" class="text-blue-200">3</span></div>
+                        <div><span class="block text-gray-500" data-i18n="parryShort">PAR</span><span id="monster-parry" class="text-sky-200">15%</span></div>
+                        <div><span class="block text-gray-500" data-i18n="evasionShort">EVA</span><span id="monster-evasion" class="text-emerald-200">8%</span></div>
+                    </div>
+                </div>
+                <p id="telegraph-hint" class="telegraph-hint" hidden></p>
+            </div>
+
+            <!-- Banner de Exploração -->
+            <div id="exploration-banner" class="exploration-banner bg-forest-950/50 border border-forest-800 rounded-xl p-4 mb-4 text-center">
+                <button id="spirit-world-button" type="button" class="spirit-world-arrow" onclick="toggleSpiritWorld()" aria-label="Acessar o Mundo Espiritual" title="Acessar o Mundo Espiritual" hidden><img src="images/exploration_icons/spirit-eye-close.webp" alt="" aria-hidden="true"></button>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="previous-region-button" type="button" onclick="navigateRegion(-1)" class="region-nav-button" aria-label="Região anterior" title="Região anterior">‹</button>
+                    <div id="exploration-banner-copy" class="min-w-0 flex-1">
+                        <h3 id="exploration-title" class="text-sm sm:text-base text-amber-300 font-bold mb-1">Floresta Sombria</h3>
+                        <p id="exploration-description" class="text-xs sm:text-sm text-emerald-300/90 font-medium" data-i18n="explorationIntro">🌲 O sino tocou tarde demais. A névoa esconde o espírito do rio, segredos sombrios e feras famintas. O que você fará?</p>
+                    </div>
+                    <button id="next-region-button" type="button" onclick="navigateRegion(1)" class="region-nav-button" aria-label="Próxima região" title="Próxima região">›</button>
+                </div>
+                <div id="region-progress" class="region-progress" role="group" aria-labelledby="region-progress-label">
+                    <div class="region-progress-heading">
+                        <span id="region-progress-label" data-i18n="regionProgressLabel">Progresso da região</span>
+                        <span id="region-progress-count">0/8</span>
+                    </div>
+                    <div class="region-progress-controls">
+                        <div id="region-progress-track" class="region-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="region-progress-label">
+                            <div id="region-progress-bar" class="region-progress-bar"></div>
+                        </div>
+                        <button type="button" class="region-objectives-button" onclick="openRegionObjectives()" data-i18n="regionObjectivesButton">Ver objetivos</button>
+                    </div>
+                </div>
+                <button id="run-stats" type="button" class="run-stats" onclick="YaraMeta?.openSanctuary('achievements')"></button>
+                <p id="treasure-chance-bonus" class="mt-1 text-[11px] text-amber-200" hidden></p>
+                <button id="restart-button" onclick="restartGame()" class="hidden mt-3 bg-amber-600 hover:bg-amber-500 text-black font-bold py-2 px-4 rounded-lg transition" data-i18n="restart">Reiniciar jornada</button>
+            </div>
+
+            <section id="final-boss-gate" class="campaign-ending-card final-boss-gate" hidden aria-live="polite" aria-labelledby="final-boss-gate-title">
+                <span class="ending-emblem" aria-hidden="true">👑</span>
+                <p class="story-event-kicker" data-i18n="finalBossGateKicker">O confronto final</p>
+                <h2 id="final-boss-gate-title" data-i18n="finalBossGateTitle">Gudran espera por você</h2>
+                <p id="final-boss-gate-description" data-i18n="finalBossGateDescription"></p>
+                <div class="story-event-choices">
+                    <button type="button" class="story-event-choice final-boss-proceed" onclick="resolveFinalBossGate(true)" data-i18n="finalBossProceed"></button>
+                    <button type="button" class="story-event-choice" onclick="resolveFinalBossGate(false)" data-i18n="finalBossPrepare"></button>
+                </div>
+            </section>
+
+            <section id="mist-contact-card" class="hidden bg-purple-950/40 border border-purple-700/60 rounded-xl p-4 mb-4" aria-live="polite" aria-labelledby="mist-contact-name">
+                <div class="flex items-start gap-3">
+                    <span id="mist-contact-icon" class="text-3xl shrink-0" aria-hidden="true">🌊</span>
+                    <div>
+                        <h3 id="mist-contact-name" class="text-sm sm:text-base text-purple-200 font-bold"></h3>
+                        <p id="mist-contact-message" class="mt-1 text-xs sm:text-sm text-purple-100/90"></p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
+                    <button id="mist-contact-accept" type="button" onclick="acceptMistContact()" class="bg-purple-700 hover:bg-purple-600 text-white font-semibold py-2.5 px-3 rounded-lg border border-purple-400/50 transition" data-i18n="mistAccept">Aceitar oferta</button>
+                    <button id="mist-contact-decline" type="button" onclick="declineMistContact()" class="bg-forest-800 hover:bg-forest-700 text-emerald-100 font-semibold py-2.5 px-3 rounded-lg border border-forest-600 transition" data-i18n="mistDecline">Recusar e seguir</button>
+                </div>
+            </section>
+
+            <section id="story-event-card" class="story-event-card" hidden aria-live="polite" aria-labelledby="story-event-title">
+                <div class="story-event-content">
+                    <img id="story-event-image" class="story-event-image" alt="" aria-hidden="true" hidden>
+                    <div class="story-event-copy">
+                        <p class="story-event-kicker" data-i18n="storyEventKicker">Escolha seu caminho</p>
+                        <h3 id="story-event-title">
+                            <span id="story-event-monster-portrait" class="story-event-monster-portrait" aria-hidden="true" hidden>
+                                <img id="story-event-monster-image" class="story-event-monster-image" alt="" hidden>
+                                <span id="story-event-monster-icon"></span>
+                            </span>
+                            <span id="story-event-title-text"></span>
+                        </h3>
+                        <p id="story-event-description"></p>
+                    </div>
+                </div>
+                <div id="story-event-choices" class="story-event-choices"></div>
+            </section>
+
+            <section id="chest-event-card" class="story-event-card chest-event-card" hidden aria-live="polite" aria-labelledby="chest-event-title">
+                <p class="story-event-kicker" data-i18n="chestEventKicker">Tesouro na Névoa</p>
+                <img src="images/items/chest.webp" class="chest-event-image" alt="" aria-hidden="true">
+                <h3 id="chest-event-title" data-i18n="chestEventTitle">Baú encontrado</h3>
+                <p id="chest-event-description" data-i18n="chestEventDescription">Um baú antigo repousa entre as árvores. Abra-o para descobrir o que há dentro.</p>
+                <div class="story-event-choices">
+                    <button type="button" class="story-event-choice" onclick="openFoundChest()" data-i18n="openChest">Abrir baú</button>
+                </div>
+            </section>
+
+            <section id="campaign-ending-card" class="campaign-ending-card" hidden aria-live="polite" aria-labelledby="campaign-ending-title">
+                <img id="campaign-defeat-image" class="campaign-defeat-image" src="images/special_monsters/death.webp" alt="" aria-hidden="true" hidden>
+                <span class="ending-emblem" aria-hidden="true">🔔</span>
+                <h2 id="campaign-ending-title"></h2>
+                <p id="campaign-ending-description"></p>
+                <button type="button" onclick="restartGame()" class="start-primary-button" data-i18n="restartCampaign">Começar nova jornada</button>
+            </section>
+
+            <!-- Palco 2.5D: mostra o herói explorando, descansando e lutando (js/stage/README.md) -->
+            <div id="action-stage" class="action-stage" aria-hidden="true"><canvas id="action-stage-canvas"></canvas></div>
+
+            <!-- Log de Acontecimentos -->
+            <div id="rpg-log" class="rpg-scroll bg-forest-950/90 border border-fantasy-border rounded-xl p-3 h-44 sm:h-48 overflow-y-auto space-y-2 text-xs sm:text-sm mb-4 font-mono">
+                <div class="text-emerald-400/90 border-l-2 border-emerald-500 pl-2 py-0.5">
+                    <span data-i18n="openingLog">[Início] Zeph avança sozinho pela Floresta Sombria. Mantenha sua arma em punho.</span>
+                </div>
+            </div>
+
+            <!-- Controles de Ação -->
+            <div id="action-controls">
+                <!-- Comando do companheiro: faro na exploração, ação gratuita no combate -->
+                <button id="pet-command-button" type="button" class="pet-command" hidden>
+                    <span class="pet-command-portrait" aria-hidden="true"><span id="pet-command-avatar" class="pet-command-avatar"></span><span id="pet-command-cooldown" class="pet-command-cooldown" hidden></span></span>
+                    <span class="pet-command-copy"><span id="pet-command-name" class="pet-command-name"></span><span id="pet-command-detail" class="pet-command-detail"></span></span>
+                    <span id="pet-command-status" class="pet-command-status"></span>
+                </button>
+
+                <!-- Ações de Exploração -->
+                <div id="controls-explore" class="grid grid-cols-3 gap-2">
+                    <button onclick="exploreForest()" class="bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-600 hover:to-emerald-500 active:scale-[0.98] text-white font-semibold py-3 px-3 rounded-xl shadow-lg border border-emerald-500/50 flex items-center justify-center gap-2 transition text-sm">
+                        <span data-icon="compass" aria-hidden="true">🧭</span> <span data-i18n="explore">Explorar</span>
+                    </button>
+                    <button id="camp-button" onclick="restAtCamp()" class="bg-forest-800 hover:bg-forest-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 text-emerald-200 font-semibold py-3 px-3 rounded-xl shadow border border-forest-700 flex items-center justify-center gap-2 transition text-sm">
+                        <span data-icon="campfire" aria-hidden="true">⛺</span> <span data-i18n="camp">Descansar</span> <span data-i18n="campCost">(🪙50)</span>
+                    </button>
+                    <button id="potion-button" type="button" onclick="usePotion()" class="potion-action-button action-potion-button flex items-center justify-center gap-2 rounded-xl" data-i18n-aria="potionActionAria">
+                        <span data-icon="potion" aria-hidden="true">🧪</span>
+                        <span class="potion-count"><span class="hero-potions-count">1</span>/<span class="hero-potions-max">1</span></span>
+                    </button>
+                </div>
+
+                <!-- Novos Golpes e Ações de Combate -->
+                <div id="controls-combat" class="hidden grid grid-cols-6 gap-2">
+                    <button id="quick-attack-button" onclick="combatQuickAttack()" class="bg-stone-800 hover:bg-stone-700 active:scale-[0.98] text-amber-300 font-semibold py-2.5 px-2 rounded-xl shadow border border-stone-600 flex flex-col items-center justify-center gap-1 transition text-xs">
+                        <span id="quick-attack-icon" data-icon="quickAttack" aria-hidden="true">🗡️</span> <span id="quick-attack-label" data-i18n="quickAttack">Ataque Rápido</span>
+                    </button>
+                    <button id="heavy-attack-button" onclick="combatHeavyAttack()" class="combat-skill-button bg-red-900/80 hover:bg-red-800 active:scale-[0.98] text-white font-semibold py-2.5 px-2 rounded-xl shadow border border-red-600 flex flex-col items-center justify-center gap-1 transition text-xs">
+                        <span data-icon="heavyAttack" aria-hidden="true">🗡️</span> <span data-i18n="heavyAttack">Pesado</span> <span id="heavy-attack-cost" class="combat-cost-badge">15</span>
+                    </button>
+                    <button id="parry-button" onclick="combatDefend()" class="combat-skill-button combat-buff-button bg-blue-900/80 hover:bg-blue-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 text-white font-semibold py-2.5 px-2 rounded-xl shadow border border-blue-600 flex flex-col items-center justify-center gap-1 transition text-xs">
+                        <span data-icon="parry" aria-hidden="true">⚔️</span> <span data-i18n="defend">Aparo</span> <span id="parry-cost" class="combat-cost-badge">10</span>
+                    </button>
+                    <button id="dodge-button" onclick="combatDodge()" class="combat-skill-button combat-buff-button bg-emerald-900/80 hover:bg-emerald-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 text-white font-semibold py-2.5 px-2 rounded-xl shadow border border-emerald-600 flex flex-col items-center justify-center gap-1 transition text-xs">
+                        <span data-icon="dodge" aria-hidden="true">💨</span> <span data-i18n="dodge">Esquiva</span> <span id="dodge-cost" class="combat-cost-badge">15</span>
+                    </button>
+                    <button id="run-button" onclick="combatRun()" class="bg-stone-900 hover:bg-stone-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 text-stone-300 font-semibold py-2.5 px-2 rounded-xl shadow border border-stone-700 flex flex-col items-center justify-center gap-1 transition text-xs">
+                        <span data-icon="flee" aria-hidden="true">🏃</span> <span data-i18n="run">Fugir na Névoa</span>
+                    </button>
+                    <button type="button" onclick="usePotion()" class="potion-action-button action-potion-button flex flex-col items-center justify-center gap-1 rounded-xl" data-i18n-aria="potionActionAria">
+                        <span data-icon="potion" aria-hidden="true">🧪</span>
+                        <span class="potion-count"><span class="hero-potions-count">1</span>/<span class="hero-potions-max">1</span></span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+</main>
+
+<dialog id="settings-dialog" class="item-drop-dialog settings-dialog" aria-labelledby="settings-title">
+    <div class="item-drop-content">
+        <div class="equipment-bag-heading">
+            <h2 id="settings-title" class="text-lg font-bold text-amber-300" data-i18n="settingsTitle">Configurações</h2>
+            <button type="button" class="dialog-close-button" data-settings-close data-i18n-aria="settingsClose" aria-label="Fechar configurações">×</button>
+        </div>
+        <div class="settings-section">
+            <h3 data-i18n="settingsLanguage">Idioma</h3>
+            <div class="game-language" role="group" aria-label="Idioma do jogo" data-i18n-aria="languageLabel">
+                <button type="button" data-game-language="pt" aria-label="Português">PT</button>
+                <button type="button" data-game-language="en" aria-label="English">EN</button>
+            </div>
+        </div>
+        <div class="settings-section">
+            <h3 data-i18n="settingsAudio">Áudio</h3>
+            <div class="settings-option">
+                <span id="settings-music-label" data-i18n="settingsMusic">Música</span>
+                <button id="settings-music-toggle" type="button" class="settings-toggle" aria-pressed="false" aria-labelledby="settings-music-label">Off</button>
+            </div>
+            <div class="settings-option">
+                <span id="settings-sfx-label" data-i18n="settingsSfx">Efeitos sonoros</span>
+                <button id="settings-sfx-toggle" type="button" class="settings-toggle" aria-pressed="true" aria-labelledby="settings-sfx-label">On</button>
+            </div>
+        </div>
+        <p id="settings-status" class="settings-status" role="status" aria-live="polite" hidden></p>
+        <button type="button" class="story-event-choice settings-close-action" data-settings-close data-i18n="settingsClose">Fechar</button>
+    </div>
+</dialog>
+
+<dialog id="region-objectives-dialog" class="item-drop-dialog region-objectives-dialog" aria-labelledby="region-objectives-title" aria-describedby="region-objectives-description">
+    <div class="item-drop-content">
+        <div class="equipment-bag-heading">
+            <div>
+                <h2 id="region-objectives-title" class="text-lg font-bold text-amber-300"></h2>
+                <p id="region-objectives-description" class="mt-1 text-xs text-gray-300"></p>
+            </div>
+            <button type="button" class="dialog-close-button" onclick="closeRegionObjectives()" data-i18n-aria="closeObjectives" aria-label="Fechar objetivos">×</button>
+        </div>
+        <p id="region-objectives-progress" class="region-objectives-progress"></p>
+        <ul id="region-objectives-list" class="region-objectives-list"></ul>
+        <button type="button" class="story-event-choice region-objectives-close" onclick="closeRegionObjectives()" data-i18n="closeObjectives">Fechar</button>
+    </div>
+</dialog>
+
+<dialog id="mobile-character-panel-dialog" class="item-drop-dialog mobile-character-panel-dialog" aria-labelledby="mobile-character-panel-title">
+    <div class="item-drop-content">
+        <div class="equipment-bag-heading">
+            <h2 id="mobile-character-panel-title" class="text-lg font-bold text-amber-300"></h2>
+            <button type="button" class="dialog-close-button" onclick="closeMobileCharacterPanel()" aria-label="Fechar">×</button>
+        </div>
+        <div id="mobile-character-panel-content"></div>
+    </div>
+</dialog>
+
+<dialog id="passive-detail-dialog" class="item-drop-dialog passive-detail-dialog" aria-labelledby="passive-detail-title" aria-describedby="passive-detail-description">
+    <div class="item-drop-content">
+        <div class="equipment-bag-heading">
+            <div>
+                <h2 id="passive-detail-title" class="text-lg font-bold text-emerald-200"></h2>
+            </div>
+            <button type="button" class="dialog-close-button" onclick="closePassiveDetails()" data-i18n-aria="closePassiveDetails" aria-label="Fechar passiva">×</button>
+        </div>
+        <div class="passive-detail">
+            <span id="passive-detail-icon" class="passive-detail-icon" aria-hidden="true"></span>
+            <p id="passive-detail-description" class="passive-detail-description"></p>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="equipment-bag-dialog" class="item-drop-dialog equipment-bag-dialog" aria-labelledby="equipment-bag-title" aria-describedby="equipment-bag-description">
+        <div class="item-drop-content">
+            <div class="equipment-bag-heading">
+                <div>
+                    <h2 id="equipment-bag-title" class="text-lg font-bold text-amber-300" data-i18n="inventory">Mochila</h2>
+                    <p id="equipment-bag-description" class="mt-1 text-xs text-gray-300" data-i18n="equipmentBagDescription">Até 12 equipamentos guardados.</p>
+                </div>
+                <span id="equipment-bag-dialog-count" class="equipped-item-count">0/12</span>
+                <button id="close-equipment-bag-button" type="button" class="dialog-close-button" data-i18n-aria="closeBag" aria-label="Fechar mochila">×</button>
+            </div>
+            <p id="equipment-bag-pending-item" class="equipment-bag-pending" hidden></p>
+            <div class="equipment-bag-bulk-actions">
+                <span id="equipment-bag-selected-count" class="equipment-bag-selected-count">0 selecionados</span>
+                <button id="discard-selected-items-button" type="button" class="equipment-bag-action equipment-bag-discard" data-i18n="discardSelectedItems" disabled>Descartar selecionados</button>
+            </div>
+            <div id="equipment-inventory-list" class="equipment-bag-slots" role="list"></div>
+        </div>
+    </dialog>
+
+    <dialog id="item-drop-dialog" class="item-drop-dialog" aria-labelledby="item-drop-title" aria-describedby="item-drop-message item-drop-choice-help">
+        <div class="item-drop-content">
+            <div class="equipment-bag-heading">
+                <div>
+                    <h2 id="item-drop-title" class="text-lg font-bold text-amber-300" data-i18n="itemDropTitle">Equipamento encontrado</h2>
+                </div>
+                <button id="close-acquired-equipment-button" type="button" class="dialog-close-button" data-i18n-aria="closeItemDetails" aria-label="Fechar detalhes do equipamento" hidden>×</button>
+            </div>
+            <p id="item-drop-message" class="mt-2 text-sm text-gray-200"></p>
+            <p id="item-drop-choice-help" class="mt-2 text-xs text-gray-300" data-i18n="itemDropChoiceHelp">Equipar o novo guarda o atual na mochila; manter o atual guarda o item encontrado.</p>
+            <div class="equipment-comparison" role="group" aria-labelledby="item-drop-title">
+                <section class="equipment-comparison-card equipment-comparison-new" aria-labelledby="item-drop-new-name">
+                    <span class="equipment-comparison-label" data-i18n="newEquipmentLabel">Encontrado</span>
+                    <span id="item-drop-new-icon" class="equipment-comparison-icon" aria-hidden="true"></span>
+                    <h3 id="item-drop-new-name" class="equipment-comparison-name"></h3>
+                    <p id="item-drop-new-slot" class="equipment-comparison-slot"></p>
+                    <ul id="item-drop-new-bonuses" class="equipment-comparison-bonuses"></ul>
+                </section>
+                <span class="equipment-comparison-arrow" aria-hidden="true">→</span>
+                <div class="equipment-comparison-current-group">
+                    <section class="equipment-comparison-card equipment-comparison-current" aria-labelledby="item-drop-current-name">
+                        <span class="equipment-comparison-label" data-i18n="equippedEquipmentLabel">Equipado</span>
+                        <span id="item-drop-current-icon" class="equipment-comparison-icon" aria-hidden="true"></span>
+                        <h3 id="item-drop-current-name" class="equipment-comparison-name"></h3>
+                        <p id="item-drop-current-slot" class="equipment-comparison-slot"></p>
+                        <ul id="item-drop-current-bonuses" class="equipment-comparison-bonuses"></ul>
+                    </section>
+                </div>
+            </div>
+            <div id="item-drop-actions" class="item-drop-actions">
+                <button id="equip-new-item-button" type="button" class="item-drop-action item-drop-action-primary" data-i18n="equipRightHand">Equipar na mão direita</button>
+                <button id="keep-current-item-button" type="button" class="item-drop-action item-drop-action-secondary" data-i18n="keepCurrentItem">Manter atual</button>
+                <button id="equip-other-hand-from-drop-button" type="button" class="item-drop-action item-drop-action-alternative"></button>
+                <button id="open-bag-from-drop-button" type="button" class="item-drop-action item-drop-action-open-bag" data-i18n="openBag">Abrir mochila</button>
+                <button id="discard-pending-item-button" type="button" class="item-drop-action item-drop-action-discard" data-i18n="discard">Descartar item encontrado</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="equipment-item-dialog" class="item-drop-dialog equipment-item-dialog" aria-labelledby="equipment-item-title">
+        <div class="item-drop-content">
+            <div class="equipment-item-heading">
+                <span id="equipment-item-icon" aria-hidden="true"></span>
+                <h2 id="equipment-item-title" class="text-lg font-bold text-amber-300"></h2>
+                <button id="close-equipment-item-button" type="button" class="dialog-close-button" data-i18n-aria="closeItemDetails" aria-label="Fechar detalhes do equipamento">×</button>
+            </div>
+            <p id="equipment-item-slot" class="mt-1 text-xs text-gray-300"></p>
+            <ul id="equipment-item-properties" class="equipment-item-properties"></ul>
+            <div class="equipment-item-actions">
+                <button id="equipment-item-upgrade-button" type="button" class="equipment-bag-action equipment-bag-upgrade"></button>
+                <button id="equipment-item-equip-button" type="button" class="equipment-bag-action equipment-bag-equip" data-i18n="equipRightHand">Equipar na mão direita</button>
+                <button id="equipment-item-equip-other-hand-button" type="button" class="equipment-bag-action equipment-bag-equip"></button>
+                <button id="equipment-item-unequip-button" type="button" class="equipment-bag-action equipment-bag-discard" data-i18n="unequip">Desequipar</button>
+                <button id="equipment-item-discard-button" type="button" class="equipment-bag-action equipment-bag-discard" data-i18n="discard">Descartar</button>
+            </div>
+        </div>
+    </dialog>
+
+<dialog id="meta-dialog" class="item-drop-dialog meta-dialog" aria-labelledby="meta-dialog-title">
+    <div class="item-drop-content">
+        <div class="equipment-bag-heading">
+            <h2 id="meta-dialog-title" class="text-lg font-bold text-amber-300" data-i18n="metaSanctuaryTitle">🏛️ Santuário</h2>
+            <button type="button" class="dialog-close-button" onclick="YaraMeta?.closeSanctuary()" data-i18n-aria="metaClose" aria-label="Fechar">×</button>
+        </div>
+        <div id="meta-dialog-tabs" class="meta-tabs"></div>
+        <div id="meta-dialog-body" class="meta-body"></div>
+    </div>
+</dialog>
+
+<dialog id="vendor-dialog" class="item-drop-dialog meta-dialog" aria-labelledby="vendor-dialog-title">
+    <div class="item-drop-content">
+        <div class="equipment-bag-heading">
+            <h2 id="vendor-dialog-title" class="text-lg font-bold text-amber-300" data-i18n="vendorDialogTitle">🛒 O vendedor ambulante</h2>
+            <span id="vendor-dialog-gold" class="equipped-item-count"></span>
+            <button type="button" class="dialog-close-button" onclick="YaraVendor?.close()" data-i18n-aria="metaClose" aria-label="Fechar">×</button>
+        </div>
+        <div id="vendor-dialog-body" class="meta-body"></div>
+    </div>
+</dialog>
+
+<div id="meta-toast" class="meta-toast" role="status" hidden></div>
+<div id="rarity-flash" class="rarity-flash" aria-hidden="true" hidden></div>
+
+<footer class="w-full max-w-4xl text-center text-xs text-gray-500 pb-2">
+        <p data-i18n="footer">Yara Demon Hunter: A Vingança • Mini RPG Interativo de Navegador</p>
+    </footer>
+
+<audio id="game-music" loop preload="none">
+    <source src="audio/dark_fantasy_mini_game.mpga" type="audio/mpeg">
+</audio>
+    <script src="js/data/items.js" defer></script>
+    <script src="js/data/progression-rules.js" defer></script>
+    <script src="js/data/characters.js" defer></script>
+    <script src="js/data/regions-spirit-world.js" defer></script>
+    <script src="js/data/spiritual-contacts.js" defer></script>
+    <script src="js/data/regions.js" defer></script>
+    <script src="js/data/extra-events.js" defer></script>
+    <script src="js/data/vendor.js" defer></script>
+    <script src="js/data/achievements.js" defer></script>
+    <script src="js/data/monsters.js" defer></script>
+    <script src="js/data/special-monsters.js" defer></script>
+    <script src="js/data/world-rules.js" defer></script>
+    <script src="js/data/equipment-rules.js" defer></script>
+    <script src="js/data/combat-rules.js" defer></script>
+    <script src="js/data/exploration-rules.js" defer></script>
+    <script src="js/data/dialogue-rules.js" defer></script>
+    <script src="js/data/passive-skills.js" defer></script>
+    <script src="js/data/pets.js" defer></script>
+    <script src="js/data/mist-contacts.js" defer></script>
+    <script src="js/systems/character-setup.js" defer></script>
+    <script src="js/systems/mist-contacts.js" defer></script>
+    <script src="js/systems/translations-pt.js" defer></script>
+    <script src="js/systems/translations-en.js" defer></script>
+    <script src="js/systems/language.js" defer></script>
+    <script src="js/systems/audio.js" defer></script>
+    <script src="js/systems/persistence.js" defer></script>
+    <script src="js/systems/equipment-core.js" defer></script>
+    <script src="js/systems/equipment-ui.js" defer></script>
+    <script src="js/systems/upgrades.js" defer></script>
+    <script src="js/systems/hud.js?v=3" defer></script>
+    <script src="js/systems/exploration.js" defer></script>
+    <script src="js/systems/combat.js" defer></script>
+    <script src="js/systems/combat-outcomes.js" defer></script>
+    <script src="js/systems/meta.js" defer></script>
+    <script src="js/systems/vendor.js" defer></script>
+    <script src="js/systems/pets.js" defer></script>
+    <script src="js/systems/icons.js" defer></script>
+    <!-- Palco 2.5D (js/stage/README.md) -->
+    <script src="js/data/visuals/stage.js" defer></script>
+    <script src="js/stage/fx.js" defer></script>
+    <!-- Heróis: módulo que liga a biblioteca de personagens (library/, cópia de mini_games/_library) ao palco.
+         Módulos rodam na ordem, junto com os scripts defer -->
+    <script type="module" src="js/stage/heroes.js"></script>
+    <script src="js/stage/monsters25d.js" defer></script>
+    <script src="js/stage/scenery.js" defer></script>
+    <script src="js/stage/stage.js" defer></script>
+    <script src="js/stage/hooks.js" defer></script>
+    <script src="scenes/engine.js" defer></script>
+    <script src="scenes/library/bell-too-late.js" defer></script>
+    <script src="js/game.js" defer></script>
+
+
+</body>
+</html>
