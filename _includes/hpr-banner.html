@@ -1,0 +1,25 @@
+{% comment %} Faixa fina no topo levando para a Hunter Play & Read. Fechar no X fica salvo no navegador. {% endcomment %}
+<div class="hpr-banner" data-hpr-banner hidden>
+    <a class="hpr-banner__link" href="https://hunter-play-read.pages.dev/?ref=yara-banner">
+        <img src="{{ '/assets/images/common/hunter-play-read/logo-mark.svg' | relative_url }}" alt="" width="44" height="16">
+        {% if page.lang == "pt" %}
+            <span><strong>Novo:</strong> Hunter Play &amp; Read — jogos e histórias com likes e comentários</span>
+        {% else %}
+            <span><strong>New:</strong> Hunter Play &amp; Read — games and stories with likes and comments</span>
+        {% endif %}
+        <span aria-hidden="true">→</span>
+    </a>
+    <button class="hpr-banner__close" type="button" data-hpr-close aria-label="{% if page.lang == 'pt' %}Fechar aviso{% else %}Close notice{% endif %}">✕</button>
+</div>
+<script>
+    (function () {
+        var key = 'hpr-banner-closed';
+        var bar = document.querySelector('[data-hpr-banner]');
+        try { if (localStorage.getItem(key)) return; } catch (e) {}
+        bar.hidden = false;
+        bar.querySelector('[data-hpr-close]').addEventListener('click', function () {
+            bar.hidden = true;
+            try { localStorage.setItem(key, '1'); } catch (e) {}
+        });
+    })();
+</script>

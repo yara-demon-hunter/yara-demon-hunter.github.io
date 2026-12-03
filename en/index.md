@@ -39,6 +39,8 @@ last_updated: 2026-11-10
     </div>
 
 </section>
+
+{% include hpr-moving.html %}
 <section class="home-section home-section--welcome">
 
     <p class="section-label">
