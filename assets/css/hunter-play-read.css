@@ -1,19 +1,20 @@
 /* Links para a Hunter Play & Read: faixa no topo e aviso na página inicial */
 .hpr-banner { display: flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: .85rem;
-    background: linear-gradient(90deg, #2a1a10, #1c1530); border-bottom: 1px solid var(--border); }
+    background: var(--bg-soft); border-bottom: 1px solid var(--border); }
 .hpr-banner[hidden] { display: none; }
 .hpr-banner__link { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text); text-decoration: none; }
 .hpr-banner__link:hover span { text-decoration: underline; }
-.hpr-banner__link img { height: 16px; width: auto; flex: none; }
-.hpr-banner__link strong { color: #ff7a2f; }
+.hpr-banner__link img { width: 24px; height: 24px; flex: none; border-radius: 6px; }
+.hpr-banner__link strong { color: var(--accent); font-weight: 600; }
 .hpr-banner__close { flex: none; background: none; border: 0; color: var(--text-soft); font-size: 1rem; cursor: pointer; padding: 2px 6px; }
 .hpr-banner__close:hover { color: var(--text); }
 
 .hpr-moving { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; max-width: var(--content-width); margin: 32px auto;
-    padding: 24px; border: 1px solid #ff7a2f55; border-radius: 16px; background: linear-gradient(135deg, #2a1a10aa, #1c1530aa); }
-.hpr-moving__logo { width: 132px; height: auto; flex: none; margin: 0 auto; }
+    padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.hpr-moving__logo { width: 160px; height: 160px; flex: none; margin: 0 auto; border-radius: 28px; }
 .hpr-moving__text { flex: 1 1 300px; }
 .hpr-moving h2 { margin: 4px 0 8px; }
 .hpr-moving p { color: var(--text-soft); }
-.hpr-moving__button { display: inline-block; margin-top: 8px; padding: 10px 18px; border-radius: 99px; font-weight: 600; text-decoration: none;
-    background: linear-gradient(135deg, #ff7a2f, #e24a3b); color: #1a0d05; }
+.hpr-moving__button { display: inline-block; margin-top: 8px; padding: 11px 24px; border: 1px solid var(--accent); text-decoration: none;
+    font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; background: var(--accent); color: #16130e; }
+.hpr-moving__button:hover { background: var(--accent-soft); border-color: var(--accent-soft); }

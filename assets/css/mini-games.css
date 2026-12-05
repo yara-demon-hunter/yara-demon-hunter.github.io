@@ -38,7 +38,7 @@
 }
 
 .mini-game-card__art {
-    min-height: 125px;
+    aspect-ratio: 16 / 10;
     background-color: #171819;
     background-position: center 36%;
     background-size: cover;
@@ -50,12 +50,9 @@
 
 .mini-game-card--neon .mini-game-card__art {
     background-image:
-        linear-gradient(0deg, rgba(23, 13, 22, 0.45), rgba(23, 13, 22, 0.08)),
-        url('https://img.gamepix.com/games/demon-hunter-the-last-torch/icon/demon-hunter-the-last-torch.png?w=512');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-color: #2a1b29;
+        linear-gradient(0deg, rgba(15, 17, 17, 0.58), transparent 70%),
+        url('/assets/images/common/mini-game/last_torch/cover.webp');
+    background-position: center 62%;
 }
 
 .mini-game-card__body {
@@ -197,6 +194,10 @@
 }
 
 .game-embed-fullscreen {
+    /* o <main> do site tem largura máxima, margem e recuo (base.css); a tela do jogo precisa da janela toda */
+    max-width: none;
+    margin: 0;
+    padding: 0;
     width: 100%;
     min-height: 100vh;
     height: 100vh;
@@ -869,6 +870,7 @@
     }
 
     .mini-game-card__art {
+        aspect-ratio: auto;
         min-height: 100%;
     }
 }
@@ -888,8 +890,9 @@
 .mini-games-hub__more {
     margin-top: 2.5rem;
     padding: 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border);
     border-radius: 12px;
+    background: var(--surface);
     text-align: center;
 }
 
@@ -899,4 +902,27 @@
 
 .mini-games-hub__more p {
     margin: 0 0 1rem;
+}
+
+.mini-games-hub__logo {
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 1rem;
+    border-radius: 24px;
+}
+
+/* Página do Last Torch: trailer e galerias de heróis e telas */
+.lt-trailer { display: block; width: 100%; max-height: 80vh; border-radius: 10px; background: #000; border: 1px solid var(--border); }
+.lt-gallery { display: grid; gap: 12px; margin-bottom: 12px; }
+.lt-gallery figure { margin: 0; }
+.lt-gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.lt-gallery figcaption { margin-top: 6px; font-size: .9rem; color: var(--text-soft); line-height: 1.4; }
+.lt-gallery figcaption strong { color: var(--text); display: block; }
+.lt-gallery--heroes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lt-gallery--map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lt-gallery--map img { aspect-ratio: 4 / 3; }
+@media (min-width: 721px) {
+    .lt-gallery--heroes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .lt-gallery--map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

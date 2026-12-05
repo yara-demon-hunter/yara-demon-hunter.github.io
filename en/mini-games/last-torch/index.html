@@ -1,11 +1,83 @@
 ---
-layout: game-embed
-title: "Play Demon Hunter: The Last Torch"
-description: "Play Demon Hunter: The Last Torch in your browser."
+layout: default
+title: "Demon Hunter: The Last Torch"
+seo_title: "Demon Hunter: The Last Torch - Free Browser Game"
+description: "Protect the last torch through a night of monsters in Demon Hunter: The Last Torch, a free browser survival game set in the world of Yara, Demon Hunter."
 lang: en
-game_title: "Demon Hunter: The Last Torch"
-back_url: /en/mini-games/
+translation_id: last-torch-page
+mini_games_hub: true
+hide_recent_updates: true
+last_updated: 2026-12-05
+image: /assets/images/common/mini-game/last_torch/cover.webp
 permalink: /en/mini-games/last-torch/
 ---
 
-<iframe class="game-embed-fullscreen__game" src="https://play.gamepix.com/demon-hunter-the-last-torch/embed?sid=1A63N" title="Play Demon Hunter: The Last Torch" frameborder="0" scrolling="no" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+{% assign img = '/assets/images/common/mini-game/last_torch/' | relative_url %}
+{% assign play = '/en/mini-games/last-torch/play/' | relative_url %}
+
+<article class="game-guide">
+    <header class="game-guide__hero">
+        <figure class="game-guide__cover">
+            <img src="{{ img }}cover.webp" alt="A hooded hunter guards a burning torch while witches circle in the dark forest" width="1280" height="1715">
+        </figure>
+        <p class="section-label">Mini game · Action survival</p>
+        <h1>Demon Hunter: The Last Torch</h1>
+        <p class="game-guide__lead">Guard the torch through one long night. While it burns the fog stays back; let it die and the darkness closes in. A survival action game set in the world of <a href="{{ '/en/books/book-1/' | relative_url }}">Yara, Demon Hunter</a>.</p>
+        <div class="game-guide__actions">
+            <a class="mini-game-card__button" href="{{ play }}">Play now</a>
+            <a class="game-guide__ghost" href="{{ '/en/mini-games/' | relative_url }}">All mini games</a>
+        </div>
+        <dl class="game-guide__facts">
+            <div><dt>Genre</dt><dd>Action survival</dd></div>
+            <div><dt>Players</dt><dd>Single-player</dd></div>
+            <div><dt>Plays on</dt><dd>Computer or phone</dd></div>
+            <div><dt>Session</dt><dd>One night, 30 waves</dd></div>
+        </dl>
+    </header>
+
+    <section class="game-guide__section">
+        <h2>Watch the trailer</h2>
+        <video class="lt-trailer" controls muted loop playsinline autoplay preload="metadata" poster="{{ img }}gameplay.webp" aria-label="Last Torch gameplay trailer">
+            <source src="{{ img }}last_torch_portrait_1080x1620_v4.mp4" type="video/mp4" media="(orientation: portrait) and (max-width: 760px)">
+            <source src="{{ img }}last_torch_landscape_1920x1080_v4.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <section class="game-guide__section">
+        <h2>Pick your hunter</h2>
+        <div class="lt-gallery lt-gallery--heroes">
+            <figure><img src="{{ img }}hero-hunter.webp" alt="Demon Hunter" loading="lazy"><figcaption>Demon Hunter</figcaption></figure>
+            <figure><img src="{{ img }}hero-rowan.webp" alt="Rowan" loading="lazy"><figcaption>Rowan</figcaption></figure>
+            <figure><img src="{{ img }}hero-avgustino.webp" alt="Father Avgustino" loading="lazy"><figcaption>Father Avgustino</figcaption></figure>
+            <figure><img src="{{ img }}hero-gudran.webp" alt="Gudran" loading="lazy"><figcaption>Gudran</figcaption></figure>
+            <figure><img src="{{ img }}hero-azael.webp" alt="Azael" loading="lazy"><figcaption>Azael</figcaption></figure>
+            <figure><img src="{{ img }}hero-brutos.webp" alt="Captain Brutos" loading="lazy"><figcaption>Captain Brutos</figcaption></figure>
+        </div>
+        <p><a href="{{ '/en/guides/last-torch-heroes/' | relative_url }}">See all heroes and how to unlock them →</a></p>
+    </section>
+
+    <section class="game-guide__section">
+        <h2>Six screens to dawn</h2>
+        <div class="lt-gallery lt-gallery--map">
+            <figure><img src="{{ img }}cover.webp" alt="Dark Forest" loading="lazy"><figcaption><strong>1. Dark Forest</strong> Where every night begins.</figcaption></figure>
+            <figure><img src="{{ img }}river-spirit.webp" alt="River Crossing" loading="lazy"><figcaption><strong>2. River Crossing</strong> Guarded by the River Spirit.</figcaption></figure>
+            <figure><img src="{{ img }}slizork.webp" alt="Swamp" loading="lazy"><figcaption><strong>3. Swamp</strong> Slizork rules the bog.</figcaption></figure>
+            <figure><img src="{{ img }}grave-king.webp" alt="Graveyard" loading="lazy"><figcaption><strong>4. Graveyard</strong> The Grave King waits among the tombs.</figcaption></figure>
+            <figure><img src="{{ img }}blood-countess.webp" alt="Village" loading="lazy"><figcaption><strong>5. Village</strong> The Blood Countess hunts the survivors.</figcaption></figure>
+            <figure><img src="{{ img }}demon-lord.webp" alt="Castle" loading="lazy"><figcaption><strong>6. Castle</strong> Azael follows you all the way to his castle.</figcaption></figure>
+        </div>
+        <p><a href="{{ '/en/guides/last-torch-map-and-bosses/' | relative_url }}">Full map and boss guide →</a></p>
+    </section>
+
+    <section class="game-guide__section game-guide__section--last">
+        <h2>How it plays</h2>
+        <div class="game-guide__columns game-guide__columns--four">
+            <div class="game-guide__panel"><h3>Protect</h3><p>Stay near the torch: inside its circle you heal, outside the fog hurts.</p></div>
+            <div class="game-guide__panel"><h3>Grow</h3><p>Level up between waves and shape your hunter with a skill tree.</p></div>
+            <div class="game-guide__panel"><h3>Prepare</h3><p>Spend gold at camp and keep a skill for the boss.</p></div>
+            <div class="game-guide__panel"><h3>Return</h3><p>Embers and relics carry over, so every night makes you stronger.</p></div>
+        </div>
+        <p>New to the game? Read the <a href="{{ '/en/guides/last-torch-survival-guide/' | relative_url }}">beginner's guide</a>.</p>
+        <a class="mini-game-card__button" href="{{ play }}">Play now</a>
+    </section>
+</article>

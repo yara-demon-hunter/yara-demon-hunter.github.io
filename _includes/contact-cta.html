@@ -16,12 +16,14 @@ What you should change or add next:
 {%- endif -%}
 <aside class="contact-cta" aria-labelledby="contact-cta-title">
     {% if page.lang == "pt" %}
-        <h2 id="contact-cta-title">Fala comigo</h2>
+        <p class="section-label">Do autor</p>
+        <h2 id="contact-cta-title">Escreva para mim</h2>
         <p>Sou uma pessoa só fazendo a história e os jogos, e leio e respondo todos os e-mails. Qual personagem você quer ver mais? Achou um bug? Tem uma ideia? As melhores sugestões podem virar conteúdo do projeto.</p>
-        <a class="contact-cta__button" href="mailto:{{ mail }}?subject={{ subject | url_encode | replace: "+", "%20" }}&body={{ body }}">✉ Enviar uma mensagem</a>
+        <a class="contact-cta__button" href="mailto:{{ mail }}?subject={{ subject | url_encode | replace: "+", "%20" }}&body={{ body }}">Enviar uma mensagem</a>
     {% else %}
-        <h2 id="contact-cta-title">Talk to me</h2>
+        <p class="section-label">From the author</p>
+        <h2 id="contact-cta-title">Write to me</h2>
         <p>It's just one person making the story and the games, and I read and answer every email. Which character do you want to see more? Found a bug? Got an idea? The best suggestions may end up in the project.</p>
-        <a class="contact-cta__button" href="mailto:{{ mail }}?subject={{ subject | url_encode | replace: "+", "%20" }}&body={{ body }}">✉ Send a message</a>
+        <a class="contact-cta__button" href="mailto:{{ mail }}?subject={{ subject | url_encode | replace: "+", "%20" }}&body={{ body }}">Send a message</a>
     {% endif %}
 </aside>

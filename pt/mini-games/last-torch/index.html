@@ -1,11 +1,83 @@
 ---
-layout: game-embed
-title: "Jogar Demon Hunter: The Last Torch"
-description: "Jogue Demon Hunter: The Last Torch no navegador."
+layout: default
+title: "Demon Hunter: The Last Torch"
+seo_title: "Demon Hunter: The Last Torch - Jogo grátis no navegador"
+description: "Proteja a última tocha durante uma noite de monstros em Demon Hunter: The Last Torch, um jogo de sobrevivência grátis no navegador, no mundo de Yara, Caçadora de Demônios."
 lang: pt
-game_title: "Demon Hunter: The Last Torch"
-back_url: /pt/mini-games/
+translation_id: last-torch-page
+mini_games_hub: true
+hide_recent_updates: true
+last_updated: 2026-12-05
+image: /assets/images/common/mini-game/last_torch/cover.webp
 permalink: /pt/mini-games/last-torch/
 ---
 
-<iframe class="game-embed-fullscreen__game" src="https://play.gamepix.com/demon-hunter-the-last-torch/embed?sid=1A63N" title="Jogar Demon Hunter: The Last Torch" frameborder="0" scrolling="no" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+{% assign img = '/assets/images/common/mini-game/last_torch/' | relative_url %}
+{% assign play = '/pt/mini-games/last-torch/play/' | relative_url %}
+
+<article class="game-guide">
+    <header class="game-guide__hero">
+        <figure class="game-guide__cover">
+            <img src="{{ img }}cover.webp" alt="A hooded hunter guards a burning torch while witches circle in the dark forest" width="1280" height="1715">
+        </figure>
+        <p class="section-label">Mini game · Ação e sobrevivência</p>
+        <h1>Demon Hunter: The Last Torch</h1>
+        <p class="game-guide__lead">Proteja a tocha durante uma longa noite. Enquanto ela queima, a névoa recua; deixe-a apagar e a escuridão avança. Um jogo de ação e sobrevivência no mundo de <a href="{{ '/pt/books/book-1/' | relative_url }}">Yara, Caçadora de Demônios</a>.</p>
+        <div class="game-guide__actions">
+            <a class="mini-game-card__button" href="{{ play }}">Jogar agora</a>
+            <a class="game-guide__ghost" href="{{ '/pt/mini-games/' | relative_url }}">Todos os mini games</a>
+        </div>
+        <dl class="game-guide__facts">
+            <div><dt>Gênero</dt><dd>Ação e sobrevivência</dd></div>
+            <div><dt>Jogadores</dt><dd>Solo</dd></div>
+            <div><dt>Onde jogar</dt><dd>Computador ou celular</dd></div>
+            <div><dt>Partida</dt><dd>Uma noite, 30 ondas</dd></div>
+        </dl>
+    </header>
+
+    <section class="game-guide__section">
+        <h2>Veja o trailer</h2>
+        <video class="lt-trailer" controls muted loop playsinline autoplay preload="metadata" poster="{{ img }}gameplay.webp" aria-label="Trailer de gameplay de Last Torch">
+            <source src="{{ img }}last_torch_portrait_1080x1620_v4.mp4" type="video/mp4" media="(orientation: portrait) and (max-width: 760px)">
+            <source src="{{ img }}last_torch_landscape_1920x1080_v4.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <section class="game-guide__section">
+        <h2>Escolha seu caçador</h2>
+        <div class="lt-gallery lt-gallery--heroes">
+            <figure><img src="{{ img }}hero-hunter.webp" alt="Demon Hunter" loading="lazy"><figcaption>Demon Hunter</figcaption></figure>
+            <figure><img src="{{ img }}hero-rowan.webp" alt="Rowan" loading="lazy"><figcaption>Rowan</figcaption></figure>
+            <figure><img src="{{ img }}hero-avgustino.webp" alt="Padre Avgustino" loading="lazy"><figcaption>Padre Avgustino</figcaption></figure>
+            <figure><img src="{{ img }}hero-gudran.webp" alt="Gudran" loading="lazy"><figcaption>Gudran</figcaption></figure>
+            <figure><img src="{{ img }}hero-azael.webp" alt="Azael" loading="lazy"><figcaption>Azael</figcaption></figure>
+            <figure><img src="{{ img }}hero-brutos.webp" alt="Capitão Brutos" loading="lazy"><figcaption>Capitão Brutos</figcaption></figure>
+        </div>
+        <p><a href="{{ '/pt/guias/herois-last-torch/' | relative_url }}">Veja todos os heróis e como liberá-los →</a></p>
+    </section>
+
+    <section class="game-guide__section">
+        <h2>Seis telas até o amanhecer</h2>
+        <div class="lt-gallery lt-gallery--map">
+            <figure><img src="{{ img }}cover.webp" alt="Dark Forest" loading="lazy"><figcaption><strong>1. Dark Forest</strong> Onde toda noite começa.</figcaption></figure>
+            <figure><img src="{{ img }}river-spirit.webp" alt="River Crossing" loading="lazy"><figcaption><strong>2. River Crossing</strong> Guardada pelo River Spirit.</figcaption></figure>
+            <figure><img src="{{ img }}slizork.webp" alt="Swamp" loading="lazy"><figcaption><strong>3. Swamp</strong> Slizork reina no pântano.</figcaption></figure>
+            <figure><img src="{{ img }}grave-king.webp" alt="Graveyard" loading="lazy"><figcaption><strong>4. Graveyard</strong> O Grave King espera entre os túmulos.</figcaption></figure>
+            <figure><img src="{{ img }}blood-countess.webp" alt="Village" loading="lazy"><figcaption><strong>5. Village</strong> A Blood Countess caça os sobreviventes.</figcaption></figure>
+            <figure><img src="{{ img }}demon-lord.webp" alt="Castle" loading="lazy"><figcaption><strong>6. Castle</strong> Azael te persegue até o castelo dele.</figcaption></figure>
+        </div>
+        <p><a href="{{ '/pt/guias/mapa-e-chefes-last-torch/' | relative_url }}">Mapa completo e guia dos chefes →</a></p>
+    </section>
+
+    <section class="game-guide__section game-guide__section--last">
+        <h2>Como se joga</h2>
+        <div class="game-guide__columns game-guide__columns--four">
+            <div class="game-guide__panel"><h3>Proteja</h3><p>Fique perto da tocha: dentro do círculo você se cura, fora dele a névoa machuca.</p></div>
+            <div class="game-guide__panel"><h3>Evolua</h3><p>Suba de nível entre as ondas e monte seu caçador na árvore de habilidades.</p></div>
+            <div class="game-guide__panel"><h3>Prepare-se</h3><p>Gaste ouro no acampamento e guarde uma habilidade para o chefe.</p></div>
+            <div class="game-guide__panel"><h3>Volte</h3><p>Brasas e relíquias ficam com você: cada noite te deixa mais forte.</p></div>
+        </div>
+        <p>Primeira vez? Leia o <a href="{{ '/pt/guias/guia-sobreviver-last-torch/' | relative_url }}">guia para iniciantes</a>.</p>
+        <a class="mini-game-card__button" href="{{ play }}">Jogar agora</a>
+    </section>
+</article>

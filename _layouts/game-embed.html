@@ -11,7 +11,7 @@
 <body class="game-embed-shell">
     <main class="game-embed-fullscreen">
         <nav class="game-embed-fullscreen__bar" aria-label="{% if page.lang == 'pt' %}Navegação do jogo{% else %}Game navigation{% endif %}">
-            <a href="{{ page.back_url | relative_url }}">← {% if page.lang == 'pt' %}Voltar aos mini games{% else %}Back to mini games{% endif %}</a>
+            <a href="{{ page.back_url | relative_url }}">← {% if page.lang == 'pt' %}Voltar{% else %}Back{% endif %}</a>
             <span>{{ page.game_title }}</span>
         </nav>
         {{ content }}
