@@ -64,10 +64,6 @@ character:
           url: /en/books/book-1/chapters/prologue/
         - label: "Mini RPG"
           url: /en/mini-games/yara-rpg/
-    - text: "Its hooded portrait is also used by the Corrupted Specter in Dark Forest Arena."
-      refs:
-        - label: "Dark Forest Arena"
-          url: /en/mini-games/dark-forest-arena/
 ---
 
 ## Overview

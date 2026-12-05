@@ -64,10 +64,6 @@ character:
           url: /pt/books/book-1/chapters/prologue/
         - label: "Mini RPG"
           url: /pt/mini-games/yara-rpg/
-    - text: "O retrato encapuzado também é usado pelo Espectro Corrompido na Arena da Floresta."
-      refs:
-        - label: "Arena da Floresta"
-          url: /pt/mini-games/dark-forest-arena/
 ---
 
 ## Visão geral

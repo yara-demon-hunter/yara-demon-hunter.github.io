@@ -44,5 +44,5 @@ image: /assets/images/common/mini-game/last_torch_cover.jpeg
         <li><strong>Celular:</strong> jogue com o aparelho na horizontal usando o joystick e os botões de adaga e dash na tela.</li>
     </ul>
 
-    <p>Para ver o bestiário completo, os ramos de habilidades, os heróis e vídeos de gameplay, visite o <a href="{{ '/pt/mini-games/last-torch/' | relative_url }}">guia do jogo Last Torch</a> e depois <a href="{{ '/mini_games/last_torch/last_torch.html' | relative_url }}">jogue</a>.</p>
+    <p>Pronto para tentar? <a href="{{ '/pt/mini-games/last-torch/' | relative_url }}">Jogue Last Torch</a>.</p>
 </article>

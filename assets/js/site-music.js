@@ -1,13 +1,12 @@
 (() => {
     const audio = document.getElementById("site-music-audio");
     const toggle = document.getElementById("site-music-toggle");
-    const icon = document.getElementById("site-music-icon");
-    if (!audio || !toggle || !icon) return;
+    if (!audio || !toggle) return;
 
     const isPortuguese = document.documentElement.lang.startsWith("pt");
     const labels = isPortuguese
-        ? { play: "Tocar trilha sonora", pause: "Pausar trilha sonora" }
-        : { play: "Play soundtrack", pause: "Pause soundtrack" };
+        ? { play: "Ligar trilha sonora", pause: "Silenciar trilha sonora" }
+        : { play: "Turn soundtrack on", pause: "Mute soundtrack" };
     const storageKey = "yara-site-music-state";
     let savedState = {};
 
@@ -40,7 +39,6 @@
         toggle.setAttribute("aria-pressed", String(isPlaying));
         toggle.setAttribute("aria-label", isPlaying ? labels.pause : labels.play);
         toggle.title = isPlaying ? labels.pause : labels.play;
-        icon.textContent = isPlaying ? "Ⅱ" : "▶";
     }
 
     function startPlayback(isAutomatic = false) {

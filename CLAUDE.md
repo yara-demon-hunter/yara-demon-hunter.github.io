@@ -7,7 +7,7 @@
   prontas para rodar. Nada de `_library`, `marketing`, `_sandbox`, `_tests`, `art_reference`, `blender`, docs internos,
   scripts de build ou ferramentas de desenvolvimento.
 - Os builds chegam por `ruby script/publish_to_yara.rb` (no hunter-play-read); cada pasta publicada tem o arquivo `.published-from-hunter-play-read`.
-- Exceção: `mini_games/yara-arena` (Dark Forest Arena) está em standby e ficou como estava.
+- O yara só mostra jogos do mundo Yara (Last Torch, pelo GamePix, e yara-rpg). Outros jogos ficam na Hunter Play & Read; o hub de mini games tem um aviso levando para lá.
 - Nunca editar o código de um jogo aqui. A correção é feita no hunter-play-read, que gera o build e o build é copiado para cá.
 - Este site é o universo da história (livro, personagens, mundo) e divulga a Hunter Play & Read
   (`_includes/hpr-banner.html`, `_includes/hpr-moving.html`).

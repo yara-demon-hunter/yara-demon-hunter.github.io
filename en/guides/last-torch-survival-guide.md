@@ -43,5 +43,5 @@ image: /assets/images/common/mini-game/last_torch_cover.jpeg
         <li><strong>Phone:</strong> play in landscape with the on-screen joystick and dagger and dash buttons.</li>
     </ul>
 
-    <p>For the full bestiary, skill branches, heroes, and gameplay footage, visit the <a href="{{ '/en/mini-games/last-torch/' | relative_url }}">Last Torch game guide</a>, then <a href="{{ '/mini_games/last_torch/last_torch.html' | relative_url }}">play the game</a>.</p>
+    <p>Ready to try it? <a href="{{ '/en/mini-games/last-torch/' | relative_url }}">Play Last Torch</a>.</p>
 </article>

@@ -81,10 +81,8 @@ character:
       refs:
         - label: "Capítulo 2"
           url: /pt/books/book-1/chapters/002/
-    - text: "Ela pode ser jogada em dois mini games: o mini RPG e a Arena da Floresta."
+    - text: "Ela pode ser jogada no mini RPG."
       refs:
         - label: "Mini RPG"
           url: /pt/mini-games/yara-rpg/
-        - label: "Arena da Floresta"
-          url: /pt/mini-games/dark-forest-arena/
 ---

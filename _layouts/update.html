@@ -43,7 +43,7 @@ layout: default
         <h2>{% if is_pt %}Veja no jogo{% else %}See it in the game{% endif %}</h2>
         <p>{% if is_pt %}Last Torch é grátis, roda no navegador e o progresso fica salvo nele.{% else %}Last Torch is free, runs in your browser and saves your progress there.{% endif %}</p>
         <div class="update-post__buttons">
-            <a class="update-post__button" href="{{ '/mini_games/last_torch/last_torch.html' | relative_url }}">{% if is_pt %}Jogar agora{% else %}Play now{% endif %}</a>
+            <a class="update-post__button" href="{{ game_guide | relative_url }}">{% if is_pt %}Jogar agora{% else %}Play now{% endif %}</a>
             <a class="update-post__ghost" href="{{ game_guide | relative_url }}">{% if is_pt %}Guia do jogo{% else %}Game guide{% endif %}</a>
         </div>
     </aside>

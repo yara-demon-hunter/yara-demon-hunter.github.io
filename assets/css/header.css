@@ -232,7 +232,7 @@
     display: none;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1040px) {
     .site-header__inner {
         min-height: 56px;
 

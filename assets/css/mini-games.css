@@ -48,72 +48,14 @@
     background-image: linear-gradient(0deg, rgba(15, 17, 17, 0.58), transparent 70%), url('/assets/images/common/mini-game/yara_rpg/cover.webp');
 }
 
-.mini-game-card--arena .mini-game-card__art {
-    background-image: linear-gradient(0deg, rgba(15, 17, 17, 0.5), rgba(15, 17, 17, 0.05)), url('/assets/images/common/characters/mysterious_creature/mysterious_creature.jpeg');
-}
-
 .mini-game-card--neon .mini-game-card__art {
     background-image:
-        linear-gradient(135deg, rgba(48, 3, 26, 0.38), rgba(0, 243, 255, 0.2)), url('/assets/images/common/mini-game/last_torch_cover.jpeg');
-}
-
-.mini-game-card--wild-push-smash .mini-game-card__art {
-    display: grid;
-    place-items: center;
-    background-image:
-        radial-gradient(circle at 50% 42%, rgba(255, 211, 42, 0.38), transparent 25%),
-        linear-gradient(135deg, rgba(21, 46, 80, 0.42), rgba(69, 40, 76, 0.38) 55%, rgba(168, 67, 75, 0.34)),
-        url('/assets/images/common/mini-game/wild_push_smash/covers/cover.jpeg');
-}
-
-.mini-game-card--demon-village .mini-game-card__art {
-    background-image:
         linear-gradient(0deg, rgba(23, 13, 22, 0.45), rgba(23, 13, 22, 0.08)),
-        url('https://img.gamepix.com/games/demon-village/icon/demon-village.png?w=512');
+        url('https://img.gamepix.com/games/demon-hunter-the-last-torch/icon/demon-hunter-the-last-torch.png?w=512');
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
     background-color: #2a1b29;
-}
-
-.mini-game-card--war-the-knights .mini-game-card__art {
-    background-image:
-        linear-gradient(0deg, rgba(24, 21, 17, 0.42), rgba(24, 21, 17, 0.08)),
-        url('https://img.gamepix.com/games/war-the-knights/icon/war-the-knights.png?w=512');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-color: #29231a;
-}
-
-.mini-game-card--kingdom-survivor .mini-game-card__art {
-    background-image:
-        linear-gradient(0deg, rgba(20, 22, 19, 0.42), rgba(20, 22, 19, 0.08)),
-        url('https://img.gamepix.com/games/kingdom-survivor-1/icon/kingdom-survivor-1.png?w=512');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-color: #20251e;
-}
-
-.mini-game-card--ninja-samurai-runner .mini-game-card__art {
-    background-image:
-        linear-gradient(0deg, rgba(14, 19, 25, 0.42), rgba(14, 19, 25, 0.08)),
-        url('https://img.gamepix.com/games/ninja-samurai-runner-online/icon/ninja-samurai-runner-online.png?w=512');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-color: #17222d;
-}
-
-.mini-game-card--nitrovenant-2 .mini-game-card__art {
-    background-image:
-        linear-gradient(0deg, rgba(24, 19, 17, 0.42), rgba(24, 19, 17, 0.08)),
-        url('https://img.gamepix.com/games/nitrovenant-2/icon/nitrovenant-2.png?w=512');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-color: #2a201c;
 }
 
 .mini-game-card__body {
@@ -941,4 +883,20 @@
     .game-guide__gallery--dense {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+
+.mini-games-hub__more {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.mini-games-hub__more h2 {
+    margin: 0 0 0.5rem;
+}
+
+.mini-games-hub__more p {
+    margin: 0 0 1rem;
 }

@@ -64,10 +64,6 @@ character:
       refs:
         - label: "Chapter 2"
           url: /en/books/book-1/chapters/002/
-    - text: "Dark Forest Arena also lets you fight as Zeph, using his art from chapter 2."
-      refs:
-        - label: "Dark Forest Arena"
-          url: /en/mini-games/dark-forest-arena/
 ---
 
 ## In the story

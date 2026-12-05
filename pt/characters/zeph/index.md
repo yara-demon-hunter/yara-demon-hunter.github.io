@@ -64,10 +64,6 @@ character:
       refs:
         - label: "Capítulo 2"
           url: /pt/books/book-1/chapters/002/
-    - text: "A Arena da Floresta também deixa você lutar como Zeph, com a arte dele do capítulo 2."
-      refs:
-        - label: "Arena da Floresta"
-          url: /pt/mini-games/dark-forest-arena/
 ---
 
 ## Na história

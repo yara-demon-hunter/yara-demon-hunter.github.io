@@ -81,12 +81,10 @@ character:
       refs:
         - label: "Chapter 2"
           url: /en/books/book-1/chapters/002/
-    - text: "She is playable in two mini games: the mini RPG and Dark Forest Arena."
+    - text: "She is playable in the mini RPG."
       refs:
         - label: "Mini RPG"
           url: /en/mini-games/yara-rpg/
-        - label: "Dark Forest Arena"
-          url: /en/mini-games/dark-forest-arena/
 ---
 <!-- 
 ## At a glance
