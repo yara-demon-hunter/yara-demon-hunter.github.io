@@ -10,15 +10,20 @@
 </head>
 <body class="game-embed-shell">
     <main class="game-embed-fullscreen">
+        {%- comment -%} hide_bar / hide_rotate_hint no front matter: jogos que funcionam em pé e em qualquer tela (ex.: Last Torch) {%- endcomment -%}
+        {% unless page.hide_bar %}
         <nav class="game-embed-fullscreen__bar" aria-label="{% if page.lang == 'pt' %}Navegação do jogo{% else %}Game navigation{% endif %}">
             <a href="{{ page.back_url | relative_url }}">← {% if page.lang == 'pt' %}Voltar{% else %}Back{% endif %}</a>
             <span>{{ page.game_title }}</span>
         </nav>
+        {% endunless %}
         {{ content }}
+{% unless page.hide_rotate_hint %}
         <aside class="game-embed-fullscreen__rotate-hint" aria-live="polite">
             <span aria-hidden="true">↻</span>
             {% if page.lang == 'pt' %}Vire o telefone para jogar melhor.{% else %}Turn your phone sideways for the best experience.{% endif %}
         </aside>
+        {% endunless %}
     </main>
 </body>
 </html>
