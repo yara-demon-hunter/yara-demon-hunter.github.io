@@ -1,17 +1,20 @@
-{% comment %} Aviso na página inicial: o conteúdo está indo para a Hunter Play & Read. {% endcomment %}
-<section class="hpr-moving">
-    <img class="hpr-moving__logo" src="{{ '/assets/images/common/hunter-play-read/monogram-320.webp' | relative_url }}" alt="Hunter Play &amp; Read" width="160" height="160">
-    <div class="hpr-moving__text">
+{% comment %} Aviso na página inicial: o conteúdo está indo para a Hunter Play & Read. Visual com as cores da HPR. {% endcomment %}
+<section class="hpr-promo hpr-moving">
+    <div class="hpr-promo__text">
+        <img class="hpr-promo__logo" src="{{ '/assets/images/common/hunter-play-read/brand-mark-128.webp' | relative_url }}" alt="" width="56" height="56">
         {% if page.lang == "pt" %}
-            <p class="section-label">Estamos de casa nova</p>
-            <h2>Hunter Play &amp; Read</h2>
-            <p>Os jogos e as histórias de Yara estão se mudando para a <strong>Hunter Play &amp; Read</strong>. Lá você joga, lê, curte e comenta cada capítulo — e as novidades chegam primeiro.</p>
-            <a class="hpr-moving__button" href="https://hunterplayread.com/?ref=yara-home">Ir para a Hunter Play &amp; Read →</a>
+            <p class="hpr-promo__label">Estamos de casa nova</p>
+            <h2>Hunter <span>Play &amp; Read</span></h2>
+            <p>Os jogos e as histórias de Yara estão se mudando para a <strong>Hunter Play &amp; Read</strong>. Lá você joga, lê, curte e comenta cada capítulo, e as novidades chegam primeiro.</p>
+            <ul class="hpr-promo__chips"><li>▶ Jogos grátis</li><li>📖 Capítulos online</li><li>⚡ Sem download</li></ul>
+            <a class="hpr-promo__button" href="https://hunterplayread.com/?ref=yara-home">Jogar na Hunter Play &amp; Read →</a>
         {% else %}
-            <p class="section-label">We're moving</p>
-            <h2>Hunter Play &amp; Read</h2>
-            <p>Yara's games and stories are moving to <strong>Hunter Play &amp; Read</strong>. Play, read, like and comment on every chapter there — and get new releases first.</p>
-            <a class="hpr-moving__button" href="https://hunterplayread.com/?ref=yara-home">Go to Hunter Play &amp; Read →</a>
+            <p class="hpr-promo__label">We're moving</p>
+            <h2>Hunter <span>Play &amp; Read</span></h2>
+            <p>Yara's games and stories are moving to <strong>Hunter Play &amp; Read</strong>. Play, read, like and comment on every chapter there, and get new releases first.</p>
+            <ul class="hpr-promo__chips"><li>▶ Free games</li><li>📖 Online chapters</li><li>⚡ No download</li></ul>
+            <a class="hpr-promo__button" href="https://hunterplayread.com/?ref=yara-home">Play on Hunter Play &amp; Read →</a>
         {% endif %}
     </div>
+    {% include hpr-covers.html %}
 </section>

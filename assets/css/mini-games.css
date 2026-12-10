@@ -887,31 +887,6 @@
     }
 }
 
-.mini-games-hub__more {
-    margin-top: 2.5rem;
-    padding: 1.5rem;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    text-align: center;
-}
-
-.mini-games-hub__more h2 {
-    margin: 0 0 0.5rem;
-}
-
-.mini-games-hub__more p {
-    margin: 0 0 1rem;
-}
-
-.mini-games-hub__logo {
-    display: block;
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 1rem;
-    border-radius: 24px;
-}
-
 /* Página do Last Torch: trailer e galerias de heróis e telas */
 .lt-trailer { display: block; width: 100%; max-height: 80vh; border-radius: 10px; background: #000; border: 1px solid var(--border); }
 .lt-gallery { display: grid; gap: 12px; margin-bottom: 12px; }

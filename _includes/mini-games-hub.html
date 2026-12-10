@@ -47,17 +47,22 @@
         </article>
     </div>
 
-    <aside class="mini-games-hub__more">
-        <a href="https://hunterplayread.com/games/" target="_blank" rel="noopener"><img class="mini-games-hub__logo" src="{{ '/assets/images/common/hunter-play-read/monogram-320.webp' | relative_url }}" alt="Hunter Play &amp; Read" width="160" height="160" loading="lazy"></a>
-        {% if page.lang == "pt" %}
-            <h2>Quer mais jogos?</h2>
-            <p>Jogos de outros mundos e gêneros, como ação, corrida, plataforma e duelos para dois jogadores, estão na Hunter Play &amp; Read.</p>
-            <a class="mini-game-card__button" href="https://hunterplayread.com/games/" target="_blank" rel="noopener">Conhecer a Hunter Play &amp; Read</a>
-        {% else %}
-            <h2>Want more games?</h2>
-            <p>Games from other worlds and genres, like action, racing, platformers and two-player duels, live on Hunter Play &amp; Read.</p>
-            <a class="mini-game-card__button" href="https://hunterplayread.com/games/" target="_blank" rel="noopener">Visit Hunter Play &amp; Read</a>
-        {% endif %}
+    <aside class="hpr-promo mini-games-hub__promo">
+        <div class="hpr-promo__text">
+            <img class="hpr-promo__logo" src="{{ '/assets/images/common/hunter-play-read/brand-mark-128.webp' | relative_url }}" alt="" width="56" height="56" loading="lazy">
+            {% if page.lang == "pt" %}
+                <p class="hpr-promo__label">Hunter Play &amp; Read</p>
+                <h2>Quer <span>mais jogos?</span></h2>
+                <p>Jogos de outros mundos e gêneros, como ação, corrida, plataforma e duelos para dois jogadores, estão na Hunter Play &amp; Read.</p>
+                <a class="hpr-promo__button" href="https://hunterplayread.com/games/" target="_blank" rel="noopener">Ver todos os jogos →</a>
+            {% else %}
+                <p class="hpr-promo__label">Hunter Play &amp; Read</p>
+                <h2>Want <span>more games?</span></h2>
+                <p>Games from other worlds and genres, like action, racing, platformers and two-player duels, live on Hunter Play &amp; Read.</p>
+                <a class="hpr-promo__button" href="https://hunterplayread.com/games/" target="_blank" rel="noopener">See all games →</a>
+            {% endif %}
+        </div>
+        {% include hpr-covers.html %}
     </aside>
 
 </section>
