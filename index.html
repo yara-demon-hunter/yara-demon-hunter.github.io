@@ -1,0 +1,136 @@
+---
+layout: default
+title: "Yara, Demon Hunter"
+description: "Yara, Demon Hunter is a free dark fantasy web serial with mini games, character profiles and a world atlas, in English and Portuguese."
+og_image: /assets/images/common/books/book-1/cover.jpeg
+hide_recent_updates: true
+sitemap_lastmod: 2026-10-13
+---
+
+<style>
+    .hero__image {
+        background-image: url("{{ '/assets/images/common/books/book-1/cover.jpeg' | relative_url }}");
+    }
+</style>
+
+<section class="hero">
+
+    <div class="hero__image"></div>
+
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+
+        <p class="hero__eyebrow">
+            A Dark Fantasy Universe
+        </p>
+
+        <h1 class="hero__title">
+            Yara
+            <span>Demon Hunter</span>
+        </h1>
+
+        <p class="hero__tagline">
+            Read the curse. Explore the mist. Play the danger.
+        </p>
+
+        <p class="hero__promise">Free stories, world lore and browser games — no download required.</p>
+
+        <div class="hero__languages">
+
+            <a
+                href="{{ '/en/books/book-1/chapters/' | relative_url }}"
+                class="hero__language"
+            >
+                <strong>English</strong>
+                <span>Stories, games &amp; world</span>
+            </a>
+
+            <a
+                href="{{ '/pt/books/book-1/chapters/' | relative_url }}"
+                class="hero__language"
+            >
+                <strong>Português</strong>
+                <span>Histórias, jogos e mundo</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% include hpr-moving.html %}
+
+<div class="home-hub">
+    <section class="home-hub__intro" aria-labelledby="home-hub-title">
+        <p class="section-label">A dark fantasy universe</p>
+        <h2 id="home-hub-title">Read the story. Play the world.</h2>
+        <p>
+            A bell rings too late in a valley surrounded by mist. What hides in the forest will change a
+            small village forever — and you decide how to enter its world. Follow the serial, uncover the
+            archive, or face the fog in a game. Everything here is free.
+        </p>
+        <p lang="pt-BR">
+            Yara, Caçadora de Demônios é um universo de fantasia sombria. Um sino toca tarde demais em um
+            vale coberto pela névoa, e o que se esconde na floresta mudará uma pequena aldeia para sempre.
+            Leia a série, descubra o arquivo ou enfrente a névoa num jogo. Tudo aqui é gratuito.
+        </p>
+    </section>
+
+    {% assign home_sections = "mini-games|Play the games|Jogue os games|Protect the torch, survive the forest and grow stronger in free browser adventures.|Proteja a tocha, sobreviva à floresta e fique mais forte em aventuras grátis no navegador.|/assets/images/common/mini-game/last_torch_cover.jpeg;books|Read the serial|Leia a série|Start with the prologue and uncover the mystery chapter by chapter.|Comece pelo prólogo e descubra o mistério capítulo a capítulo.|/assets/images/common/books/book-1/cover.jpeg;characters|Meet the unknown|Conheça o desconhecido|Find allies, creatures and suspects before they appear in the story.|Encontre aliados, criaturas e suspeitos antes que apareçam na história.|/assets/images/common/mini-game/yara_rpg/characters/yara.webp;world|Enter the mist|Entre na névoa|Explore the village, the forest and the places hidden beyond the bell.|Explore a aldeia, a floresta e os lugares escondidos além do sino.|/assets/images/common/world/gudran_village/gudran_village.png" | split: ";" %}
+    <section class="home-hub__grid" aria-label="Site sections">
+        {% for row in home_sections %}
+            {% assign s = row | split: "|" %}
+            <article class="home-card">
+                <img src="{{ s[5] | relative_url }}" alt="{{ s[1] }}" loading="lazy">
+                <div class="home-card__body">
+                    <h3>{{ s[1] }}</h3>
+                    <p>{{ s[3] }}</p>
+                    <p lang="pt-BR">{{ s[4] }}</p>
+                    <div class="home-card__links">
+                        <a href="{{ '/en/' | append: s[0] | append: '/' | relative_url }}">English</a>
+                        <a href="{{ '/pt/' | append: s[0] | append: '/' | relative_url }}">Português</a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+
+    <section class="home-hub__featured" aria-labelledby="home-featured-title">
+        <div class="home-hub__featured-art">
+            <img src="{{ '/assets/images/common/mini-game/yara_rpg/regions/dark-forest.webp' | relative_url }}" alt="Dark forest from Yara, Demon Hunter" loading="lazy">
+        </div>
+        <div class="home-hub__featured-content">
+            <p class="section-label">Play inside the universe</p>
+            <h2 id="home-featured-title">The fog does not stay on the page.</h2>
+            <p>Choose a game and step into Yara's world. Defend the Last Torch, survive the mist in an RPG, or challenge a rival in the arena.</p>
+            <p lang="pt-BR">Escolha um game e entre no mundo de Yara. Defenda a Última Tocha, sobreviva à névoa num RPG ou desafie um rival na arena.</p>
+            <div class="home-card__links">
+                <a href="{{ '/en/mini-games/' | relative_url }}">Play in English</a>
+                <a href="{{ '/pt/mini-games/' | relative_url }}">Jogar em Português</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-hub__updates" aria-labelledby="home-updates-title">
+        <p class="section-label">Project log</p>
+        <h2 id="home-updates-title">Latest updates</h2>
+        <ol>
+            {% assign updates = site.data.updates | sort: "date" | reverse %}
+            {% for update in updates limit: 4 %}
+                <li>
+                    <time datetime="{{ update.date | date: '%Y-%m-%d' }}">{{ update.date | date: "%Y-%m-%d" }}</time>
+                    <a href="{{ update.url.en | relative_url }}">{{ update.title.en }}</a>
+                    <a lang="pt-BR" href="{{ update.url.pt | relative_url }}">{{ update.title.pt }}</a>
+                </li>
+            {% endfor %}
+        </ol>
+        <div class="home-card__links">
+            <a href="{{ '/en/updates/' | relative_url }}">All updates</a>
+            <a href="{{ '/pt/updates/' | relative_url }}">Todas as atualizações</a>
+            <a href="{{ '/en/about/' | relative_url }}">About</a>
+            <a href="{{ '/pt/about/' | relative_url }}">Sobre</a>
+        </div>
+    </section>
+</div>

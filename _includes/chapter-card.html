@@ -1,0 +1,65 @@
+<article class="chapter-card">
+
+    {% if include.image %}
+        <div class="chapter-card__image-wrap">
+            <img
+                class="chapter-card__image"
+                src="{{ include.image | relative_url }}"
+                alt="{{ include.title }}"
+                loading="lazy"
+                decoding="async"
+            >
+        </div>
+    {% endif %}
+
+    <div class="chapter-card__content">
+
+        <div class="chapter-card__meta">
+            <span class="chapter-card__type">
+                {{ include.type }}
+            </span>
+        </div>
+
+        <h2 class="chapter-card__title">
+            {{ include.title }}
+        </h2>
+
+        {% if include.description %}
+            <p class="chapter-card__description">
+                {{ include.description }}
+            </p>
+        {% endif %}
+
+        {% if include.last_updated %}
+            <span class="chapter-card__updated">
+                {{ include.updated_label }}
+                <time datetime="{{ include.last_updated | date: '%Y-%m-%d' }}">
+                    {% if include.lang == "pt" %}
+                        {{ include.last_updated | date: "%d/%m/%Y" }}
+                    {% else %}
+                        {{ include.last_updated | date: "%B %-d, %Y" }}
+                    {% endif %}
+                </time>
+            </span>
+        {% endif %}
+
+    </div>
+
+    {% if include.status == "published" %}
+
+        <a
+            class="chapter-card__link"
+            href="{{ include.url | relative_url }}"
+        >
+            {{ include.link_text }} →
+        </a>
+
+    {% else %}
+
+        <span class="chapter-card__link chapter-card__link--disabled">
+            {{ include.coming_soon_text }}
+        </span>
+
+    {% endif %}
+
+</article>

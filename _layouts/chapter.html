@@ -1,0 +1,91 @@
+---
+layout: default
+---
+
+<article class="chapter">
+
+    <header class="chapter-header">
+
+        <h1>
+            {{ page.title }}
+        </h1>
+
+    </header>
+
+    <!-- IMAGE -->
+    {% if page.image %}
+
+        <figure class="chapter-image">
+
+            <img
+                src="{{ page.image | relative_url }}"
+                alt="{{ page.title }}"
+            >
+
+        </figure>
+
+    {% endif %}
+
+    <!-- DESCRIPTION -->
+    {% if page.description %}
+
+
+        <div class="chapter-description">
+            <p class="section-label">
+                {% if page.lang == "pt" %}Resumo{% else %}Summary{% endif %}
+            </p>
+            <p>{{ page.description }}</p>
+        </div>
+
+    {% endif %}
+
+
+    <!-- BOOK READER -->
+
+    <div class="book-reader">
+
+        <div
+            class="book-reader__book"
+        >
+
+            <div class="book-reader__source">
+
+                {{ content }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- SUPPORT -->
+
+<section class="chapter-support">
+
+    {% if page.lang == "pt" %}
+
+        <h2>
+            Gostou deste capítulo?
+        </h2>
+
+        <p>
+            Apoie Yara e ajude a manter a história viva.
+        </p>
+
+    {% else %}
+
+        <h2>
+            Enjoyed this chapter?
+        </h2>
+
+        <p>
+            Support Yara and help keep the story alive.
+        </p>
+
+    {% endif %}
+
+    {% include kofi-button.html %}
+
+</section>

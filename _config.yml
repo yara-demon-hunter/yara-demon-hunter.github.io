@@ -1,0 +1,19 @@
+title: "Yara, Demon Hunter"
+description: "Official website for the Yara, Demon Hunter dark fantasy series."
+url: "https://yara-demon-hunter.github.io"
+baseurl: ""
+
+lang: "en"
+
+markdown: kramdown
+permalink: pretty
+
+exclude:
+  - vendor
+  - .bundle
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CLAUDE.md
+  - local_docs
+  # mini_games/ só tem páginas de redirecionamento para hunterplayread.com (os jogos rodam lá)

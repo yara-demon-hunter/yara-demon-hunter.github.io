@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{% if page.lang == 'pt' %}pt-BR{% else %}en{% endif %}"{% if page.game_page %} class="dark"{% endif %}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Importing Bing & Google tags -->
+    {% include head-resources.html %}
+    {% include seo-meta.html %}
+
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    {% if page.mini_games_hub %}
+        <link rel="stylesheet" href="{{ '/assets/css/mini-games.css' | relative_url }}">
+    {% endif %}
+    {% if page.full_width %}
+        <link rel="stylesheet" href="{{ '/assets/css/legal.css' | relative_url }}">
+    {% endif %}
+</head>
+
+<body{% if page.arena_game %} class="arena-shell"{% elsif page.game_page %} class="game-shell min-h-screen flex flex-col items-center justify-between p-3 sm:p-6"{% endif %}>
+
+    {% unless page.game_page %}
+        <a class="skip-link" href="#main-content">
+            {% if page.lang == "pt" %}Pular para o conteúdo{% else %}Skip to content{% endif %}
+        </a>
+
+        {% include hpr-banner.html %}
+        {% include header.html %}
+
+        <div class="site-content-layout{% if page.hide_recent_updates %} site-content-layout--no-sidebar{% endif %}">
+            <main id="main-content"{% if page.full_width %} class="main--full-width"{% endif %}>
+
+                {{ content }}
+
+                {% unless page.layout == "legal" or page.layout == "copyright" %}
+                    {% include last-updated.html %}
+                {% endunless %}
+
+                {% if page.chapter_type %}
+                    {% include chapter-navigation.html %}
+                {% endif %}
+
+                {% assign cta_url = page.url %}
+                {% if page.hide_contact_cta != true and page.layout != "legal" and page.layout != "copyright" and cta_url contains "/" and cta_url != "/en/" and cta_url != "/pt/" and cta_url != "/" %}
+                    {% if cta_url contains "/guides/" or cta_url contains "/guias/" or cta_url contains "/books/" or cta_url contains "/characters/" or cta_url contains "/mini-games/" or cta_url contains "/updates/" or cta_url contains "/world/" %}
+                        {% include contact-cta.html %}
+                    {% endif %}
+                {% endif %}
+
+            </main>
+
+            {% unless page.hide_recent_updates %}
+                {% include recent-updates.html %}
+            {% endunless %}
+        </div>
+
+        {% include footer.html %}
+    {% else %}
+        {{ content }}
+    {% endunless %}
+
+    {% unless page.game_page %}
+        <script src="{{ '/assets/js/site-nav.js' | relative_url }}" defer></script>
+    {% endunless %}
+</body>
+</html>

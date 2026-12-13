@@ -1,0 +1,59 @@
+{% assign character = page.character %}
+<header class="character-hero">
+    <div class="character-hero__art">
+        {% if character.portrait %}
+            <img class="character-hero__portrait" src="{{ character.portrait | relative_url }}" alt="{{ character.portrait_alt }}">
+        {% else %}
+            <div class="character-hero__placeholder" aria-label="{{ character.labels.portrait_unpublished }}">
+                <span class="character-hero__placeholder-mark">{{ character.name | slice: 0 }}</span>
+                <span>{{ character.labels.visual_archive }}</span>
+                <small>{{ character.labels.portrait_pending }}</small>
+            </div>
+        {% endif %}
+        <span class="character-hero__name">{{ character.name }}</span>
+    </div>
+
+    <div class="character-hero__intro">
+        <p class="character-hero__eyebrow">{{ character.labels.archive_title }} <span>/</span> {{ character.role }}</p>
+        <h1>{{ character.name }}</h1>
+        <p class="character-hero__summary">{{ character.summary }}</p>
+
+        <dl class="character-facts">
+            {% for fact in character.facts %}
+                <div class="character-facts__item">
+                    <dt>{{ fact.label }}</dt>
+                    <dd>{% if fact.sealed %}<span class="character-seal">{{ character.labels.sealed }}</span>{% else %}{{ fact.value }}{% endif %}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+
+        <a class="character-hero__back" href="{{ character.book_url | relative_url }}">{{ character.labels.book_link }} <span aria-hidden="true">→</span></a>
+    </div>
+</header>
+
+{% unless character.no_gallery %}
+<section class="character-gallery" aria-labelledby="character-gallery-title">
+    <div class="character-section-heading">
+        <p class="character-section-heading__label">{{ character.labels.gallery_eyebrow }}</p>
+        <h2 id="character-gallery-title">{{ character.labels.gallery_title }}</h2>
+        <p>{{ character.labels.gallery_description }}</p>
+    </div>
+
+    {% if character.gallery and character.gallery.size > 0 %}
+        <div class="character-gallery__grid">
+            {% for image in character.gallery %}
+                <figure class="character-gallery__item character-gallery__item--{{ image.size | default: 'standard' }}">
+                    <img src="{{ image.src | relative_url }}" alt="{{ image.alt }}" loading="lazy">
+                    {% if image.caption %}<figcaption><span>{{ image.category }}</span>{{ image.caption }}</figcaption>{% endif %}
+                </figure>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="character-gallery__empty">
+            <span class="character-gallery__empty-index">01—06</span>
+            <p>{{ character.labels.gallery_empty_description }}</p>
+            <span>{{ character.labels.gallery_empty_label }}</span>
+        </div>
+    {% endif %}
+</section>
+{% endunless %}

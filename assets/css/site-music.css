@@ -1,0 +1,77 @@
+/* Botão da trilha sonora no cabeçalho, ao lado dos idiomas */
+.site-sound-toggle {
+    width: 36px;
+    height: 36px;
+    margin-left: -16px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #444;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.site-sound-toggle:hover {
+    border-color: #666;
+    color: #fff;
+}
+
+.site-sound-toggle[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+.site-sound-toggle:focus-visible {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 3px;
+}
+
+.site-sound-toggle__on,
+.site-sound-toggle[aria-pressed="true"] .site-sound-toggle__off {
+    display: none;
+}
+
+.site-sound-toggle[aria-pressed="true"] .site-sound-toggle__on {
+    display: block;
+}
+
+#site-music-audio {
+    display: none;
+}
+
+@media (min-width: 1041px) {
+    .site-nav {
+        margin-left: auto;
+        gap: 24px;
+    }
+
+    .site-nav > a {
+        white-space: nowrap;
+    }
+
+    .site-sound-toggle {
+        margin-left: -24px;
+    }
+}
+
+@media (max-width: 1040px) {
+    .site-sound-toggle {
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+        order: 1;
+    }
+
+    .site-menu-toggle {
+        order: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-sound-toggle {
+        transition: none;
+    }
+}

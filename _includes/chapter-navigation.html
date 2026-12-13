@@ -1,0 +1,123 @@
+{% assign chapter_pages = site.pages
+    | where: "book_id", page.book_id
+    | where: "chapter_type", "chapter"
+    | where: "lang", page.lang
+    | where: "status", "published"
+    | sort: "chapter_number"
+%}
+
+{% assign current_index = nil %}
+
+{% for chapter in chapter_pages %}
+
+    {% if chapter.chapter_number == page.chapter_number %}
+        {% assign current_index = forloop.index0 %}
+    {% endif %}
+
+{% endfor %}
+
+{% if page.chapter_type == "prologue" or page.status == "published" %}
+
+<nav class="chapter-navigation" aria-label="{% if page.lang == 'pt' %}Navegação entre capítulos{% else %}Chapter navigation{% endif %}">
+
+    {% if page.chapter_type == "prologue" %}
+
+        {% assign first_chapter = chapter_pages | first %}
+
+        {% if first_chapter %}
+
+            <a href="{{ first_chapter.url | relative_url }}">
+
+                {% if page.lang == "pt" %}
+                    Capítulo {{ first_chapter.chapter_number }} →
+                {% else %}
+                    Chapter {{ first_chapter.chapter_number }} →
+                {% endif %}
+
+            </a>
+
+        {% endif %}
+
+    {% elsif page.chapter_type == "chapter" %}
+
+        {% if current_index > 0 %}
+
+            {% assign previous_index = current_index | minus: 1 %}
+            {% assign previous_chapter = chapter_pages[previous_index] %}
+
+            <a href="{{ previous_chapter.url | relative_url }}">
+
+                {% if page.lang == "pt" %}
+                    ← Capítulo {{ previous_chapter.chapter_number }}
+                {% else %}
+                    ← Chapter {{ previous_chapter.chapter_number }}
+                {% endif %}
+
+            </a>
+
+        {% else %}
+
+            {% assign prologue = site.pages
+                | where: "book_id", page.book_id
+                | where: "lang", page.lang
+                | where: "chapter_type", "prologue"
+                | first
+            %}
+
+            {% if prologue %}
+
+                <a href="{{ prologue.url | relative_url }}">
+                    {% if page.lang == "pt" %}
+                        ← Prólogo
+                    {% else %}
+                        ← Prologue
+                    {% endif %}
+                </a>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        {% assign chapters_index = site.pages
+            | where: "book_id", page.book_id
+            | where: "lang", page.lang
+            | where: "chapter_index", true
+            | first
+        %}
+
+        {% if chapters_index %}
+            <a href="{{ chapters_index.url | relative_url }}">
+
+            {% if page.lang == "pt" %}
+                Capítulos
+            {% else %}
+                Chapters
+            {% endif %}
+
+            </a>
+        {% endif %}
+
+
+        {% assign next_index = current_index | plus: 1 %}
+        {% assign next_chapter = chapter_pages[next_index] %}
+
+        {% if next_chapter %}
+
+            <a href="{{ next_chapter.url | relative_url }}">
+
+                {% if page.lang == "pt" %}
+                    Capítulo {{ next_chapter.chapter_number }} →
+                {% else %}
+                    Chapter {{ next_chapter.chapter_number }} →
+                {% endif %}
+
+            </a>
+
+        {% endif %}
+
+    {% endif %}
+
+</nav>
+
+{% endif %}
