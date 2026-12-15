@@ -76,4 +76,4 @@ When the bell failed to ring on time, the mist closed in and Zeph was cut off fr
 
 ## In the mini RPG
 
-Zeph is one of the first characters you can choose in [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}): a watchful survivor who starts with extra Focus.
+Zeph is one of the first characters you can choose in [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}): a watchful survivor who starts with extra Focus.

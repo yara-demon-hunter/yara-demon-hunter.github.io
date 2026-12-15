@@ -39,7 +39,7 @@ sections:
 
 ## Titularidade {#titularidade}
 
-A série e o projeto são identificados pelo título principal **"Yara, Caçadora de Demônios"**. Cada livro recebe um subtítulo próprio, como **"O Despertar da Vingança"** (Livro 1) e **"Apocalipse Espiritual"** (Livro 2).
+A série e o projeto são identificados pelo título principal **"Demon Hunter"**. Cada livro recebe um subtítulo próprio, como **"O Despertar da Vingança"** (Livro 1) e **"Apocalipse Espiritual"** (Livro 2).
 
 As obras originais da série, incluindo seus textos, capítulos e elementos criativos, são de autoria e propriedade exclusiva de **Miguel Angelo do Amaral Junior**, salvo indicação expressa em contrário.
 
@@ -106,7 +106,7 @@ A criação de conteúdo por fãs não significa transferência ou concessão de
 
 A tradução de uma obra protegida envolve direitos autorais relacionados à obra original. 
 
-Portanto, traduções integrais ou substanciais de **"Yara, Caçadora de Demônios"** destinadas à publicação ou distribuição devem ser autorizadas previamente. As versões oficiais disponibilizadas neste site e em canais associados são as únicas publicadas ou autorizadas pelo titular.
+Portanto, traduções integrais ou substanciais de **"Demon Hunter"** destinadas à publicação ou distribuição devem ser autorizadas previamente. As versões oficiais disponibilizadas neste site e em canais associados são as únicas publicadas ou autorizadas pelo titular.
 
 ## Adaptações e projetos futuros {#adaptacoes-e-projetos-futuros}
 

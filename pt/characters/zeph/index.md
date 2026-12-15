@@ -76,4 +76,4 @@ Quando o sino não tocou na hora certa, a névoa fechou tudo e Zeph ficou separa
 
 ## No mini RPG
 
-Zeph é um dos primeiros personagens que você pode escolher em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}): um sobrevivente atento que começa com mais Foco.
+Zeph é um dos primeiros personagens que você pode escolher em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}): um sobrevivente atento que começa com mais Foco.

@@ -27,7 +27,7 @@ location:
 
 ## Além do olho espiritual
 
-Nem todo lugar deste mundo pode ser alcançado a pé. Em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), um reino oculto surge entre a névoa e as estrelas para quem consegue enxergar além do véu.
+Nem todo lugar deste mundo pode ser alcançado a pé. Em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), um reino oculto surge entre a névoa e as estrelas para quem consegue enxergar além do véu.
 
 ## Presenças na névoa
 

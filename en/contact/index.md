@@ -6,7 +6,7 @@ translation_id: contact
 permalink: /en/contact/
 last_updated: 2026-11-09
 full_width: true
-description: "Get in touch with the Yara, Demon Hunter project for questions, collaborations, support, or media inquiries."
+description: "Get in touch with the Demon Hunter project for questions, collaborations, support, or media inquiries."
 brand_label: YARA, DEMON HUNTER
 intro: Contact the project by email for questions, feedback, collaborations, and support.
 updated_label: Last updated
@@ -73,6 +73,6 @@ For privacy, copyright, and usage information, please consult:
 
 ---
 
-<strong>Yara, Demon Hunter</strong>
+<strong>Demon Hunter</strong>
 
 A dark fantasy story and interactive universe.

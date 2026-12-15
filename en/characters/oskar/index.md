@@ -68,4 +68,4 @@ Oskar brings the news to Amara and Darian, then tries to return to the forest wi
 
 ## In the mini RPG
 
-In [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), Oskar is a relentless fighter who prefers to end a fight with one powerful blow, with a bonus to his total Attack.
+In [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), Oskar is a relentless fighter who prefers to end a fight with one powerful blow, with a bonus to his total Attack.

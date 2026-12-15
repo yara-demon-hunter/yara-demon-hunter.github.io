@@ -64,4 +64,4 @@ Em [Last Torch]({{ '/pt/mini-games/last-torch/' | relative_url }}), o Lorde Dem�
 
 ## No mini RPG
 
-Em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), ele é um dos monstros especiais mais fortes da jornada. "Todos os demônios curvam-se diante de mim."
+Em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), ele é um dos monstros especiais mais fortes da jornada. "Todos os demônios curvam-se diante de mim."

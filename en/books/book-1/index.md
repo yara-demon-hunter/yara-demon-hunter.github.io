@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Yara, Demon Hunter: The Awakening of Vengeance"
+title: "Demon Hunter: The Awakening of Vengeance"
 lang: en
 book_id: book-1
 translation_id: book-1

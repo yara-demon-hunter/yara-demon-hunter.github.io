@@ -63,4 +63,4 @@ When Oskar and commander Cássio prepare to enter the forest after the bell, Cap
 
 ## In the mini RPG
 
-In [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), Brutos is a special monster who bars the road to the heart of Gudran Castle. You can face him or retreat. "Brutos smash!"
+In [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), Brutos is a special monster who bars the road to the heart of Gudran Castle. You can face him or retreat. "Brutos smash!"

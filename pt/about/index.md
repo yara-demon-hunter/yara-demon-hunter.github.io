@@ -16,7 +16,7 @@ last_updated: 2026-11-03
         </p>
 
         <h1>
-            Yara, Caçadora de Demônios
+            Demon Hunter
         </h1>
 
         <p class="about-lead">
@@ -33,7 +33,7 @@ last_updated: 2026-11-03
         </h2>
 
         <p>
-            <strong>Yara, Caçadora de Demônios</strong> é uma história de
+            <strong>Demon Hunter</strong> é uma história de
             fantasia sombria construída e publicada capítulo a capítulo.
         </p>
 
@@ -57,7 +57,7 @@ last_updated: 2026-11-03
         </h2>
 
         <p>
-            Yara foi criada por Miguel Amaral. A ideia ganhou forma durante a pandemia, entre 2020 e 2021, e cresceu aos poucos, de uma única história para um universo de personagens, lugares e acontecimentos.
+            Demon Hunter foi criado por Miguel Amaral. A ideia ganhou forma durante a pandemia, entre 2020 e 2021, e cresceu aos poucos, de uma única história para um universo de personagens, lugares e acontecimentos.
         </p>
 
         <p>
@@ -94,7 +94,7 @@ last_updated: 2026-11-03
         </h2>
 
         <p>
-            Este é o espaço oficial de <em>Yara, Caçadora de Demônios</em>.
+            Este é o espaço oficial de <em>Demon Hunter</em>.
         </p>
 
         <p>

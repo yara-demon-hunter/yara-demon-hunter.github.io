@@ -1,10 +1,10 @@
-# Yara, Demon Hunter
+# Demon Hunter
 
-Official website and web serial for the **Yara, Demon Hunter** dark fantasy series, released chapter by chapter. Individual books use their own subtitles, such as **The Awakening of Vengeance** for Book 1.
+Official website and web serial for the **Demon Hunter** dark fantasy series, released chapter by chapter. Individual books use their own subtitles, such as **The Awakening of Vengeance** for Book 1.
 
 The project is initially published in **Portuguese and English**, with the possibility of adding more languages in the future.
 
-[⚔️ Yara, Demon Hunter](https://yara-demon-hunter.github.io)
+[⚔️ Demon Hunter](https://yara-demon-hunter.github.io)
 
 > **© 2026 Miguel Angelo do Amaral Junior. All rights reserved.**
 > This is **not** open-source software. The source code is publicly visible, but no license is granted to copy, reuse, modify or redistribute any part of this repository (text, games, code or assets). See [`LICENSE`](LICENSE) and the [Copyright and Usage](https://yara-demon-hunter.github.io/en/copyright/) page.
@@ -294,6 +294,7 @@ Once the Jekyll project structure is ready, the website can be started locally w
 ```bash
 bundle exec jekyll build
 bundle exec jekyll serve
+bundle exec jekyll serve --port 4001 # In case the default one (4000) is busy
 ```
 
 Jekyll will generate the static website and start a local development server.

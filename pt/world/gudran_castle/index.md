@@ -35,4 +35,4 @@ Quando a aldeia se reuniu para pedir o resgate de Zeph, o Lorde Gudran avançou 
 
 ## No mini RPG
 
-[Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}) imagina um caminho mais sombrio até estas muralhas. Criaturas antigas e cavaleiros guardam o castelo e, além das portas, na Câmara do Trono, Gudran aguarda no coração de seu domínio.
+[Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}) imagina um caminho mais sombrio até estas muralhas. Criaturas antigas e cavaleiros guardam o castelo e, além das portas, na Câmara do Trono, Gudran aguarda no coração de seu domínio.

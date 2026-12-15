@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Atlas do Mundo
-description: "Explore aldeias, florestas, rios, castelos e outros lugares de Yara, Caçadora de Demônios neste atlas ilustrado."
+description: "Explore aldeias, florestas, rios, castelos e outros lugares de Demon Hunter neste atlas ilustrado."
 lang: pt
 book_id: book-1
 translation_id: world
@@ -10,9 +10,9 @@ last_updated: 2026-11-10
 
 <section class="location-directory">
 	<header class="location-directory__header">
-		<p class="section-label">O mundo de Yara, Caçadora de Demônios</p>
+		<p class="section-label">O mundo de Demon Hunter</p>
 		<h1>Atlas do Mundo</h1>
-		<p>Explore os lugares que moldam o mundo de Yara, de vales habitados às terras selvagens além deles.</p>
+		<p>Explore os lugares que moldam o mundo de Demon Hunter, de vales habitados às terras selvagens além deles.</p>
 	</header>
 
 	<div class="location-directory__list">

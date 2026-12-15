@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Yara, Caçadora de Demônios: O Despertar da Vingança"
+title: "Demon Hunter: O Despertar da Vingança"
 lang: pt
 book_id: book-1
 translation_id: book-1

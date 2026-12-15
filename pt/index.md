@@ -1,8 +1,8 @@
 ---
 layout: default
-title: "Yara, Caçadora de Demônios: Fantasia Sombria e Jogos"
+title: "Demon Hunter: Fantasia Sombria e Jogos"
 lang: pt
-description: "Leia fantasia sombria original sobre uma aldeia coberta pela névoa e uma antiga vingança. Explore a história, os personagens e jogos grátis de Yara."
+description: "Leia fantasia sombria original sobre uma aldeia coberta pela névoa e uma antiga vingança. Explore a história, os personagens e jogos grátis de Demon Hunter."
 book_id: book-0
 translation_id: home
 translation: /en/
@@ -18,13 +18,8 @@ last_updated: 2026-11-10
         </p>
 
         <h1>
-            Yara
+            Demon Hunter
         </h1>
-
-        <p class="story-intro__subtitle">
-            Caçadora de Demônios
-        </p>
-
         <div class="story-intro__divider"></div>
 
         <p class="story-intro__description">
@@ -48,7 +43,7 @@ last_updated: 2026-11-10
     </p>
 
     <h2>
-        Entre no mundo de Yara do seu jeito
+        Entre no mundo de Demon Hunter do seu jeito
     </h2>
 
     <p>
@@ -100,11 +95,11 @@ last_updated: 2026-11-10
     <div class="home-feature__content">
         <p class="section-label">Experiência em destaque</p>
         <h2 id="games-title">A névoa está avançando. Mantenha a tocha viva.</h2>
-        <p><em>Demon Hunter: The Last Torch</em> é um jogo rápido de ação e sobrevivência dentro do mundo de Yara. Defenda a chama, afaste a escuridão e descubra quanto tempo consegue resistir.</p>
+        <p><em>Demon Hunter: The Last Torch</em> é um jogo rápido de ação e sobrevivência dentro do mundo de Demon Hunter. Defenda a chama, afaste a escuridão e descubra quanto tempo consegue resistir.</p>
         <ul class="home-feature__details">
             <li>Gratuito para jogar no navegador</li>
             <li>Ação, sobrevivência e progressão</li>
-            <li>Parte do universo de Yara</li>
+            <li>Parte do universo de Demon Hunter</li>
         </ul>
         <a class="story-intro__button story-intro__button--primary" href="{{ '/pt/mini-games/last-torch/' | relative_url }}"><span aria-hidden="true">🔥</span> Jogar Last Torch</a>
     </div>
@@ -143,7 +138,7 @@ last_updated: 2026-11-10
     </h2>
 
     <p>
-        Miguel Amaral começou a desenvolver <em>Yara, Caçadora de Demônios</em> entre 2020 e 2021. O que começou como uma história está se tornando um universo original de fantasia, com livros, perfis de personagens, locais e jogos para navegador.
+        Miguel Amaral começou a desenvolver <em>Demon Hunter</em> entre 2020 e 2021. O que começou como uma história está se tornando um universo original de fantasia, com livros, perfis de personagens, locais e jogos para navegador.
     </p>
 
     <p>

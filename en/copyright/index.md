@@ -39,7 +39,7 @@ sections:
 
 ## Ownership {#ownership}
 
-The series and project are identified by the main title **"Yara, Demon Hunter"**. Each book has its own subtitle, such as **"The Awakening of Vengeance"** (Book 1) and **"Spiritual Apocalypse"** (Book 2).
+The series and project are identified by the main title **"Demon Hunter"**. Each book has its own subtitle, such as **"The Awakening of Vengeance"** (Book 1) and **"Spiritual Apocalypse"** (Book 2).
 
 The original works in the series, including their text, chapters, and creative elements, are the exclusive creation and property of **Miguel Angelo do Amaral Junior**, unless expressly stated otherwise.
 
@@ -106,7 +106,7 @@ Fan creations do not imply any transfer or grant of rights over the characters o
 
 Translating a protected work involves derivative rights related to the original text.
 
-Substantial or full translations of **"Yara, Demon Hunter"** intended for publication or distribution require prior authorization. Official versions available on this website or authorized platforms are the only recognized releases.
+Substantial or full translations of **"Demon Hunter"** intended for publication or distribution require prior authorization. Official versions available on this website or authorized platforms are the only recognized releases.
 
 ## Adaptations and future projects {#adaptations-and-future-projects}
 

@@ -420,3 +420,27 @@
 .chapter-navigation a:hover {
     color: var(--accent-soft);
 }
+/* Selo NEW / UPDATED dos capítulos (_includes/chapter-fresh.html): pulsa por 30 dias */
+.chapter-fresh {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border: 1px solid #fff;
+    border-radius: 99px;
+    background: linear-gradient(135deg, #ff6a00, #e8102e);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    vertical-align: middle;
+    --glow: 255 60 30;
+    animation: chapter-fresh-pulse 1.4s ease-in-out infinite;
+}
+.chapter-fresh--updated { background: linear-gradient(135deg, #00a63e, #007a55); --glow: 30 255 130; }
+@keyframes chapter-fresh-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 6px 1px rgb(var(--glow) / 0.9); }
+    50% { transform: scale(1.1); box-shadow: 0 0 14px 4px rgb(var(--glow) / 0.55); }
+}
+@media (prefers-reduced-motion: reduce) { .chapter-fresh { animation: none; } }

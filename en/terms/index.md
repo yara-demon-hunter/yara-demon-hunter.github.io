@@ -6,7 +6,7 @@ translation_id: terms
 permalink: /en/terms/
 last_updated: 2026-11-09
 full_width: true
-description: "Terms of use for the Yara, Demon Hunter website, mini games, and project materials."
+description: "Terms of use for the Demon Hunter website, mini games, and project materials."
 brand_label: YARA, DEMON HUNTER
 intro: Terms governing access, use, and reading of the project website and materials.
 updated_label: Last updated
@@ -23,7 +23,7 @@ If you do not agree with any part of these terms, please do not use the website.
 
 <h2 id="purpose">2. Purpose of the website</h2>
 
-This website exists to present the story, characters, lore, mini games, updates, and related project content of <strong>Yara, Demon Hunter</strong>.
+This website exists to present the story, characters, lore, mini games, updates, and related project content of <strong>Demon Hunter</strong>.
 
 The website is intended for personal, informational, and entertainment use.
 
@@ -87,6 +87,6 @@ For questions about these terms, use the project contact:
 
 ---
 
-<strong>Yara, Demon Hunter</strong>
+<strong>Demon Hunter</strong>
 
 A dark fantasy story and interactive universe.

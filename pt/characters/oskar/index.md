@@ -68,4 +68,4 @@ Oskar leva a notícia a Amara e Darian e tenta voltar à floresta com o comandan
 
 ## No mini RPG
 
-Em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), Oskar é um lutador implacável que prefere encerrar a luta com um golpe forte, com bônus no Ataque total.
+Em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), Oskar é um lutador implacável que prefere encerrar a luta com um golpe forte, com bônus no Ataque total.

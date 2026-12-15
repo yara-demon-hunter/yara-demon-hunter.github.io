@@ -6,16 +6,16 @@ translation_id: privacy
 permalink: /en/privacy/
 last_updated: 2026-09-22
 full_width: true
-description: "Learn what information Yara, Demon Hunter and its analytics, advertising, and support services may collect."
+description: "Learn what information Demon Hunter and its analytics, advertising, and support services may collect."
 brand_label: YARA, DEMON HUNTER
 intro: Information about privacy, data collection, and the services used by this website.
 updated_label: Last updated
 contents_label: On this page
 notice_title: In short
-notice: You can read Yara, Demon Hunter without creating an account or providing personal information. Some third-party services may collect technical information when you visit.
+notice: You can read Demon Hunter without creating an account or providing personal information. Some third-party services may collect technical information when you visit.
 ---
 
-Yara, Demon Hunter ("we", "us", or "this website") respects your privacy.
+Demon Hunter ("we", "us", or "this website") respects your privacy.
 
 This Privacy Policy explains what information may be collected when you visit this website and how that information is used.
 
@@ -111,6 +111,6 @@ When changes are made, the updated date at the top of this page will be changed 
 
 ---
 
-**Yara, Demon Hunter**
+**Demon Hunter**
 
 A dark fantasy web serial.

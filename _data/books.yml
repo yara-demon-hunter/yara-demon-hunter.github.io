@@ -1,14 +1,14 @@
 book-1:
   number: 1
   title:
-    en: "Yara, Demon Hunter: The Awakening of Vengeance"
-    pt: "Yara, Caçadora de Demônios: O Despertar da Vingança"
+    en: "Demon Hunter: The Awakening of Vengeance"
+    pt: "Demon Hunter: O Despertar da Vingança"
   subtitle:
     en: "The Awakening of Vengeance"
     pt: "O Despertar da Vingança"
   description:
-    en: "The first book in the Yara, Demon Hunter series."
-    pt: "O primeiro livro da série Yara, Caçadora de Demônios."
+    en: "The first book in the Demon Hunter series."
+    pt: "O primeiro livro da série Demon Hunter."
   slug: book-1
   cover: /assets/images/common/books/book-1/cover.jpeg
   default_language: en
@@ -17,8 +17,8 @@ book-1:
 book-2:
   number: 2
   title:
-    en: "Yara, Demon Hunter: Spiritual Apocalypse"
-    pt: "Yara, Caçadora de Demônios: Apocalipse Espiritual"
+    en: "Demon Hunter: Spiritual Apocalypse"
+    pt: "Demon Hunter: Apocalipse Espiritual"
   subtitle:
     en: "Spiritual Apocalypse"
     pt: "Apocalipse Espiritual"

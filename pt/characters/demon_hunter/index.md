@@ -88,4 +88,4 @@ O Demon Hunter protege a última chama por uma noite de doze horas em [Last Torc
 
 ## No mini RPG
 
-Em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), o Demon Hunter é um personagem secreto, liberado ao derrotar Gudran. Um conjunto completo também espera ser encontrado: a espada, a máscara e a capa.
+Em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), o Demon Hunter é um personagem secreto, liberado ao derrotar Gudran. Um conjunto completo também espera ser encontrado: a espada, a máscara e a capa.

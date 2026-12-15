@@ -6,7 +6,7 @@ translation_id: support
 permalink: /en/support/
 last_updated: 2026-11-09
 full_width: true
-description: "Support the Yara, Demon Hunter project through donations, feedback, and community engagement."
+description: "Support the Demon Hunter project through donations, feedback, and community engagement."
 brand_label: YARA, DEMON HUNTER
 intro: Help keep the project growing with support, feedback, and community participation.
 updated_label: Last updated
@@ -52,6 +52,6 @@ For support questions or partnership opportunities, contact:
 
 ---
 
-<strong>Yara, Demon Hunter</strong>
+<strong>Demon Hunter</strong>
 
 A dark fantasy story and interactive world in progress.

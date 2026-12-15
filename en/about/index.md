@@ -16,7 +16,7 @@ last_updated: 2026-11-03
         </p>
 
         <h1>
-            Yara, Demon Hunter
+            Demon Hunter
         </h1>
 
         <p class="about-lead">
@@ -33,7 +33,7 @@ last_updated: 2026-11-03
         </h2>
 
         <p>
-            <strong>Yara, Demon Hunter</strong> is a dark fantasy story
+            <strong>Demon Hunter</strong> is a dark fantasy story
             written and released chapter by chapter.
         </p>
 
@@ -57,7 +57,7 @@ last_updated: 2026-11-03
         </h2>
 
         <p>
-            Yara was created by Miguel Amaral. The idea took shape during the pandemic, between 2020 and 2021, and grew little by little from a single story into a universe of characters, places and events.
+            Demon Hunter was created by Miguel Amaral. The idea took shape during the pandemic, between 2020 and 2021, and grew little by little from a single story into a universe of characters, places and events.
         </p>
 
         <p>
@@ -94,7 +94,7 @@ last_updated: 2026-11-03
         </h2>
 
         <p>
-            This is the official home of <em>Yara, Demon Hunter</em>.
+            This is the official home of <em>Demon Hunter</em>.
         </p>
 
         <p>

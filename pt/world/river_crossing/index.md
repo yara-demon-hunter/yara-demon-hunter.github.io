@@ -34,4 +34,4 @@ O povo do vale também carrega o rio nas palavras. Zeph lembra que sua mãe dizi
 
 ## No mini RPG
 
-Em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), atravessar o rio é a segunda etapa da jornada. Demônios do rio, golens, criaturas das sombras e vampiros guardam o outro lado, onde a névoa ainda esconde perigos.
+Em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), atravessar o rio é a segunda etapa da jornada. Demônios do rio, golens, criaturas das sombras e vampiros guardam o outro lado, onde a névoa ainda esconde perigos.

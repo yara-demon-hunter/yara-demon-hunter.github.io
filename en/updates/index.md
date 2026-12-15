@@ -3,7 +3,7 @@ layout: default
 title: Project Updates
 lang: en
 translation_id: updates
-description: Follow news, changes, and new pages from the Yara, Demon Hunter project.
+description: Follow news, changes, and new pages from the Demon Hunter project.
 last_updated: 2026-11-18
 hide_recent_updates: true
 ---
@@ -12,7 +12,7 @@ hide_recent_updates: true
     <p class="section-label">Project log</p>
     <h1>Project Updates</h1>
     <p class="updates-archive__intro">
-        Follow the latest additions and changes to the world of Yara, Demon Hunter.
+        Follow the latest additions and changes to the world of Demon Hunter.
     </p>
 
     <ol class="updates-archive__list">

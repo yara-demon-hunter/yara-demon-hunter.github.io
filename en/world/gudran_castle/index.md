@@ -35,4 +35,4 @@ When the village gathered to demand a rescue for Zeph, Lord Gudran came out past
 
 ## In the mini RPG
 
-[Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}) imagines a darker road to these walls. Ancient creatures and knights guard the castle, and beyond its doors, in the Throne Chamber, Gudran waits at the heart of his domain.
+[Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}) imagines a darker road to these walls. Ancient creatures and knights guard the castle, and beyond its doors, in the Throne Chamber, Gudran waits at the heart of his domain.

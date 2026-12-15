@@ -8,7 +8,7 @@ translation_id: book-1-prologue
 chapter_type: prologue
 description: "Danger lurks in the shadows of the graveyard. When a talented hunter confronts a creature capable of forging swords of pure spectral energy, the darkness lights up with their deadly clash."
 image: /assets/images/common/books/book-1/chapters/00-prologue.jpeg
-last_updated: 2026-10-12
+last_updated: 2026-12-15
 ---
 
 Many years before.
@@ -111,11 +111,11 @@ For a moment, it looked like he would fall.
 
 But he remained standing.
 
-He's wounded!
+*He's wounded!*
 
 The creature smiled.
 
-This is my chance.
+*This is my chance.*
 
 The creature moved in.
 
@@ -129,7 +129,7 @@ The creature appeared before him.
 
 The two swords clashed.
 
-CLANG!
+**CLANG!**
 
 The impact echoed through the graveyard.
 

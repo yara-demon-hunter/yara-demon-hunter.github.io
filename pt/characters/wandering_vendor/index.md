@@ -54,4 +54,4 @@ character:
 
 ## No mini RPG
 
-Você pode cruzar com essa figura encapuzada ao explorar [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}). "Ouro por sobrevivência, caçador. Dê uma olhada." Cada visita traz quatro mercadorias sorteadas, de poções de cura a pergaminhos de treino e mapas do tesouro.
+Você pode cruzar com essa figura encapuzada ao explorar [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}). "Ouro por sobrevivência, caçador. Dê uma olhada." Cada visita traz quatro mercadorias sorteadas, de poções de cura a pergaminhos de treino e mapas do tesouro.

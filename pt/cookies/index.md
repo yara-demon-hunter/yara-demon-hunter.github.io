@@ -6,7 +6,7 @@ translation_id: cookies
 permalink: /pt/cookies/
 last_updated: 2026-11-09
 full_width: true
-description: "Como Yara, Caçadora de Demônios usa cookies, análise de tráfego e ferramentas de publicidade neste site."
+description: "Como Demon Hunter usa cookies, análise de tráfego e ferramentas de publicidade neste site."
 brand_label: YARA, CAÇADORA DE DEMÔNIOS
 intro: Informações sobre cookies, análise de uso e tecnologias de publicidade usadas no site.
 updated_label: Última atualização
@@ -64,6 +64,6 @@ Para dúvidas sobre cookies, análise ou publicidade no site, contate:
 
 ---
 
-<strong>Yara, Caçadora de Demônios</strong>
+<strong>Demon Hunter</strong>
 
 Uma história de fantasia sombria e um universo interativo.

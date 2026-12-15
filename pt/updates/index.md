@@ -3,7 +3,7 @@ layout: default
 title: Atualizações do Projeto
 lang: pt
 translation_id: updates
-description: Acompanhe novidades, mudanças e novas páginas do projeto Yara, Caçadora de Demônios.
+description: Acompanhe novidades, mudanças e novas páginas do projeto Demon Hunter.
 last_updated: 2026-11-18
 hide_recent_updates: true
 ---
@@ -12,7 +12,7 @@ hide_recent_updates: true
     <p class="section-label">Diário do projeto</p>
     <h1>Atualizações do Projeto</h1>
     <p class="updates-archive__intro">
-        Acompanhe as novidades e mudanças no universo de Yara, Caçadora de Demônios.
+        Acompanhe as novidades e mudanças no universo de Demon Hunter.
     </p>
 
     <ol class="updates-archive__list">

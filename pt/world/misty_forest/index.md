@@ -39,4 +39,4 @@ Quem escapou da névoa fala de risadas vindas de todos os lados, de cavalos em p
 
 ## No mini RPG
 
-A Floresta da Névoa é a primeira região de [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), onde lobos sombrios, bruxas, esqueletos e espectros corrompidos esperam na neblina.
+A Floresta da Névoa é a primeira região de [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), onde lobos sombrios, bruxas, esqueletos e espectros corrompidos esperam na neblina.

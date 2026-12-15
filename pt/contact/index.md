@@ -6,7 +6,7 @@ translation_id: contact
 permalink: /pt/contact/
 last_updated: 2026-11-09
 full_width: true
-description: "Entre em contato com o projeto Yara, Caçadora de Demônios para dúvidas, colaborações, suporte e parcerias."
+description: "Entre em contato com o projeto Demon Hunter para dúvidas, colaborações, suporte e parcerias."
 brand_label: YARA, CAÇADORA DE DEMÔNIOS
 intro: Fale com o projeto por e-mail para dúvidas, feedback, colaborações e suporte.
 updated_label: Última atualização
@@ -73,6 +73,6 @@ Para informações sobre privacidade, direitos autorais e uso do conteúdo, cons
 
 ---
 
-<strong>Yara, Caçadora de Demônios</strong>
+<strong>Demon Hunter</strong>
 
 Uma história de fantasia sombria e um universo interativo.

@@ -1,0 +1,5 @@
+{% comment %}Selo NEW / UPDATED de um capítulo: campos added e updated (AAAA-MM-DD) no cabeçalho do capítulo; vale por 30 dias. Uso: {% include chapter-fresh.html added=... updated=... %}{% endcomment %}
+{%- assign now_s = site.time | date: '%s' | plus: 0 -%}{%- assign fresh = '' -%}
+{%- if include.added -%}{%- assign d = include.added | date: '%s' | plus: 0 -%}{%- assign age = now_s | minus: d | divided_by: 86400 -%}{%- if age < 30 -%}{%- assign fresh = 'new' -%}{%- endif -%}{%- endif -%}
+{%- if fresh == '' and include.updated -%}{%- assign d = include.updated | date: '%s' | plus: 0 -%}{%- assign age = now_s | minus: d | divided_by: 86400 -%}{%- if age < 30 -%}{%- assign fresh = 'updated' -%}{%- endif -%}{%- endif -%}
+{%- if fresh != '' -%}<span class="chapter-fresh chapter-fresh--{{ fresh }}">{% if fresh == 'new' %}{% if include.lang == 'pt' %}NOVO{% else %}NEW{% endif %}{% else %}{% if include.lang == 'pt' %}ATUALIZADO{% else %}UPDATED{% endif %}{% endif %}</span>{%- endif -%}

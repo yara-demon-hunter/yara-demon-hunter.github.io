@@ -63,4 +63,4 @@ Quando Oskar e o comandante Cássio se preparam para entrar na floresta depois d
 
 ## No mini RPG
 
-Em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), Brutos é um monstro especial que barra o caminho até o coração do Castelo de Gudran. Você pode enfrentá-lo ou recuar. "Brutos esmaga!"
+Em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), Brutos é um monstro especial que barra o caminho até o coração do Castelo de Gudran. Você pode enfrentá-lo ou recuar. "Brutos esmaga!"

@@ -89,7 +89,7 @@ character:
 <!-- 
 ## At a glance
 
-Yara is the central character of *Yara, Demon Hunter: The Awakening of Vengeance*. Her journey opens the door to a world shaped by supernatural forces and dangers that are not yet fully understood.
+Yara is the central character of *Demon Hunter: The Awakening of Vengeance*. Her journey opens the door to a world shaped by supernatural forces and dangers that are not yet fully understood.
 
 ## Personality & motivations
 

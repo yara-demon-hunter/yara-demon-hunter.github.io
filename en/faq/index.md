@@ -6,18 +6,18 @@ translation_id: faq
 permalink: /en/faq/
 last_updated: 2026-11-09
 full_width: true
-description: "Frequently asked questions about the Yara, Demon Hunter story, website, mini games, and project updates."
+description: "Frequently asked questions about the Demon Hunter story, website, mini games, and project updates."
 brand_label: YARA, DEMON HUNTER
 intro: Helpful answers about the story, universe, games, and project evolution.
 updated_label: Last updated
 contents_label: On this page
 notice_title: Quick answers
-notice: Here are the most common questions people ask about the project, its stories, and the world behind Yara.
+notice: Here are the most common questions people ask about the project, its stories, and the world behind Demon Hunter.
 ---
 
-<h2 id="what-is-yara">1. What is Yara, Demon Hunter?</h2>
+<h2 id="what-is-yara">1. What is Demon Hunter?</h2>
 
-<strong>Yara, Demon Hunter</strong> is a dark fantasy story and universe created by Miguel Amaral. It includes a web serial, characters, world lore, mini games, and an expanding world designed to grow over time.
+<strong>Demon Hunter</strong> is a dark fantasy story and universe created by Miguel Amaral. It includes a web serial, characters, world lore, mini games, and an expanding world designed to grow over time.
 
 <h2 id="is-it-free">2. Is the story free to read?</h2>
 
@@ -65,6 +65,6 @@ Only with prior written permission. Please consult the <a href="{{ '/en/copyrigh
 
 ---
 
-<strong>Yara, Demon Hunter</strong>
+<strong>Demon Hunter</strong>
 
 An evolving dark fantasy universe built one chapter at a time.

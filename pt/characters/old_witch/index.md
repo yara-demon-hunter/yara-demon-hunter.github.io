@@ -79,4 +79,4 @@ character:
 
 ## No mini RPG
 
-Entre as figuras que surgem na névoa de [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), poucas são tão tentadoras quanto a Bruxa Velha. Uma velha bruxa oferece uma bebida escura: “Beba tudo. Vai custar sua força, mas pagarei muito bem.” Aceitar rende 150 de ouro, mas deixa você com no máximo 20% da vida.
+Entre as figuras que surgem na névoa de [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), poucas são tão tentadoras quanto a Bruxa Velha. Uma velha bruxa oferece uma bebida escura: “Beba tudo. Vai custar sua força, mas pagarei muito bem.” Aceitar rende 150 de ouro, mas deixa você com no máximo 20% da vida.

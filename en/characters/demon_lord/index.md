@@ -64,4 +64,4 @@ In [Last Torch]({{ '/en/mini-games/last-torch/' | relative_url }}), the Demon Lo
 
 ## In the mini RPG
 
-In [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), he is one of the strongest special monsters of the journey. "All demons bow before me."
+In [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), he is one of the strongest special monsters of the journey. "All demons bow before me."

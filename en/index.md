@@ -1,8 +1,8 @@
 ---
 layout: default
-title: "Yara, Demon Hunter: Dark Fantasy Story and Games"
+title: "Demon Hunter: Dark Fantasy Story and Games"
 lang: en
-description: "Read an original dark fantasy story of a hunter, a mist-covered village, and an old vengeance. Explore Yara's world, characters, and free browser games."
+description: "Read an original dark fantasy story of a hunter, a mist-covered village, and an old vengeance. Explore the Demon Hunter world, characters, and free browser games."
 book_id: book-0
 translation_id: home
 translation: /pt/
@@ -18,13 +18,8 @@ last_updated: 2026-11-10
         </p>
 
         <h1>
-            Yara
-        </h1>
-
-        <p class="story-intro__subtitle">
             Demon Hunter
-        </p>
-
+        </h1>
         <div class="story-intro__divider"></div>
 
         <p class="story-intro__description">
@@ -40,7 +35,6 @@ last_updated: 2026-11-10
 
 </section>
 
-{% include hpr-moving.html %}
 <section class="home-section home-section--welcome">
 
     <p class="section-label">
@@ -48,7 +42,7 @@ last_updated: 2026-11-10
     </p>
 
     <h2>
-        Enter Yara's world your way
+        Enter the Demon Hunter world your way
     </h2>
 
     <p>
@@ -99,11 +93,11 @@ last_updated: 2026-11-10
     <div class="home-feature__content">
         <p class="section-label">Featured experience</p>
         <h2 id="games-title">The fog is moving. Keep the torch alive.</h2>
-        <p><em>Demon Hunter: The Last Torch</em> is a quick action survival game set in Yara's world. Defend the flame, push back the darkness, and see how long you can last.</p>
+        <p><em>Demon Hunter: The Last Torch</em> is a quick action survival game set in the Demon Hunter world. Defend the flame, push back the darkness, and see how long you can last.</p>
         <ul class="home-feature__details">
             <li>Free to play in your browser</li>
             <li>Action, survival and progression</li>
-            <li>Part of the Yara universe</li>
+            <li>Part of the Demon Hunter universe</li>
         </ul>
         <a class="story-intro__button story-intro__button--primary" href="{{ '/en/mini-games/last-torch/' | relative_url }}"><span aria-hidden="true">🔥</span> Play Last Torch</a>
     </div>
@@ -142,7 +136,7 @@ last_updated: 2026-11-10
     </h2>
 
     <p>
-        Miguel Amaral began developing <em>Yara, Demon Hunter</em> in 2020–2021. What began as a story is becoming an original fantasy universe with books, character profiles, places, and browser games.
+        Miguel Amaral began developing <em>Demon Hunter</em> in 2020–2021. What began as a story is becoming an original fantasy universe with books, character profiles, places, and browser games.
     </p>
 
     <p>
@@ -150,3 +144,5 @@ last_updated: 2026-11-10
     </p>
 
 </section>
+
+{% include hpr-moving.html %}

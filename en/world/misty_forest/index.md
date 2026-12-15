@@ -39,4 +39,4 @@ Those who escaped the mist speak of laughter from every direction, of horses pan
 
 ## In the mini RPG
 
-The Misty Forest is the first region of [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), where shadow wolves, witches, skeletons and corrupted specters wait in the fog.
+The Misty Forest is the first region of [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), where shadow wolves, witches, skeletons and corrupted specters wait in the fog.

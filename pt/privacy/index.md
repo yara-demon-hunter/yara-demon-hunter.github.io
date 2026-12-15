@@ -12,10 +12,10 @@ intro: Informações sobre privacidade, coleta de dados e os serviços utilizado
 updated_label: Última atualização
 contents_label: Nesta página
 notice_title: Em resumo
-notice: Você pode ler Yara, Caçadora de Demônios sem criar uma conta ou fornecer informações pessoais. Alguns serviços de terceiros podem coletar informações técnicas durante sua visita.
+notice: Você pode ler Demon Hunter sem criar uma conta ou fornecer informações pessoais. Alguns serviços de terceiros podem coletar informações técnicas durante sua visita.
 ---
 
-Yara, Caçadora de Demônios ("nós", "nosso" ou "este site") respeita a sua privacidade.
+Demon Hunter ("nós", "nosso" ou "este site") respeita a sua privacidade.
 
 Esta Política de Privacidade explica quais informações podem ser coletadas quando você visita este site e como essas informações podem ser utilizadas.
 
@@ -111,6 +111,6 @@ Quando forem realizadas alterações, a data de atualização no início desta p
 
 ---
 
-**Yara, Caçadora de Demônios**
+**Demon Hunter**
 
 Uma série de fantasia sombria para a web.

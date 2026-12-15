@@ -54,4 +54,4 @@ character:
 
 ## In the mini RPG
 
-You may cross paths with this hooded figure while exploring [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}). "Gold for survival, hunter. Have a look." Each visit brings four random wares, from healing potions to training scrolls and treasure maps.
+You may cross paths with this hooded figure while exploring [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}). "Gold for survival, hunter. Have a look." Each visit brings four random wares, from healing potions to training scrolls and treasure maps.

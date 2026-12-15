@@ -6,7 +6,7 @@ translation_id: terms
 permalink: /pt/terms/
 last_updated: 2026-11-09
 full_width: true
-description: "Termos de uso do site Yara, Caçadora de Demônios, dos mini games e dos materiais do projeto."
+description: "Termos de uso do site Demon Hunter, dos mini games e dos materiais do projeto."
 brand_label: YARA, CAÇADORA DE DEMÔNIOS
 intro: Termos que regem o acesso, a leitura e o uso do site e dos materiais do projeto.
 updated_label: Última atualização
@@ -23,7 +23,7 @@ Se você não concordar com qualquer parte destes termos, não utilize o site.
 
 <h2 id="purpose">2. Finalidade do site</h2>
 
-Este site existe para apresentar a história, os personagens, a mitologia, os mini games, as atualizações e o conteúdo relacionado a <strong>Yara, Caçadora de Demônios</strong>.
+Este site existe para apresentar a história, os personagens, a mitologia, os mini games, as atualizações e o conteúdo relacionado a <strong>Demon Hunter</strong>.
 
 O site é destinado ao uso pessoal, informativo e de entretenimento.
 
@@ -87,6 +87,6 @@ Para dúvidas sobre estes termos, utilize o contato do projeto:
 
 ---
 
-<strong>Yara, Caçadora de Demônios</strong>
+<strong>Demon Hunter</strong>
 
 Uma história de fantasia sombria e um universo interativo.

@@ -64,4 +64,4 @@ A aldeia leva o nome do Lorde Gudran e cresceu em volta de seu pequeno castelo. 
 
 ## No mini RPG
 
-Em [Yara, Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), Gudran aguarda na Câmara do Trono no fim da jornada. "Este reino sempre será meu." Derrotá-lo também libera novos personagens.
+Em [Demon Hunter: Perdidos na Névoa - Mini RPG]({{ '/pt/mini-games/yara-rpg/' | relative_url }}), Gudran aguarda na Câmara do Trono no fim da jornada. "Este reino sempre será meu." Derrotá-lo também libera novos personagens.

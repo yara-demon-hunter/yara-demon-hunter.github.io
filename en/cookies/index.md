@@ -6,7 +6,7 @@ translation_id: cookies
 permalink: /en/cookies/
 last_updated: 2026-11-09
 full_width: true
-description: "How Yara, Demon Hunter uses cookies, analytics, and advertising tools on this website."
+description: "How Demon Hunter uses cookies, analytics, and advertising tools on this website."
 brand_label: YARA, DEMON HUNTER
 intro: Information about cookies, analytics, personalization, and advertising technologies used on the site.
 updated_label: Last updated
@@ -64,6 +64,6 @@ For questions about cookies, analytics, or advertising on the website, contact:
 
 ---
 
-<strong>Yara, Demon Hunter</strong>
+<strong>Demon Hunter</strong>
 
 A dark fantasy story and interactive universe.

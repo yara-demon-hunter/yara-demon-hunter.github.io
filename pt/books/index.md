@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Livros
-description: "Conheça os livros da série de fantasia sombria Yara, Caçadora de Demônios e comece a ler os capítulos publicados de O Despertar da Vingança."
+description: "Conheça os livros da série de fantasia sombria Demon Hunter e comece a ler os capítulos publicados de O Despertar da Vingança."
 lang: pt
 translation_id: books-index
 last_updated: 2026-11-10
@@ -9,7 +9,7 @@ last_updated: 2026-11-10
 
 <section class="page-content">
 
-    <p class="section-label">Yara, Caçadora de Demônios</p>
+    <p class="section-label">Demon Hunter</p>
 
     <h1>Livros</h1>
 

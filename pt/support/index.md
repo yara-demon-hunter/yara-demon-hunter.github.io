@@ -6,7 +6,7 @@ translation_id: support
 permalink: /pt/support/
 last_updated: 2026-11-09
 full_width: true
-description: "Apoie o projeto Yara, Caçadora de Demônios por meio de doações, feedback e participação da comunidade."
+description: "Apoie o projeto Demon Hunter por meio de doações, feedback e participação da comunidade."
 brand_label: YARA, CAÇADORA DE DEMÔNIOS
 intro: Ajude a manter o projeto crescendo com apoio, feedback e participação da comunidade.
 updated_label: Última atualização
@@ -52,6 +52,6 @@ Para dúvidas sobre apoio ou oportunidades de parceria, entre em contato:
 
 ---
 
-<strong>Yara, Caçadora de Demônios</strong>
+<strong>Demon Hunter</strong>
 
 Uma história de fantasia sombria e um universo interativo em construção.

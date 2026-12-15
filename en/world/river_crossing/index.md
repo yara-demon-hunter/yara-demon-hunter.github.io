@@ -34,4 +34,4 @@ The people of the valley carry the river in their words too. Zeph remembers his 
 
 ## In the mini RPG
 
-In [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), crossing the river is the second stage of the journey. River demons, golems, shadow creatures and vampires guard the far side, where the mist still hides danger.
+In [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), crossing the river is the second stage of the journey. River demons, golems, shadow creatures and vampires guard the far side, where the mist still hides danger.

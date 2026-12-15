@@ -8,7 +8,7 @@ translation_id: book-1-prologue
 chapter_type: prologue
 description: O perigo espreita nas sombras do cemitério. Quando um caçador talentoso confronta uma criatura capaz de moldar espadas de pura energia espectral, a escuridão se ilumina com o choque mortal.
 image: /assets/images/common/books/book-1/chapters/00-prologue.jpeg
-last_updated: 2026-10-12
+last_updated: 2026-12-15
 ---
 
 Muitos anos antes.
@@ -35,7 +35,7 @@ Então direcionou a mão para o chão, como se sacasse uma espada.
 
 Os dedos permaneceram estendidos e unidos, rígidos, enquanto o polegar se dobrava contra a palma.
 
-Uma energia irregular e avermelhada, como chamas, desceram de seu antebraço e se estendeu até seus dedos.
+Uma energia irregular e avermelhada, como chamas, desceu de seu antebraço e se estendeu até seus dedos.
 
 Um formato de espada começou a se formar.
 
@@ -111,11 +111,11 @@ Por um instante, pareceu que cairia.
 
 Mas permaneceu de pé.
 
-Ele está ferido!
+*Ele está ferido!*
 
 Sorriu a criatura.
 
-Essa é minha chance.
+*Essa é minha chance.*
 
 A criatura avançou.
 
@@ -129,7 +129,7 @@ A criatura surgiu diante dele.
 
 As duas espadas se chocaram.
 
-CLANG!
+**CLANG!**
 
 O impacto ecoou pelo cemitério.
 
@@ -274,7 +274,6 @@ A lâmina espectral atravessou o corpo escuro e penetrou profundamente na criatu
 Mas ela não emitiu nenhum som de dor, mantendo-se impassível e sem demonstrar qualquer reação física ao impacto.
 
 **CLANG!**
-
 
 O braço da criatura ficou preso.
 

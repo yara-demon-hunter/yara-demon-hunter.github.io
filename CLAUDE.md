@@ -1,4 +1,4 @@
-# Yara, Demon Hunter (site público) — regras do repositório
+# Demon Hunter (site público) — regras do repositório
 
 ## Regra principal: aqui só entram builds prontos dos jogos
 

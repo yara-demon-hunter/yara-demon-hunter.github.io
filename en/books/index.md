@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Books
-description: "Discover the books in the Yara, Demon Hunter dark fantasy series and start reading the published chapters of The Awakening of Vengeance."
+description: "Discover the books in the Demon Hunter dark fantasy series and start reading the published chapters of The Awakening of Vengeance."
 lang: en
 translation_id: books-index
 last_updated: 2026-11-10
@@ -9,7 +9,7 @@ last_updated: 2026-11-10
 
 <section class="page-content">
 
-    <p class="section-label">Yara, Demon Hunter</p>
+    <p class="section-label">Demon Hunter</p>
 
     <h1>Books</h1>
 

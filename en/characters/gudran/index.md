@@ -64,4 +64,4 @@ The village carries Lord Gudran's name and grew around his small castle. His ord
 
 ## In the mini RPG
 
-In [Yara, Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), Gudran waits in the Throne Chamber at the end of the journey. "This kingdom will always be mine." Defeating him also unlocks new characters.
+In [Demon Hunter: Lost in the Mist - Mini RPG]({{ '/en/mini-games/yara-rpg/' | relative_url }}), Gudran waits in the Throne Chamber at the end of the journey. "This kingdom will always be mine." Defeating him also unlocks new characters.

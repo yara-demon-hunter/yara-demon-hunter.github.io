@@ -6,18 +6,18 @@ translation_id: faq
 permalink: /pt/faq/
 last_updated: 2026-11-09
 full_width: true
-description: "Perguntas frequentes sobre a história, o site, os mini games e as atualizações do projeto Yara, Caçadora de Demônios."
+description: "Perguntas frequentes sobre a história, o site, os mini games e as atualizações do projeto Demon Hunter."
 brand_label: YARA, CAÇADORA DE DEMÔNIOS
 intro: Respostas úteis sobre a história, o universo, os jogos e a evolução do projeto.
 updated_label: Última atualização
 contents_label: Nesta página
 notice_title: Respostas rápidas
-notice: Aqui estão as dúvidas mais comuns sobre o projeto, a história e o mundo por trás de Yara.
+notice: Aqui estão as dúvidas mais comuns sobre o projeto, a história e o mundo por trás de Demon Hunter.
 ---
 
-<h2 id="what-is-yara">1. O que é Yara, Caçadora de Demônios?</h2>
+<h2 id="what-is-yara">1. O que é Demon Hunter?</h2>
 
-<strong>Yara, Caçadora de Demônios</strong> é uma história e um universo de fantasia sombria criado por Miguel Amaral. O projeto inclui uma web serial, personagens, lore do mundo, mini games e uma expansão gradual do universo.
+<strong>Demon Hunter</strong> é uma história e um universo de fantasia sombria criado por Miguel Amaral. O projeto inclui uma web serial, personagens, lore do mundo, mini games e uma expansão gradual do universo.
 
 <h2 id="is-it-free">2. A história é gratuita?</h2>
 
@@ -65,6 +65,6 @@ Apenas com autorização prévia por escrito. Consulte a página de <a href="{{ 
 
 ---
 
-<strong>Yara, Caçadora de Demônios</strong>
+<strong>Demon Hunter</strong>
 
 Um universo de fantasia sombria em expansão, capítulo a capítulo.

@@ -22,6 +22,7 @@
 
         <h2 class="chapter-card__title">
             {{ include.title }}
+            {% include chapter-fresh.html added=include.added updated=include.updated lang=include.lang %}
         </h2>
 
         {% if include.description %}
