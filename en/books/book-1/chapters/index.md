@@ -3,6 +3,7 @@ layout: null
 title: "Chapters"
 lang: en
 sitemap: false
+hpr_redirect: true
 noindex: true
 ---
 <!DOCTYPE html>

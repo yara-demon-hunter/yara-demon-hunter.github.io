@@ -3,6 +3,7 @@ layout: null
 title: "Capítulos"
 lang: pt
 sitemap: false
+hpr_redirect: true
 noindex: true
 ---
 <!DOCTYPE html>

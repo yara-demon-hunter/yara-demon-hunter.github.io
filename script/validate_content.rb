@@ -87,6 +87,12 @@ chapter_indexes.each do |path|
   language = relative_path.split(File::SEPARATOR).first
   book_id = page["book_id"].to_s
 
+  # Desde 21/12/2026 a leitura é só no Hunter Play & Read: o índice daqui é um redirecionamento, sem texto nem livro próprio.
+  if page["hpr_redirect"] == true
+    errors << "#{relative_path}: lang must be #{language}" unless page["lang"] == language
+    next
+  end
+
   errors << "#{relative_path}: chapter_index must be true" unless page["chapter_index"] == true
   errors << "#{relative_path}: title is required" unless present?(page["title"])
   errors << "#{relative_path}: lang must be #{language}" unless page["lang"] == language
