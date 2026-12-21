@@ -12,4 +12,6 @@
 - Este site é o universo da história (livro, personagens, mundo) e divulga a Hunter Play & Read
   (`_includes/hpr-banner.html`, `_includes/hpr-moving.html`).
 
+- **A leitura dos capítulos também acontece só no HPR** (`hunterplayread.com/stories/yara-book-1/`). As páginas de capítulo daqui (`en|pt/books/book-1/chapters/*`) são só redirecionamentos; o texto vive em `hunter-play-read/_chapters/`. Capítulo novo: criar lá, nunca aqui.
+
 Não fazer commit nem criar branch sem pedido explícito.

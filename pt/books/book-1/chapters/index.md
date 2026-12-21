@@ -1,22 +1,14 @@
 ---
-layout: default
-title: Capítulos
+layout: null
+title: "Capítulos"
 lang: pt
-book_id: book-1
-translation_id: book-1-chapters
-chapter_index: true
-last_updated: 2026-09-25
-chapter_index_copy:
-  book_label: "Livro"
-  cover_prefix: "Capa de"
-  message: >-
-    Uma névoa viva devora as ruas todas as noites. Quando um homem desaparece, o silêncio do vilarejo já não pode protegê-lo. Comece pelo prólogo e acompanhe a caçada desde o início.
-  start_label: "Começar pelo prólogo"
-  prologue_type: "Prólogo"
-  chapter_type: "Capítulo"
-  read_label: "Ler"
-  coming_soon_label: "Em breve"
-  updated_label: "Atualizado em"
+sitemap: false
+noindex: true
 ---
-
-{% include chapter-index.html %}
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><title>Capítulos</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hunterplayread.com/stories/yara-book-1/?lang=pt#chapters">
+<meta http-equiv="refresh" content="0; url=https://hunterplayread.com/stories/yara-book-1/?lang=pt#chapters">
+<script>location.replace("https://hunterplayread.com/stories/yara-book-1/?lang=pt#chapters");</script></head>
+<body><p><a href="https://hunterplayread.com/stories/yara-book-1/?lang=pt#chapters">Capítulos</a></p></body></html>

@@ -25,7 +25,7 @@ last_updated: 2026-10-12
         <div class="book-hero__content">
             <p class="section-label">Livro {{ book.number }}</p>
             <h1 id="book-title">{{ book.title[page.lang] }}</h1>
-            <a class="book-hero__button" href="{{ '/pt/books/book-1/chapters/' | relative_url }}">
+            <a class="book-hero__button" href="https://hunterplayread.com/stories/yara-book-1/?lang=pt#chapters">
                 Começar a ler
             </a>
 

@@ -17,8 +17,9 @@
     }
 
     let resumeOnLoad = savedState.playing === true;
-    let shouldAutoplay = savedState.playing !== false;
-    let waitingForInteraction = shouldAutoplay;
+    // Som desligado por padrão: só toca se o visitante ligou no ícone (e segue ligado entre páginas da sessão).
+    let shouldAutoplay = savedState.playing === true;
+    let waitingForInteraction = false;
     const resumePosition = Number(savedState.currentTime) || 0;
     let lastSavedAt = 0;
     audio.volume = 0.32;
@@ -107,6 +108,7 @@
     if (audio.readyState >= 1) {
         restorePlayback();
     } else if (shouldAutoplay) {
+        audio.preload = "auto";
         audio.load();
     }
     updateToggle();
